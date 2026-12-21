@@ -157,6 +157,11 @@ Also read:
 
 | B-P3-12 | §5 safety architecture; SA64; D-14 | Hardwired E-stop "cuts drive power (STO)" | The selected drive (ODrive S1) has no STO and no SIL/PL rating. The hardwired E-stop opens a contactor on the motor DC bus, and normally-closed relays short the motor phases when de-energised (passive dynamic braking). Firmware disable remains an extra layer. A certified STO drive is outside the budget | ODrive S1 datasheet (no STO; only a configurable enable pin) | No | Pending (CP2) |
 
+| B-P3-13 | L3 D-06, D-07, D-08, D-09, D-11, D-12, D-13, D-14 | Default (open) | **Decided (user, 2026-12-21; provisional until P3-6).** D-06: BLDC + FOC, all-belt (ODrive S1 + D6374 per axis; two 4:1 belt stages + 8M GT2 30 mm final stage; no planetary). D-07: split belt ring r ≈ 200 mm on the pan part, motor on the tripod top, quick-release tensioner. D-08: clamped sector r ≈ 300 mm on the +x side, clear of the tilt lock and kingpost; motor on the yoke 3-hole column. D-09: absolute output encoder per axis + motor encoders. D-11: **24 V** DC bus (was 48 V); source reviewed in P3-6. D-12: no spring brake; phase-short relays + existing tilt lock + top soft limit. D-13: pan ±170° with a cable loop. D-14: as B-P3-12 | CP2 answers (user accepted the recommendations "for now") | Yes: the CLAUDE.md decisions summary still says "BLDC + FOC + planetary + timing belt … open until CP2" | Pending (approve with close-out) |
+| B-P3-14 | §9.0 phase table; Phase 3 stages and gate; Phase 4 and 5 entry | CP2 closes on the P3-5 memo; Phase 4 entry is CP1 (SA1 may start before CP2) | New stage **P3-6 full hardware review** before CP2 is signed: electronics (drives, MCU, host, encoders, relays, contactor, E-stop chain), motors, power (mains PSU, battery or mains + battery buffer), mechanisms (belts, pulleys, bearings, sector, ring, tensioners, guards), cabling and the safety chain, each with datasheet sources, cost against the US$1,500 budget, and the open verifications (S1 80 A at 24 V derating, 8MGT minimum teeth, S1 encoder inputs). **No STEP files (Phase 4 or 5) until CP2 is signed after P3-6** | The user: "Before we build the step files, I want us to go over all the electronics, motors, batteries, mechanisms, etc. before finalising" | No | Pending |
+| B-P3-15 | L4 open items; A-09 | A-09 "Mains power is available at the jib position", Open | New **O18 power source**: mains PSU / battery / mains + battery buffer (ride-through, controlled stop on mains loss). Default: enclosed certified 24 V mains PSU `[assumed]`; closed in P3-6 | The user raised batteries; mains loss mid-move is a stop case (O9) | No | Pending |
+| B-P3-16 | L4 O4, O5, O6, O9; L5 | O4 10 kg, O5 50 kg at 1.5 m, O6 ±170° / −30..+45, O9 open | O4: 10 kg (6–15) `[assumed]`, waiting on the operator. O5: closed by B-P3-01. O6: pan ±170°, tilt soft −5°..+33° inside the envelope −9.0°..+38.4° `[calculated]`, speeds 1 m/s nose; confirmation by the operator. O9: design closed by D-12/D-14 (backdrive ≈ 10 N·m tilt, phase-short drift ≈ 0.8 m/s at the nose `[calculated, ±50 %]`); proof stays in Phase 8 and 11. R5, R6, R10 updated with the P3 results | Phase 3 results | No | Pending |
+
 The agent adds rows as the phase uncovers conflicts.
 
 ## 8. Results
@@ -172,13 +177,13 @@ The agent adds rows as the phase uncovers conflicts.
 | Q-feel (P3-3) | User (2026-12-21): has not operated the jib; assume the boom **swings back to level** (pendulum) `[assumed]` until an experienced operator answers (`docs/operator_questions.md`) |
 | Q-balance angle | Unknown; size for the **level-balance** case (−53 to +331 N·m, the larger torque) `[assumed]` |
 | Tilt sizing basis | User (2026-12-21): hand-operable bound (B-P3-11) |
-| 1 Skeleton traceable | |
-| 2 Sizing report | |
-| 3 Torque margin | |
-| 4 Backdrive and drift | |
-| 5 Hand check | |
-| 6 Decisions | |
-| 7 CP2 sign-off | |
+| 1 Skeleton traceable | Met. `skeleton.py` `build()` reads every jib value from `dimensions.yaml` and the ranges from `operating.yaml`; its only literals are maths constants (midpoint ÷2, unit vectors, array sizes), checked by an AST scan 2026-12-21 |
+| 2 Sizing report | Met. `out/sizing/P3_sizing.md` sections P3-1 to P3-5, with the JSON outputs of `kinematics.py`, `mass_model.py`, `requirements.py` and `drivetrain.py` |
+| 3 Torque margin | Met for D-06 A on the hand-operable basis (B-P3-11): beyond the 40 % design margin, tilt motor peak +12 % (3.91 of 4.40 N·m) and pan +27 % `[calculated; S1 80 A at 24 V to verify against the derating chart]`. Not met on the raw mass-model tilt case (839 N·m design); that case is gated before Phase 10 |
+| 4 Backdrive and drift | Met: back-drive ≈ 10 N·m at the tilt output (≈ 4 N at the rear handle), target ≤ 30 N·m. Power-off drift with phase shorting ≈ 0.8 m/s at the nose in the hand-bound case `[calculated, ±50 %]`; R19 mitigated, proof in Phase 8 and 11 |
+| 5 Hand check | Met: $J_\theta$ by hand 3,220 kg·m² (4 % from the script); τ(33°) by hand 331 N·m (matches) |
+| 6 Decisions | User (2026-12-21): D-06 A all-belt S1 + D6374; D-11 24 V; D-12/D-14 approved (no spring brake, contactor + NC phase-short relays, controlled stop + 1 s timer); D-07, D-08, D-09, D-13 defaults accepted. The user added: "Before we build the step files, I want us to go over all the electronics, motors, batteries, mechanisms, etc. before finalising. For now, we go with the choices made" (B-P3-13, B-P3-14) |
+| 7 CP2 sign-off | **Held.** Decisions recorded as provisional; CP2 is signed after the P3-6 hardware review (B-P3-14) |
 
 ## 9. Files
 
