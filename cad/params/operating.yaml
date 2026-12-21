@@ -3,6 +3,6 @@ _meta:
   source: docs/P3_package.md section 8 (carry-in C1, user 2026-12-21) and BLUEPRINT.md section 5.5
 tilt_min_deg: {value: -5, tag: "[assumed: user choice 2026-12-21, soft limit inside the -9.0 deg geometric limit (head to floor), B-P3-04]"}
 tilt_max_deg: {value: 33, tag: "[assumed: user choice 2026-12-21, soft limit inside the +38.4 deg geometric limit (CW plates to floor), B-P3-04]"}
-pan_half_range_deg: {value: 170, tag: "[assumed: operator account, C1; D-13 default]"}
-tip_speed_m_s: {value: 1.0, tag: "[assumed: operator account, C1; section 5.5]"}
+pan_half_range_deg: {value: 170, tag: "[assumed: D-13 default, accepted by the user (no operating experience); to confirm with an experienced operator, docs/operator_questions.md]"}
+tip_speed_m_s: {value: 1.0, tag: "[assumed: section 5.5 default, accepted by the user (no operating experience); to confirm, docs/operator_questions.md]"}
 tip_accel_m_s2: {value: 0.5, tag: "[assumed] section 5.5"}

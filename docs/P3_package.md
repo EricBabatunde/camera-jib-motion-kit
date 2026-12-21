@@ -147,9 +147,11 @@ Also read:
 | B-P3-05 | L5 risks | n/a | R18: counterweight crush at the rear. At the +33° soft limit, the 60–120 kg plates are driven down to 147 mm above the floor. Mitigation: rear keep-out marking, a speed limit near the top of the range, a stall current limit, a Phase 11 test | Found in P3-2 kinematics | No | Pending |
 | B-P3-06 | dimensions.yaml note; L4 | `level_pulley_dia_F` = 150 (the disc) | The disc is the tilt lock (C2); the levelling pulley size is unmeasured. A new open item for the levelling geometry (needed for SA5 in P4) | C2 answer | No | Pending (yaml note done) |
 
-| B-P3-07 | §5.5 pan sizing; D-14 wording | J range 2,030 to 2,600 kg·m²; design point 160 N·m (B-P2-14) | $J_\psi$ ≈ 3,300 kg·m² (2,700 to 4,000) `[calculated: P3-3 mass model]`; peak ≈ 190 N·m (up to 225); design point set in P3-4 with a ≥40 % margin | The P3-3 mass model has a 48 kg aluminium boom (not a 25 kg truss) and a 127 kg counterweight for balance | No | Pending (user approval) |
-| B-P3-08 | §5.5 tilt; A-03; SA62 row | Static imbalance ±80 N·m `[assumed]` (B-P2-13) | Tilt gravity torque $g(S_1\cos\theta - S_2\sin\theta)$ with the CoG ≈ 300 mm below the axis: −53 to +331 N·m balanced level, ±215 N·m balanced at 14°, plus ±80 N·m for the plate step and head error `[calculated]`; uncertainty dominated by the counterweight hang (194 to 476 N·m) | The pendulum effect of the hanging counterweight was not in the ±80 figure | No | Pending (user approval) |
-| B-P3-09 | L5 risks; O9 | n/a | R19: power-off swing. A limp tilt drive at +33° lets the boom swing at up to ≈ 2.3 m/s at the nose. Mitigation options go to the CP2 memo (phase shorting, tilt lock, brake, soft limit) | P3-3 | No | Pending |
+| B-P3-07 | §5.5 pan sizing; D-14 wording | J range 2,030 to 2,600 kg·m²; design point 160 N·m (B-P2-14) | $J_\psi$ ≈ 3,300 kg·m² (2,700 to 4,000) `[calculated: P3-3 mass model]`; peak ≈ 190 N·m (up to 225); design point set in P3-4 with a ≥40 % margin | The P3-3 mass model has a 48 kg aluminium boom (not a 25 kg truss) and a 127 kg counterweight for balance | No | Approved by the user 2026-12-21; applied at close-out |
+| B-P3-08 | §5.5 tilt; A-03; SA62 row | Static imbalance ±80 N·m `[assumed]` (B-P2-13) | Tilt gravity torque $g(S_1\cos\theta - S_2\sin\theta)$ with the CoG ≈ 300 mm below the axis: −53 to +331 N·m balanced level, ±215 N·m balanced at 14°, plus ±80 N·m for the plate step and head error `[calculated]`; uncertainty dominated by the counterweight hang (194 to 476 N·m) | The pendulum effect of the hanging counterweight was not in the ±80 figure | No | Approved by the user 2026-12-21; applied at close-out |
+| B-P3-09 | L5 risks; O9 | n/a | R19: power-off swing. A limp tilt drive at +33° lets the boom swing at up to ≈ 2.3 m/s at the nose. Mitigation options go to the CP2 memo (phase shorting, tilt lock, brake, soft limit) | P3-3 | No | Approved by the user 2026-12-21; applied at close-out |
+
+| B-P3-10 | Forward dependency F-06 | "Footage, and the operator's own account (the user operates it)" | "An experienced operator contacted by the user (the user has not operated the jib); questions in `docs/operator_questions.md`. The footage shows only the parked pose" | The user stated on 2026-12-21 that they have not used the jib | Yes: the custom instructions' user profile should not imply operating experience | Pending |
 
 The agent adds rows as the phase uncovers conflicts.
 
@@ -159,10 +161,12 @@ The agent adds rows as the phase uncovers conflicts.
 
 | Check | Result |
 |---|---|
-| C1 ranges and speeds | User (2026-12-21): pan ±170°, nose speed ≤ 1 m/s `[assumed: operator account]`. Tilt: the first answer (−30° to +45°) was geometrically impossible (B-P3-04); the user then chose soft limits **−5° to +33°** inside the geometric envelope −9.0° to +38.4° `[calculated]` |
+| C1 ranges and speeds | User (2026-12-21): pan ±170°, nose speed ≤ 1 m/s `[assumed: blueprint defaults accepted by the user, who has not operated the jib; questions for an experienced operator in docs/operator_questions.md]`. Tilt: the first answer (−30° to +45°) was geometrically impossible (B-P3-04); the user then chose soft limits **−5° to +33°** inside the geometric envelope −9.0° to +38.4° `[calculated]` |
 | C2 tilt-axis disc / lock | User (2026-12-21), after seeing the IMG_4258 f00764 crop: treat the ~150 mm disc as a **tilt lock** `[assumed: user judgement from video]`. The kit must clear it and leave it usable |
 | C3 head and camera mass | User (2026-12-21): unknown; size for 10 kg with a 6 to 15 kg sensitivity band `[assumed]` |
 | C4 budget | User (2026-12-21): **1,500** for the drive hardware of both axes (currency taken as US$, as proposed `[assumed]`) |
+| Q-feel (P3-3) | User (2026-12-21): has not operated the jib; assume the boom **swings back to level** (pendulum) `[assumed]` until an experienced operator answers (`docs/operator_questions.md`) |
+| Q-balance angle | Unknown; size for the **level-balance** case (−53 to +331 N·m, the larger torque) `[assumed]` |
 | 1 Skeleton traceable | |
 | 2 Sizing report | |
 | 3 Torque margin | |

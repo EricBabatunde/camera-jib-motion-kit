@@ -20,7 +20,7 @@ The boom limits are set by floor contact `[calculated]`:
 - **−9.0°:** the bottom of the head (510 mm, grade D) touches the floor.
 - **+38.4°:** the lower counterweight plates (Ø310, grade D) touch the floor.
 
-The user chose soft limits of **−5° to +33°**, which leaves 4.0° and 5.4° of margin (B-P3-04). Pan is ±170° `[assumed: operator account]`.
+The user chose soft limits of **−5° to +33°**, which leaves 4.0° and 5.4° of margin (B-P3-04). Pan is ±170° `[assumed: blueprint default accepted by the user, who has not operated the jib; to confirm with an operator]`.
 
 | θ [°] | Nose z | Head bottom | Lower CW plate bottom | Upper CW plate bottom | Kingpost top | Boom rear end |
 |---|---|---|---|---|---|---|
