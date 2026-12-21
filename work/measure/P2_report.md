@@ -315,3 +315,44 @@ Flags:
 2. **Method trap.** Two rays from views about 90° apart can nearly intersect even when their picks are wrong, so a low residual on such a pair proves little. Triangulate each group of views separately and compare.
 3. **Possible clash.** The ~150 mm disc on the tilt axis sits where a tilt drive would naturally go. Its function must be confirmed before CP2.
 4. **Rear height entry.** box_h_at_rear (153 mm) is probably the box width at the rear.
+
+## Update 7: upper boom (upper worker); L_f gate re-check; re-levelling the bridge model
+
+### Upper boom and far items (`work/measure/results/upper.json`; register 50 of 56)
+
+| Key | Value | Grade | Realism check |
+|---|---|---|---|
+| kingpost_height | 1007 mm above the boom axis | C | Front stay at about 6° to the boom carries about 1.5–2 kN, which suits doubled 5 mm rope and a 42 mm post. The kingpost block sits 2770–2784 mm above the floor in IMG_4257 |
+| spreader_from_F | 225 mm | C | Clamped on the boom top, against the kingpost foot (which is at s = 189 mm) |
+| spreader_half_span | 680 mm | C | About 1.36 m overall, symmetric within 10 mm |
+| spreader_od | 25.1 mm (inner tube) | C | Normal for a short telescopic strut |
+| truss_section | apparent width 136 mm | D | No measurable taper |
+| head_envelope | W 390 × H 510 mm | D | Fits a small remote head and camcorder of about 10 kg |
+| nose_bracket | block ~117 × 94 mm; nose cross bar half span ~610 mm | D | Plausible |
+| box_front_length, truss_segment_lengths, end_plate_size | null | — | No joint or plate can be identified |
+
+Findings:
+- **The front boom looks like a closed box, not a lattice truss.** It shows printed lettering and a row of fasteners.
+- **There are two lateral cross bars:** one near F and one just behind the nose.
+- **The kingpost foot is at s = 189 mm and the spreader at 225 mm**, so the top face of the boom between about s = 150 and 260 mm is occupied. A tilt-sector clamp at s = 0–200 mm must stay below or beside the kingpost foot, or move to the rear arm. This is decided in P3.
+
+### L_f fails the ray-angle gate (re-checked)
+
+The nose tip has two hand-picked views, with a 0.48° ray angle (0.15 m baseline at 11.8 m range). The gate requires 5°. L_f is downgraded from C to D and keeps its value of 9720 ± 800 mm. Two checks are consistent with it, but neither is an independent length: the nose height of 7.0–7.1 m from the kingpost line, and a ~10 m jib being a common size. Over that range of L_f, J = 2030–2600 kg·m² and the peak pan torque at α = 0.051 rad/s² is 124–153 N·m. The upper end is just above the 150 N·m design point (proposed diff B-P2-14).
+
+### Re-levelling the bridge model: IMG_4258 m0 bends round its orbit
+
+The bridge model's own floor (433 points at 1–3 m from the jib, RMS 9.9 mm) is 5.0° from the floor transferred from m0. Camera orientations confirm that the m0→bridge similarity is correct (rotation within 0.41°, same scale). The error is in m0 itself. Its local floor tilts progressively along the orbit, measured against the global fit:
+
+| m0 frames | f0–150 | f150–300 | f300–450 | f450–600 | f600–706 | f706–931 (shared with bridge) |
+|---|---|---|---|---|---|---|
+| Local floor tilt | 0.27° | 0.26° | 2.03° | 3.26° | 3.66° | 6.68° |
+
+The yoke hole column, which should be vertical, leans 0.86° from the local floor normal and 4.24° from the transferred one. The local floor is therefore the correct vertical near the jib. It is stored as `IMG_4258_bridge_m0_local` in planes.json; the old entry is kept. `silhouette_cyl.py` gained a `--plane` option.
+
+Consequences:
+1. **Heights near F rise by about 110 mm** against the local floor. Yoke bolt (the F_height point): 1923 → 2029 mm. Crown bolt: 1585 → 1701. Pan plate: 1669 → 1779. The independent IMG_4257 kingpost check gives F ≈ 1942 ± 140 mm, which does not decide between them. The scale near the jib comes from the bent part of m0, and its drift cannot be checked. **F_height is left at 1920 pending a CP1 decision.**
+2. **The 93 mm pan-axis offset and the −11° boom yaw are artefacts** of this bend: 6° over about 1 m is about 100 mm. They are resolved as explanations; the pan-axis position has not been re-measured.
+3. **Sizes are unaffected.** cos 5° changes sizes by under 0.4 %.
+4. **A pan-flange refit at the new height found the crown block** (Ø105, σ 7.6 mm), not the flange. A full height sweep is left for P4 if the flange height is needed.
+5. **Other m0 values.** Values from m0's far orbit (frames above f300) carry up to about 3.7° of local tilt. Dolly and tripod heights near those frames may be off by up to sin 3.7° × the horizontal distance from the early-orbit region. This should be checked in P4 before those heights are modelled.

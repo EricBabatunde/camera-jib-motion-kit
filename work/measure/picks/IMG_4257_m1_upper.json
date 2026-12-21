@@ -1,0 +1,73 @@
+{
+ "_note": "upper worker picks, IMG_4257 m1. sp_* = near-F lateral spreader: knob = telescope clamp knob, end = end disc/eye. Kingpost/spreader line guides in scratchpad/upper/cfg57.json; kp_block f257 [1727,258], f267 [1870,395].",
+ "sp_R_knob": {
+  "IMG_4257_f00149.jpg": [
+   1255,
+   393
+  ],
+  "IMG_4257_f00206.jpg": [
+   1380,
+   886
+  ],
+  "IMG_4257_f00257.jpg": [
+   1866,
+   1449
+  ]
+ },
+ "sp_R_end": {
+  "IMG_4257_f00149.jpg": [
+   1410,
+   385
+  ],
+  "IMG_4257_f00206.jpg": [
+   1530,
+   880
+  ],
+  "IMG_4257_f00257.jpg": [
+   2010,
+   1440
+  ]
+ },
+ "sp_L_knob": {
+  "IMG_4257_f00149.jpg": [
+   237,
+   395
+  ],
+  "IMG_4257_f00206.jpg": [
+   480,
+   900
+  ],
+  "IMG_4257_f00257.jpg": [
+   997,
+   1467
+  ]
+ },
+ "sp_L_end": {
+  "IMG_4257_f00206.jpg": [
+   230,
+   920
+  ],
+  "IMG_4257_f00257.jpg": [
+   777,
+   1500
+  ]
+ },
+ "nose_tip_f267": {
+  "IMG_4257_f00267.jpg": [
+   340,
+   365
+  ]
+ },
+ "head_bbox": {
+  "IMG_4257_f00322.jpg": [
+   [
+    750,
+    925
+   ],
+   [
+    860,
+    1062
+   ]
+  ]
+ }
+}

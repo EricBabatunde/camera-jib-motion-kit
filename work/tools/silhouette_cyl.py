@@ -58,9 +58,10 @@ def main():
     ap.add_argument("--out", default=str(M.SCRATCH / "sil"))
     ap.add_argument("--sides", default="LR", help="edges to use, e.g. R when the left side meets dark clutter")
     ap.add_argument("--seed", help="json from an earlier run: start the scans at its fitted centre")
+    ap.add_argument("--plane", default=None, help="planes.json key to use instead of <clip>_m<model>, e.g. IMG_4258_bridge_m0_local")
     a = ap.parse_args()
     rec = M.load_rec(CLIP, MODEL)
-    pl = json.loads((ROOT / "work/measure/planes.json").read_text())[f"{CLIP}_m{MODEL}"]
+    pl = json.loads((ROOT / "work/measure/planes.json").read_text())[a.plane or f"{CLIP}_m{MODEL}"]
     n, d, mpu = np.array(pl["n"]), pl["d"], pl["m_per_u"]
     P = json.loads((ROOT / f"work/measure/picks/{CLIP}_m{MODEL}_auto.json").read_text())
     A = np.array(P[a.axis_pick]["xyz"]); A = A - ((A @ n + d) - a.h_mm / 1000 / mpu) * n   # guess at band height

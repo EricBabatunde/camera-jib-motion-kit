@@ -8,7 +8,7 @@ CP1 needs your explicit sign-off. This pack gives the gate status against the Ph
 
 | # | Criterion | Status | Evidence |
 |---|---|---|---|
-| 1 | Every needed dimension (P2-1) has an entry with value, grade, method, frames and uncertainty | **Not met**: 35 of 56 filled at register rev 3 (was 19); 21 empty. A second round of workers is filling the measurable ones (boom at F, kingpost, spreader, end plate) | Register; P2 report Update 6 |
+| 1 | Every needed dimension (P2-1) has an entry with value, grade, method, frames and uncertainty | **Met for the measurable entries**: 50 of 56 filled at register rev 3 (was 19). The 6 still empty cannot be measured from video: head_mass, the shaft (hidden), the levelling cable spacing (in the cable bundle), the box front and segment lengths (no joint visible) and the end plate (no plate visible). Each carries a reason and a bound | Register; P2 report Updates 6 and 7 |
 | 2 | IF-05 and IF-06 dimensions at grade B or better, or flagged with a design-around | **Met by flagging.** No interface dimension reaches B. Each has a design-around (§3) | Diffs B-P2-05, B-P2-06 |
 | 3 | At least three independent scale references agree within 3 % | **Met.** Phone height in 4255 and in 4258 (via the dolly link), the woman, and the 25 mm counterweight bar agree within 2.7 %. The chairs were rejected (seating floor lower than the jib floor) | Update 4; bar in update 5 |
 | 4 | Balance cross-check (P2-6) within 15 % | **Not testable as written.** The front masses (head, truss) are not measurable from video. Bounded check: counterweight moment 140 to 280 kg·m against about 220 kg·m in front `[assumed]` → consistent | Diff B-P2-07 |
@@ -101,3 +101,28 @@ The user chose option A, approved diffs B-P2-01 to B-P2-12 (applied in blueprint
 | ID | Section | Old | New | Reason | Affects custom instructions? |
 |---|---|---|---|---|---|
 | B-P2-13 | §5.5 tilt; A-03 | Static imbalance ±30 N·m `[assumed]` | ±80 N·m `[assumed]` design allowance: one 1.25 kg plate step at 2.34 m (29 N·m) plus 0.5 kg of head-side error at 9.72 m (48 N·m). Manual override at this imbalance is about a 35 N push at the rear handle | A real crew balances in plate steps; the old figure is finer than achievable | No |
+
+## 7. Closing CP1 (register rev 3)
+
+The six measurement workers filled 31 entries, so 50 of 56 are now filled. The six empty entries cannot be measured from video (§1, criterion 1). The full detail and the per-entry realism checks are in P2 report Updates 6 and 7.
+
+### Findings that matter for the kit
+
+1. **IF-06: there is no bolt pattern on the boom near F.** There is only one Ø52 lightening hole, at s = 338 mm. The tilt sector must clamp on, as the B-P2-06 design-around already says. Two features crowd the clamp zone: the kingpost foot sits on the boom top at s = 189 mm and the spreader at 225 mm. A clamp at s = 0–200 must stay below or beside them, or move to the rear arm. This is decided in P3.
+2. **A ~150 mm disc sits on the tilt axis (−x side).** It could be a levelling pulley or a brake. It occupies the natural position for the tilt drive, and its function must be confirmed before CP2.
+3. **O17 is answered: the yoke is two-sided.** The inner gap is 149 mm, against a boom of 145 × 152 mm at F, so about 2 mm each side.
+4. **L_f fails the ray-angle gate** (0.48°). It is downgraded from C to D, ±800 mm. See B-P2-14.
+5. **IMG_4258 m0 bends round its orbit** by up to 6.7°. This explains the 93 mm pan-axis offset and the −11° boom yaw. Against the local floor, F_height would be 2029 mm instead of 1920 (decision below).
+6. **The front boom looks like a closed box, not a lattice truss.** There are two lateral cross bars, one near F and one near the nose.
+
+### Proposed diff (not applied, needs approval)
+
+| ID | Section | Old | New | Reason | Affects custom instructions? |
+|---|---|---|---|---|---|
+| B-P2-14 | §5.5 pan sizing | J ≈ 2,300 kg·m² (range 2,170 to 2,500); design point 150 N·m peak | J ≈ 2,300 kg·m² (range **2,030 to 2,600**, from L_f 9720 ± 800 at grade D); peak 124 to 153 N·m at α = 0.051 rad/s²; **design point 160 N·m peak** | L_f fails the ray-angle gate (0.48°), so its uncertainty widens. The upper end of J exceeds 150 N·m. 160 N·m covers it, and it is still about a 65 N push at the rear handle for manual override | No |
+
+### Decisions needed to close CP1
+
+1. **F_height:** keep 1920 mm (transferred floor; the IMG_4257 check gives 1942 ± 140) or change to 2029 mm (local floor, with the yoke column vertical within 0.86°). Recommendation: **2029 ± 120 mm, grade C**. The local vertical is confirmed by two independent features. The ±120 mm covers the scale drift that cannot be checked. F_height does not drive the pan or tilt torque. It affects only the nose height and the clearance.
+2. **Approve or reject B-P2-13** (tilt imbalance ±80 N·m) **and B-P2-14** (pan design point 160 N·m).
+3. **Sign off CP1** on register rev 3.

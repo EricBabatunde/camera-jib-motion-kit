@@ -42,5 +42,16 @@
   "shared_frames": 20,
   "m_per_u": 0.2909203682215138,
   "rel_sigma": 0.042
+ },
+ "IMG_4258_bridge_m0_local": {
+  "n": [
+   -0.17216802483713464,
+   -0.9850633455391858,
+   -0.0028942181718553117
+  ],
+  "d": 6.022144236214754,
+  "m_per_u": 0.2909203682215138,
+  "rel_sigma": 0.042,
+  "note": "Bridge model own floor (RANSAC on 433 floor points 1-3 m from the jib, rms 9.9 mm, normals within 10 deg of the transferred one). 5.0 deg from IMG_4258_bridge_m0: IMG_4258 m0 bends progressively round the orbit (local floor 0.3 deg at f0-300 -> 6.7 deg at f706-931), so the transferred plane is wrong near the jib. Yoke hole column leans 0.86 deg from this normal vs 4.24 deg from the transferred one. Scale unchanged (inherited from m0 via shared cameras; scale drift not checkable)."
  }
 }

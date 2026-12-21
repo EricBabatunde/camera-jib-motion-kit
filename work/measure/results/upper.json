@@ -1,0 +1,218 @@
+{
+ "_note": "upper worker (Phase 2): kingpost, near-F lateral spreader, boom box/truss lengths, truss section, counterweight end plate, head. Bridge model = IMG_4258 bridge (0.2909 m/u +-4.2 %), local frame of the boomF worker: F = pan axis at yoke-bolt height, boom axis d = 34.7 deg nose-up; s = distance along d from F. IMG_4257 m1 1.215 m/u +-5.1 %. Picks: work/measure/picks/*_upper.json. Scripts and overlays: scratchpad/upper/bin.",
+ "skeleton.spreader_from_F": {
+  "value": 225,
+  "unit": "mm",
+  "grade": "C",
+  "method": "IMG_4258 bridge model. Spreader tube centreline from dark-run edge profiles (25 profiles per segment, line rms 1.1-3.3 px) in f01005, f01040, f01062, f01119; each image line back-projected to a plane; 3D line = least-squares intersection (plane residuals <= 10 mm over +-600 mm). Value = position along the boom axis d (through F) of the closest approach of the spreader axis to the boom axis.",
+  "frames": [
+   "IMG_4258_f01005",
+   "IMG_4258_f01040",
+   "IMG_4258_f01062",
+   "IMG_4258_f01119"
+  ],
+  "uncertainty": "+-20 mm (leave-one-out 225-226 mm; F origin +-10 mm; scale 4.2 % = 9 mm)",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "GATE: f01119 is the only view at a large angle to the others (plane angles 24-27 deg to f01005/f01040/f01062; those three are 1-4 deg apart), so the along-boom position rests mainly on f01119 + any one of the others; passes the 5 deg gate. The spreader axis passes 114 mm (perpendicular) from the boom axis, i.e. it sits on the boom top face (box half-height ~76 + tube radius ~12 + saddle). It crosses the boom 88.5 deg to it and 3.4 deg from horizontal (bridge vertical may lean ~2.5 deg). It passes 32 mm in front of the kingpost axis (kingpost foot at s = 189 mm, same model): the two tubes (r 12 + 21 mm) are in contact, i.e. the spreader is clamped to the front of the kingpost base. A second, separate cross bar exists near the nose (IMG_4257 f00322, IMG_4262): see sa5_head.nose_bracket notes. Clip list in the yaml named IMG_4257/IMG_4254; the 4257 triangulation of the spreader fails the gate (ray angles 2-6 deg, 10-16 px), so the bridge model is used.",
+  "plausibility": "Plausible: a lateral spreader clamped at the kingpost foot, ~0.2 m in front of the pivot, is the usual arrangement (it and the kingpost share one clamp block above the blue box). It does not interfere with the yoke (cheeks end below the boom top)."
+ },
+ "skeleton.spreader_half_span": {
+  "value": 680,
+  "unit": "mm",
+  "grade": "C",
+  "method": "Ratio method anchored on the bridge model. (1) Bridge: the telescope clamp knob on the +x arm lies 486 mm from the boom crossing along the spreader axis (ray-to-line in 4 views: 467, 476, 513, 488 mm; rays miss the line by 2-12 mm). (2) Knob-to-end ratio on the same straight line: IMG_4254 f00300 (camera behind on the boom plane, spreader near fronto-parallel): end-to-end 1231 px / knob-to-knob 881 px = 1.397; IMG_4257 m1 (ray-to-line on the 3D spreader line, 3 views): ends -490/-1810 mm, knobs -691/-1629 mm -> 1.40. Half span = 1.40 x 486 = 680 mm (boom centreline to the end eye where the stays attach).",
+  "frames": [
+   "IMG_4258_f01005",
+   "IMG_4258_f01062",
+   "IMG_4258_f01088",
+   "IMG_4258_f01119",
+   "IMG_4254_f00300",
+   "IMG_4257_f00149",
+   "IMG_4257_f00206",
+   "IMG_4257_f00257"
+  ],
+  "uncertainty": "+-40 mm (knob 486 +-20, ratio +-2 %, scale 4.2 %)",
+  "clips": [
+   "IMG_4254",
+   "IMG_4257",
+   "IMG_4258"
+  ],
+  "notes": "Symmetry checked in 4257: midpoint of the knobs (-1160) and of the ends (-1150) agree within 10 mm, so the arms are equal. Direct 4257-scale value (end-to-end/2) 660 mm, but that 3D line has only 2.8 deg between planes (fails gate), so it is a check only. Spreader is telescopic: thick inner tube (OD ~25 mm) from the boom to the knob, a thinner tube from the knob to the end eye. Ends are eyes/discs with stays to the nose (IMG_4261 f00239). IMG_4261 two-view triangulation of the ends failed (1.4-1.9 deg). Not adjusted at a stop; the arms could be set differently on another day.",
+  "plausibility": "Plausible: ~1.36 m overall lateral spreader for a ~9.7 m front arm gives the side stays about 4 deg of lateral angle, a typical ratio for jib lateral bracing; arms short enough for an operator to reach and set by hand."
+ },
+ "sa3_boom.spreader_od": {
+  "value": 25.1,
+  "unit": "mm",
+  "grade": "C",
+  "method": "IMG_4258 bridge model. Silhouette width of the thick (inner) spreader tube from the dark-run edges (both silhouettes, 25 profiles per segment) x distance to the 3D spreader line / focal (3136 px). Per view medians: f01005 23.3, f01040 26.8, f01062 27.0, f01119 23.1 mm (camera 0.7-1.2 m).",
+  "frames": [
+   "IMG_4258_f01005",
+   "IMG_4258_f01040",
+   "IMG_4258_f01062",
+   "IMG_4258_f01119"
+  ],
+  "uncertainty": "+-2.5 mm (view spread +-2, scale 4.2 % = 1, specular top edge excluded so possibly 1 mm low)",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Inner (thick) tube between the boom and the clamp knob. The outer telescoping tube is visibly thinner (IMG_4254 f00300 roughly 0.6-0.7x by eye; not measured). Near 25 mm / 1 in tube: [assumed standard] 25 mm logged, not adopted.",
+  "plausibility": "Plausible: a ~25 mm steel or aluminium tube carrying only stay tension as a short (0.5 m) compression strut; matches the 25 mm counterweight bar size class."
+ },
+ "skeleton.kingpost_height": {
+  "value": 1007,
+  "unit": "mm",
+  "grade": "C",
+  "method": "Head block (pulley) centre above the boom axis, along the kingpost axis. (a) IMG_4257 m1: kingpost centreline 3D line from image lines in f00149, f00206, f00242, f00257, f00267 (line rms 0.5-3.6 px, plane residuals <= 3 mm, max plane angle 6.3 deg: gate passed). Head block by ray-to-line (ray-line angle 80 deg) in f00257 and f00267. Spreader crossing on the kingpost by the apparent image crossing of the kingpost and spreader centrelines, ray-to-line, 5 views: param -314..-339 mm. Block - crossing = 890 mm (+-12). (b) IMG_4258 bridge model: kingpost axis (lines in f01189, f01249, f01283) passes 7 mm from the boom axis at s = 189 mm and 88.3 deg to it; the spreader's closest point on it is 117 mm above the boom axis. H = 890 + 117 = 1007 mm.",
+  "frames": [
+   "IMG_4257_f00149",
+   "IMG_4257_f00206",
+   "IMG_4257_f00242",
+   "IMG_4257_f00257",
+   "IMG_4257_f00267",
+   "IMG_4258_f01189",
+   "IMG_4258_f01249",
+   "IMG_4258_f01283"
+  ],
+  "uncertainty": "+-65 mm (scale 5.1 % = 46, crossing/offset +-30, kingpost line direction +-2 %)",
+  "clips": [
+   "IMG_4257",
+   "IMG_4258",
+   "IMG_4261"
+  ],
+  "notes": "Check: block height above the floor in 4257 = 2770/2784 mm; predicted from F_height 1920 (IMG_4258, independent scale) + 1007 cos 34 deg = 2755 mm: agrees within 1 %. Kingpost foot at s = 189 mm forward of F, on the boom centreline (7 mm). Above the block centre: stay attachment tip ~70 mm; below it: tube end cap ~174 mm (IMG_4261 3-view triangulation, phone scale, 4.5 deg ray angle: fails gate, indicative only). So the 42 mm tube top is ~830 mm and the stay tip ~1080 mm above the boom axis. IMG_4257 kingpost line tilts 21 deg from vertical vs 33 deg in the bridge model: its direction is weak in depth (6.3 deg), which changes the along-line length by < 2 %. IMG_4255 late frames could not be used (camera baseline 0.12 m).",
+  "plausibility": "Plausible: a ~1 m kingpost on a 9.7 m front arm gives the front stay ~6 deg to the boom; stay tension for ~25 kg (head + truss share) at ~6-9 m is roughly 1.5-2 kN, fine for doubled ~5 mm rope, and a 1 m length of 42 mm tube in compression has a large buckling margin. Head block at ~2.8 m above the floor is reachable from a step ladder for rigging."
+ },
+ "sa3_boom.box_front_length": {
+  "value": null,
+  "unit": "mm",
+  "grade": null,
+  "method": "Attempted: (1) silhouette-width profile along the boom in IMG_4257 f00322 (16 stations, s 0.7-8.5 m, distances from a boom line built from the kingpost foot (s 189) and L_f); (2) straightened strip along the boom in f00267; (3) visual search for flanges, sleeves or colour changes in IMG_4257 f00267/f00322, IMG_4261 f00239/f00264, IMG_4254 f00300, IMG_4262 f00212.",
+  "frames": [
+   "IMG_4257_f00267",
+   "IMG_4257_f00322",
+   "IMG_4261_f00239",
+   "IMG_4261_f00264",
+   "IMG_4254_f00300",
+   "IMG_4262_f00212"
+  ],
+  "uncertainty": "n/a",
+  "clips": [
+   "IMG_4257",
+   "IMG_4261",
+   "IMG_4254",
+   "IMG_4262"
+  ],
+  "notes": "NOT MEASURED. No joint can be identified with confidence at video resolution: the boom reads as one continuous light-grey box from the blue box to the nose with a regular row of bolt/rivet dots and cables along the top. One candidate step in the lower silhouette is seen in IMG_4261 f00239 at about px (1400,2110), roughly a quarter of the way from the blue box to the nose in that view; IMG_4261 cannot place it in 3D (kingpost/spreader planes 0.8-2.3 deg apart, gate fails), so it is not converted to a length. Best bound: 0 < box_front_length < L_f = 9720 mm; the width profile shows no step larger than ~15 mm between s ~1.2 and ~8.5 m. The near-F grey box (145 x 152) and the front sections appear about the same size in every view.",
+  "plausibility": "n/a (not measured). A transportable 9.7 m arm would normally break into 3-5 pieces of <= 2.5-3 m each; this cannot be confirmed here."
+ },
+ "sa3_boom.truss_segment_lengths": {
+  "value": null,
+  "unit": "mm",
+  "grade": null,
+  "method": "As box_front_length.",
+  "frames": [
+   "IMG_4257_f00267",
+   "IMG_4257_f00322",
+   "IMG_4261_f00264",
+   "IMG_4262_f00212"
+  ],
+  "uncertainty": "n/a",
+  "clips": [
+   "IMG_4257",
+   "IMG_4254",
+   "IMG_4261",
+   "IMG_4262"
+  ],
+  "notes": "NOT MEASURED: joints not resolvable (see box_front_length). Constraint for CAD: box + segments = L_f 9720 mm (to the nose tip). FLAG L_f: in IMG_4257 m1 the frames that see the nose (f00287-f00365) have camera centres within 0.05-0.17 m of each other at ~10-11.6 m range, i.e. the nose triangulation behind L_f has ray angles of only ~0.3-1 deg (fails the 5 deg gate); its depth relies on the pose chain. Here, a boom line built from the kingpost foot and L_f reproduces a 32.9-33.6 deg tilt and a nose 7.0-7.1 m above the floor (f00267/f00322), consistent with the 34 +-1.5 deg tilt from IMG_4258 - a consistency check, not an independent length.",
+  "plausibility": "n/a (not measured)."
+ },
+ "sa3_boom.truss_section": {
+  "value": {
+   "apparent_width_mm": 136,
+   "apparent_width_range_mm": [
+    119,
+    145
+   ],
+   "chord_od_mm": null,
+   "section_type": "closed box (not a lattice) as seen"
+  },
+  "unit": "mm",
+  "grade": "D",
+  "method": "IMG_4257 f00322: silhouette width (B-R colour contrast, half-threshold run) on 16 profiles across the boom, converted with the camera-to-boom distance from a boom line through the kingpost foot (s 189 mm) and the nose at L_f; stations at s 1.7-8.5 m after removing two outliers (speaker/lamp behind the boom: 206, 290 mm). Values 119-145 mm, median 136 mm, no consistent taper.",
+  "frames": [
+   "IMG_4257_f00322",
+   "IMG_4262_f00212"
+  ],
+  "uncertainty": "+-25 mm (distance from L_f-anchored line +-8 %, edge contrast low, apparent width of a square box = side x (|cos|+|sin|) of the view angle so the true side is 0.71-1.0 x apparent: ~96-136 mm)",
+  "clips": [
+   "IMG_4257",
+   "IMG_4262"
+  ],
+  "notes": "FLAG (conflicts with identification.md and the yaml word 'truss'): in IMG_4262 f00212 and IMG_4257 f00322 the front sections look like closed faces with printed lettering and a row of fasteners, not an open lattice; no chord tubes or diagonals are visible, so chord OD is null. It may be a closed box or a truss with infill panels/cover; cannot be settled at this resolution. Width/height not separated (only one silhouette direction per view). The same method reads 111-124 mm at s 0.9-1.2 m where the box is known to be 145 mm, so it may read ~10-20 % low near F (cables/low contrast); target C not reached.",
+  "plausibility": "Plausible: a ~100-140 mm light alloy box carrying a ~10 kg head at ~10 m with kingpost stays is credible; a section of the same size as the 145 mm root box with stays taking the bending is typical of stayed church jibs."
+ },
+ "sa4_counterweight.end_plate_size": {
+  "value": null,
+  "unit": "mm",
+  "grade": null,
+  "method": "Looked for in IMG_4254 f00022 (rear end from behind/above), IMG_4255 f00152 (side), IMG_4257 f00009/f00059 (above), IMG_4260 f00611-f00679.",
+  "frames": [
+   "IMG_4254_f00022",
+   "IMG_4255_f00152",
+   "IMG_4257_f00009",
+   "IMG_4257_f00059"
+  ],
+  "uncertainty": "n/a",
+  "clips": [
+   "IMG_4255",
+   "IMG_4254",
+   "IMG_4260",
+   "IMG_4257"
+  ],
+  "notes": "NOT MEASURED. No single flat rear end plate is visible: the upper bar passes through a short block at the boom's rear end (IMG_4254 f00022, wrapped in tape), with black side brackets/collars at the plate stacks (IMG_4255 f00152); the lower bar (293 mm below, sa4 bar_positions) is hidden behind padlocked plates and chains. The only scaled view without moving-boom problems (IMG_4257 early frames) sees it from above at a steep angle, mostly covered by plates. Best bound for a modelling placeholder: height >= upper-to-lower bar spacing 293 mm + one bar (~25 mm) + margins, i.e. ~350-400 mm; width about the rear boom width 123-153 mm; thickness not seen. Target B cannot be met from this footage (D-01).",
+  "plausibility": "n/a (not measured). The bound (~150 x ~375 mm carrying two 25 mm bars, 60-120 kg) is a normal size for a jib end bracket."
+ },
+ "sa5_head.head_envelope": {
+  "value": {
+   "W": 390,
+   "H": 510,
+   "L": null
+  },
+  "unit": "mm",
+  "grade": "D",
+  "method": "Silhouette bounding box of the remote head + camera below the nose block. (a) IMG_4257 f00322: 110 x 137 px at 11.6 m (camera-to-nose distance from the L_f-anchored boom line; f 2999 px) -> 426 x 530 mm. (b) IMG_4262 f00212: 310 x 425 px (below the nose block), scaled by the front-boom width near the nose (~111 px = ~130 mm, from truss_section) -> 363 x 497 mm. Value = mean.",
+  "frames": [
+   "IMG_4257_f00322",
+   "IMG_4262_f00212"
+  ],
+  "uncertainty": "+-20 % (each scale +-10-20 %; silhouettes are projections at two different view directions; L unseen)",
+  "clips": [
+   "IMG_4262",
+   "IMG_4257"
+  ],
+  "notes": "Projected silhouette sizes, not true L x W x H: W is the horizontal image extent, H the vertical extent from under the nose block to the camera bottom. The head is an L-shaped arm (pan unit under the nose, arm down and to one side, camera on the tilt cradle). L (depth along the view) is not seen; assume ~W for clearance. Both scales depend on L_f or on the truss width; neither is independent. Target D met only nominally.",
+  "plausibility": "Plausible: ~0.4 x 0.5 m is the envelope of a small two-axis remote head with a compact camcorder; mass of the order of 8-12 kg [assumed], consistent with the 10 kg used for inertia."
+ },
+ "sa5_head.nose_bracket": {
+  "value": {
+   "mount_block_W": 117,
+   "mount_block_H": 94,
+   "nose_bar_half_span": 610
+  },
+  "unit": "mm",
+  "grade": "D",
+  "method": "IMG_4262 f00212 image ratios scaled by the front-boom width near the nose (~111 px = ~130 mm, 1.17 mm/px): dark mount block at the nose end 100 x 80 px; nose cross bar ends (830,1210) and (1960,1150), boom crossing ~(1440,1190): arms 610 / 520 px -> half span ~610 mm (mean of arms 565 px x 1.08-1.17 mm/px).",
+  "frames": [
+   "IMG_4262_f00212",
+   "IMG_4257_f00322"
+  ],
+  "uncertainty": "+-20-30 % (scale from an apparent width; bar may not be fronto-parallel: the two arms differ by 16 %)",
+  "clips": [
+   "IMG_4262"
+  ],
+  "notes": "The nose bracket proper (the levelling cradle the head hangs from) is too small and soft at this range to size beyond a ~120 x ~95 mm block. A second lateral cross bar sits on the boom about one boom-width behind the nose (IMG_4262, IMG_4257 f00322 pick 'spreader_L' in IMG_4257_m1.json) with stays from its ends; it is a separate part from the near-F spreader (skeleton.spreader_*). Its position along the boom was not measured. The right arm in IMG_4257 f00322 is confused by a speaker rod behind it.",
+  "plausibility": "Plausible: a ~1.2 m nose cross bar matching the ~1.36 m near-F spreader forms the lateral stay box; a ~0.1 m mount block is a normal size for a head mounting cradle."
+ }
+}

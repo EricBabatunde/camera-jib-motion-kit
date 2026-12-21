@@ -1,0 +1,4 @@
+{"_note":"upper worker single-view picks, IMG_4262 f00212 (model has 2 images, unscaled; image-ratio use only).",
+ "head_bbox":{"IMG_4262_f00212.jpg":[[1065,1690],[1375,2185]]},
+ "nose_mount_block_bbox":{"IMG_4262_f00212.jpg":[[1210,1690],[1310,1770]]},
+ "nose_bar_L_end":{"IMG_4262_f00212.jpg":[830,1210]},"nose_bar_R_end":{"IMG_4262_f00212.jpg":[1960,1150]},"nose_bar_boom_cross":{"IMG_4262_f00212.jpg":[1440,1190]}}
