@@ -63,16 +63,18 @@ skeleton:
       \ front 32.5\xB0"
   tilt_pan_offset:
     desc: Horizontal offset tilt axis to pan axis (0 if intersecting)
-    value: null
+    value: 23
     unit: mm
-    grade: null
+    grade: D
     target_grade: B
-    method: null
-    frames: []
-    uncertainty: null
+    method: Pan axis (centre of the silhouette fits at h 1635 and 1675) to the tilt axis line (through the cheek top bolt,
+      normal to the cheek face from the 3D edge lines), horizontal. 25 and 21 mm.
+    frames:
+    - IMG_4258 bridge model
+    uncertainty: +-20 mm
     clips:
     - IMG_4258
-    notes: null
+    notes: 'Intersecting within uncertainty; model as 0 with a +-25 mm adjustment in the kit (CLAUDE.md: adjustment for uncertainty).'
   kingpost_height:
     desc: Kingpost top above F
     value: null
@@ -350,28 +352,39 @@ sa1_tripod:
 sa2_fulcrum:
   pan_base_dia:
     desc: Stationary pan base / bowl diameter
-    value: null
+    value: 174
     unit: mm
-    grade: null
+    grade: C
     target_grade: B
-    method: null
-    frames: []
-    uncertainty: null
+    method: 'Round flange just above the tripod crown at h 1635 mm: 99 tangent lines, rms 3.8 mm, fit +-1 mm. IMG_4258 bridge
+      model, joint scale 0.2909 m/u (+-4.2 %). Silhouette-tangent cylinder fit (work/tools/silhouette_cyl.py): right-hand
+      silhouette edge on the band row in each view -> vertical tangent plane -> circle fit; camera azimuth coverage ~200 deg
+      (f00706-f01313). Left edges rejected (dark clutter: legs, boom).'
+    frames:
+    - IMG_4258_f00706..f01313 (106 views)
+    uncertainty: +-8 mm (scale 7 mm, edge blur ~2 mm)
     clips:
     - IMG_4258
-    notes: null
+    notes: 'Overlays checked: every edge lands on the flange rim. Below it (h 1610) the three-lobed crown with leg-hinge lugs
+      does not fit a circle.'
   pan_rot_band_dia:
     desc: 'IF-05: rotating pan part clampable band diameter'
-    value: null
+    value: 163
     unit: mm
-    grade: null
+    grade: D
     target_grade: B
-    method: null
-    frames: []
-    uncertainty: null
+    method: 'Upper disc at h 1655-1675 mm, separated from the 174 mm flange by a groove: 98-99 tangent lines, rms 5.1-5.3
+      mm. IMG_4258 bridge model, joint scale 0.2909 m/u (+-4.2 %). Silhouette-tangent cylinder fit (work/tools/silhouette_cyl.py):
+      right-hand silhouette edge on the band row in each view -> vertical tangent plane -> circle fit; camera azimuth coverage
+      ~200 deg (f00706-f01313). Left edges rejected (dark clutter: legs, boom).'
+    frames:
+    - IMG_4258_f00706..f01313 (106 views)
+    uncertainty: +-10 mm
     clips:
     - IMG_4258
-    notes: null
+    notes: 'Taken as the rotating part (the groove is read as the pan bearing split) - inferred, not seen moving. Band is
+      short (~35 mm, h ~1645-1680). Alternative IF-05 clamp surface: the rotating yoke upright (80 x >=140 box). Decide at
+      CP2.'
   pan_rot_band_height:
     desc: 'IF-05: clampable band height and position'
     value: 1670
@@ -389,8 +402,8 @@ sa2_fulcrum:
     uncertainty: +-70 mm
     clips:
     - IMG_4258
-    notes: Pan body (candidate IF-05 band) spans roughly 1.60-1.67 m between the tripod crown and the top plate. Diameter
-      not yet measured; underside views are too dark for corners.
+    notes: 'Rev 2b: lower flange (dia 174) at ~1620-1640 mm, upper disc (dia 163) at ~1645-1680 mm, top plate corner 1670
+      mm. Pan body is therefore ~1.62-1.68 m.'
   yoke_plate_t:
     desc: Yoke side plate thickness
     value: null
@@ -448,7 +461,9 @@ sa2_fulcrum:
     uncertainty: null
     clips:
     - IMG_4258
-    notes: null
+    notes: Unresolved. The near cheek's outer face (bolt head) is 84-89 mm from the pan axis along the tilt axis, i.e. about
+      the flange radius; with a cheek section >=140 mm deep this suggests a single upright with the boom pivoting beside it
+      rather than a two-cheek yoke. Far side never seen. Flag for CP1.
   tilt_shaft_dia:
     desc: Tilt pivot shaft / boss diameter
     value: null
