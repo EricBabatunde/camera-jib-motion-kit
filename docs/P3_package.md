@@ -153,6 +153,8 @@ Also read:
 
 | B-P3-10 | Forward dependency F-06 | "Footage, and the operator's own account (the user operates it)" | "An experienced operator contacted by the user (the user has not operated the jib); questions in `docs/operator_questions.md`. The footage shows only the parked pose" | The user stated on 2026-12-21 that they have not used the jib | Yes: the custom instructions' user profile should not imply operating experience | Pending |
 
+| B-P3-11 | §5.5 tilt sizing basis; Phase 10 entry | n/a | Tilt drive sized on the **hand-operable bound**: gravity + plate step ≤ 165 N·m `[assumed]` (≤ ~70 N hold at the rear handle). Tilt peak 357–411 N·m, continuous 185 N·m, design 500–575 N·m. **Gate before Phase 10:** the operator answers (Q1–Q3) or a bench measurement of the real hold force confirm it; otherwise add a passive spring counterbalance or lower the top soft limit | The model's pendulum torque (331 N·m, 174 N hold) is not humanly plausible for hand operation; the counterweight hang h is grade D and sensitive (≈ 40 mm per degree) | No | Approved by the user 2026-12-21; applied at close-out |
+
 The agent adds rows as the phase uncovers conflicts.
 
 ## 8. Results
@@ -167,6 +169,7 @@ The agent adds rows as the phase uncovers conflicts.
 | C4 budget | User (2026-12-21): **1,500** for the drive hardware of both axes (currency taken as US$, as proposed `[assumed]`) |
 | Q-feel (P3-3) | User (2026-12-21): has not operated the jib; assume the boom **swings back to level** (pendulum) `[assumed]` until an experienced operator answers (`docs/operator_questions.md`) |
 | Q-balance angle | Unknown; size for the **level-balance** case (−53 to +331 N·m, the larger torque) `[assumed]` |
+| Tilt sizing basis | User (2026-12-21): hand-operable bound (B-P3-11) |
 | 1 Skeleton traceable | |
 | 2 Sizing report | |
 | 3 Torque margin | |

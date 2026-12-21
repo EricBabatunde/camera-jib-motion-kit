@@ -99,3 +99,24 @@ The CoG lies on the tilt axis along the boom (balanced) and **296 mm below the b
    - a power-off brake (which blocks manual override);
    - a lower top soft limit.
 4. **Tilt sizing will dominate.** Worst-case tilt torque ≈ $J_\theta\alpha$ + friction + gravity = 172 + 20 + 331 ≈ **520 N·m** at +33° when balanced level, or about 410 N·m when balanced at 14°. That is about 2.5× the pan figure, and P3-4 sizes for it.
+
+## P3-4 Drive sizing
+
+### Part 1: axis requirements (output side)
+
+The script is `cad/sizing/requirements.py` and its output is `P3_requirements.json`. It uses:
+
+$$\tau_{peak} = J\alpha + \tau_f + \tau_g + \tau_{step},\qquad \tau_{design} = 1.4\,\tau_{peak}$$
+
+- τ_f = 20 N·m per axis `[assumed]`.
+- τ_step = 1.25 kg at the counterweight + 0.5 kg at the head = 76–80 N·m `[assumed, B-P2-13]`.
+- The 40 % margin is `[assumed]`.
+
+| Case | Pan peak / design | Tilt peak / continuous / design | Hand force at the rear handle |
+|---|---|---|---|
+| Model, base | 191 / 267 | 600 / 427 / 839 | Tilt hold **174 N**: not plausible |
+| Model, upper band | 242 / 339 | 957 / 732 / 1340 | Tilt hold 305 N: not plausible |
+| **Sizing: hand-bound, base J** | **191 / 267** | **357 / 185 / 500** | Pan 82 N; tilt hold 71 N |
+| **Sizing: hand-bound, upper-band J** | **242 / 339** | **411 / 185 / 575** | Pan 104 N; tilt hold 71 N |
+
+All torques are in N·m. Speed is ≤ 0.103 rad/s (0.98 rpm) on both axes, and the mechanical power is ≤ 40 W per axis. **Design targets: pan 340 N·m peak, tilt 575 N·m peak and 185 N·m continuous**, at ≥ 1 rpm (B-P3-11; the user chose the hand-operable bound on 2026-12-21).
