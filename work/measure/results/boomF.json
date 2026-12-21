@@ -1,0 +1,213 @@
+{
+ "_note": "boomF worker (Phase 2): boom section at F, IF-06 holes, yoke gap, tilt shaft, levelling cables/pulley, stay. IMG_4258 bridge model, joint scale 0.2909 m/u +-4.2 %. Local frame: F = pan axis at yoke-bolt height (1920 mm); x = pan axis -> yoke bolt (horizontal, toward near cheek); z up. Boom section frame: d = boom axis (34.7 deg nose-up, yaw -11 deg from x-normal, from clean silhouette planes), ex = x minus its d-component, eu = d x ex (up). s = distance along d from F (forward positive).",
+ "sa3_boom.hole_dia": {
+  "value": 51.7,
+  "unit": "mm",
+  "grade": "C",
+  "method": "IMG_4258 bridge model (0.2909 m/u +-4.2 %). Large round hole in the boom box near F. Rim segmented per view (dark-blob ellipse, Otsu or mid-level threshold, visually checked), then a 3D circle fitted to the rim contours in 12 views: centre (3), in-section normal angle (normal constrained perpendicular to the boom axis) and radius; residual = contour-to-projected-circle distance. Independent groups: underside views f01031-f01068 (6 views) D 51.6 mm; +x side views f01139-f01283 (5 views) D 52.1 mm; all 12 views D 51.7 mm.",
+  "frames": [
+   "IMG_4258_f01031",
+   "f01035",
+   "f01040",
+   "f01044",
+   "f01050",
+   "f01058",
+   "f01068",
+   "f01139",
+   "f01156",
+   "f01211",
+   "f01249",
+   "f01283"
+  ],
+  "uncertainty": "+-1 mm fit spread (groups 51.6-52.1), +-2.2 mm scale (4.2 %); contour rms 4.4-5.3 px (soft rim, aperture of a sheet-metal hole seen obliquely). Total about +-3 mm (6 %): grade C.",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "This is a ~52 mm clearance/lightening or access hole, not a bolt hole. No small bolt holes were resolved on the boom box between F and s ~ 600 mm (they would be <~25 px at 1 m). Hole centre: section (x +52, u +2.5) mm, s = 338 mm forward of F (both groups agree within 4 mm; centre triangulation mean residual 2.7 px underside / 3.6 px side; ray angles 25.8 / 37.2 deg: gate passed). The face carrying it has its normal 40 deg below horizontal on the +x side (lower facet). Near 50 mm (2 in) hole-saw size: [assumed standard] 50 mm logged, not adopted. Rear top-face holes (IMG_4257) were not re-measured here.",
+  "plausibility": "Plausible: a 52 mm hole in a ~140 x 150 mm steel box section removes about a third of the facet width locally; for a hand-pushed jib the box near F carries roughly 1-2 kN shear and ~1-2 kN.m bending (10 kg head at 9.7 m plus truss), far below what even a 2 mm wall box of this size can take, so a lightening/cable hole near the pivot is credible."
+ },
+ "sa3_boom.box_h_at_F": {
+  "value": 152,
+  "unit": "mm",
+  "grade": "C",
+  "method": "IMG_4258 bridge model. Prism silhouette method: at stations s = 150-650 mm forward of F, scan lines across the projected boom axis in each view; the dark-to-bright silhouette pixel on each line is fitted as an image line (robust, per view and side), back-projected to a plane, and accepted only if the plane contains the boom axis (|n.d| < 0.02) and the image-line rms < 2 px. Boom axis d solved from these planes: 34.7 deg nose-up (leave-one-out 34.3-35.6), yaw -11 deg vs the pan-axis->yoke-bolt direction. Bottom: four clean silhouettes from both sides (f00764, f00804 from -x; f01211, f01249 from +x): u = -75.4, -82.4, -67.4, -72.2 mm -> -74 +-6. Top: -x side views (f00764, f00804, f00840) give u = +74 to +83 at s 300-550 (rms higher: a purple cable lies along the top edge); projected model corner (x -70, u +78) lands on the top edge in f00804/f00840. Depth = 74 + 78 = 152 mm.",
+  "frames": [
+   "IMG_4258_f00764",
+   "f00804",
+   "f00840",
+   "f00877",
+   "f01211",
+   "f01249"
+  ],
+  "uncertainty": "+-6 mm bottom spread, +-5 mm top (cable on the edge, may add up to ~8 mm), +-6 mm scale (4.2 %): total about +-10 mm (6.5 %).",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Measured over s = 150-650 mm forward of F (the box is not visible clear of the yoke, blue box and cables at s < 150). No taper detectable over that range (bottom silhouettes straight to 1 px). Matches the rear-end figure 153 mm incl. facets (IMG_4257, grade D) - read there as a width; at the rear the key was ambiguous. Boom tilt 34.7 deg independently confirms skeleton.tilt_range (32.5-36). FLAG: the boom axis yaw of -11 deg against the x axis (pan axis -> yoke bolt) is not physical for a pivot; most likely the pan-axis position (fitted at 1635 mm, 285 mm lower, with a ~2.5 deg tilted vertical) is ~15-20 mm off in y, which rotates x by ~10 deg because the bolt is only 93 mm from the axis. Positions across the boom (x) at s ~ 340 mm inherit this; sizes do not.",
+  "plausibility": "Plausible: a ~150 mm deep steel box at the pivot of a ~10 m jib (front moment roughly 10 kg x 9.7 m + truss ~ 1.5-2 kN.m) gives bending stresses of a few MPa for a 2-3 mm wall; jibs are sized for stiffness, and 150 mm at the root tapering to the truss is typical."
+ },
+ "sa3_boom.box_w_at_F": {
+  "value": 145,
+  "unit": "mm",
+  "grade": "C",
+  "method": "IMG_4258 bridge model, same prism-silhouette frame as box_h_at_F (d = 34.7 deg up, yaw -11 deg). Left (-x) extreme: two clean underside silhouettes f01005 and f01014 (rms 1.9 / 0.4 px, |n.d| <= 0.013) -> x = -69.1 and -70.3 mm. Right (+x) extreme not seen clean (cables lie along that edge and the blue box is behind it). Lower bound for the right extreme from the 52 mm hole: centre x = +52 (two independent groups 50-54), on a face inclined so the rim reaches x ~ +69, plus wall material -> right extreme >= ~+72. Upper bound: yoke inner gap 149 mm (sa2_fulcrum.yoke_gap; boom passes between the cheeks). Width = 142-149 -> 145 mm.",
+  "frames": [
+   "IMG_4258_f01005",
+   "IMG_4258_f01014",
+   "hole group f01031-f01068",
+   "hole group f01139-f01283"
+  ],
+  "uncertainty": "+-5 mm bound range, +-6 mm scale: about +-8 mm (5.5 %).",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Grade C, not B: one side is a direct silhouette, the other a bound. Box centre about x ~ +2 with this width, consistent with the yoke centre (+2.5) - but x positions carry the yaw flag (see box_h_at_F). The rear top-face width 123 flat / 153 with facets (IMG_4257, grade D) is consistent with a box of ~145 at F. A second clip (IMG_4259, after scale link) should see the +x side against the floor.",
+  "plausibility": "Plausible: ~145 x ~150 mm near-square box in a 149 mm yoke gap leaves ~2 mm per side - a tight but normal pivot fit (spacer washers usually take it up). A 145 mm box is in line with the 75 mm dolly tubes and 42 mm kingpost of a light church jib."
+ },
+ "sa3_boom.box_facet": {
+  "value": {
+   "lower_plus_x_facet_normal_below_horizontal_deg": 40,
+   "bottom_ridge_x": -14,
+   "note": "see notes"
+  },
+  "unit": "mm / deg",
+  "grade": "D",
+  "method": "IMG_4258 bridge model. (1) 3D circle fit of the 52 mm hole rim in 12 views with the normal constrained perpendicular to the boom: the face carrying it has its normal 39-42 deg below horizontal on the +x side (three groups: 39.6, 38.9, 41.8 deg). (2) Underside view f01031: a crease between a light -x face and the face with the hole, refined to 3.8 px rms, plane contains d (n.d -0.005): crease at x ~ -16 mm at the bottom level u = -74. (3) The hole face plane extended to u = -74 meets it at x = -12: consistent with a bottom ridge or narrow bottom flat near x ~ -14.",
+  "frames": [
+   "IMG_4258_f01031",
+   "IMG_4258_f01040..f01068",
+   "IMG_4258_f01139..f01283",
+   "IMG_4258_f01076"
+  ],
+  "uncertainty": "facet angle +-5 deg; crease position +-10 mm; overall layout uncertain",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Not a small corner chamfer near F: the lower +x face carrying the hole is a large inclined face (seen nearly face-on in f01076 from +x/below). Two readings fit the data and cannot be separated at this resolution: (a) a section with a V-shaped or narrow bottom and large lower facets (~50 deg slope) up to the vertical sides; (b) a deep-chamfered box. Against (a): from -x (f00804, f00840) the -x side looks like one flat face to the bottom silhouette, with only a thin lit strip at the bottom edge; the section may be asymmetric or the -x lower facet small. The rear (IMG_4257) showed a flat top 123 mm with ~15 mm facets each side. Do not model the bottom as flat without this caveat; target C not reached.",
+  "plausibility": "Plausible for a fabricated/folded steel boom root: inclined lower faces at the pivot are common to clear the yoke base when tilting nose-down; a ~50 deg facet with a cable/lightening hole is credible."
+ },
+ "sa3_boom.IF06_holes_at_F": {
+  "value": {
+   "boom_holes": [
+    {
+     "dia": 51.7,
+     "s_from_F": 338,
+     "side": "+x (near-cheek side) lower inclined face",
+     "height_on_section_u": 2.5,
+     "x": 52
+    }
+   ],
+   "other_features": [
+    {
+     "what": "T-handle clamp knob hanging under the boom",
+     "s_from_F": 241,
+     "u": -137,
+     "x": 9,
+     "grade": "D"
+    }
+   ],
+   "existing_non_tilting_holes": "yoke cheek: 3 x dia ~6.5, pitch 52.3, 65.5 below the axle bolt (sa2_fulcrum, already measured)"
+  },
+  "unit": "mm",
+  "grade": "C",
+  "method": "IMG_4258 bridge model: hole as in sa3_boom.hole_dia (centre gated: mean residual 2.7 px underside group / 3.6 px side group, ray angles 25.8 / 37.2 deg). Mirrored position on the -x side checked in clean -x views f00804, f00840, f00900, f00931: no hole. Knob: two-view triangulation f01031 + f01050 (0.7 px, ray angle 15.8 deg) but a third view (f00999) is ~50 px off -> grade D.",
+  "frames": [
+   "IMG_4258_f01031..f01068",
+   "IMG_4258_f01139..f01283",
+   "IMG_4258_f00804",
+   "f00840",
+   "f00900",
+   "f00931"
+  ],
+  "uncertainty": "hole centre +-5 mm along s, +-8 mm across (yaw flag); knob +-30 mm",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Finding for IF-06: there is NO usable bolt-hole pattern on the boom box near F. The only hole is a single 52 mm hole on the +x side, 338 mm forward of F, at about axle height; it is one-sided (not a through bore) and not a mounting pattern. A T-handle clamp knob hangs ~60 mm below the box bottom at s ~ 240 mm (part of some clamp or bracket; its function is unknown) and must be kept clear of a sector. Recommendation (consistent with CLAUDE.md: clamp-on, use existing holes only): the tilt-drive sector should be a split clamp around the box (about 145 x 152 mm, with adjustment +-10 mm and a liner for the inclined lower faces) at s = 0-200 mm, clear of the knob at ~240 and the hole at ~338 mm; the 52 mm hole can at most take a locating pin or cable pass-through. The yoke cheek 3-hole column (non-tilting side) stays the candidate for the motor bracket. Positions along the boom: from F (s); heights: u in the boom section frame (u = 0 on the boom axis through F).",
+  "plausibility": "Plausible: a boom like this is clamped and bolted only where accessories mount; a single large hole near the pivot reads as a cable or lightening hole. A clamp sector on a ~150 mm box needs only ~1-2 kN clamp preload for the tilt torque of a hand-balanced jib (out-of-balance torque tens of N.m), so a clamp-on sector is realistic."
+ },
+ "sa3_boom.stay_dia": {
+  "value": 5.4,
+  "unit": "mm",
+  "grade": "D",
+  "method": "IMG_4258 bridge model. A thin cable against the ceiling/balcony in f01050, f01068, f01092: dark-line centre tracked on 40 cross-profiles per view (line rms 0.7-2.2 px), back-projected planes intersected pairwise to a 3D line. Gate: f01050+f01092 plane angle 10.9 deg (passes); f01050+f01068 4.4 deg (fails, not used for depth). Depth to the line 2070 mm (f01050) and 1927 mm (f01092). Width = FWHM of each strand: f01050 shows TWO parallel strands ~12-15 px apart, each ~8-10 px -> 5.3-6.6 mm; f01092 one dark line 8 px -> 4.9 mm (strands overlapping in that view). Focal 3136 px.",
+  "frames": [
+   "IMG_4258_f01050",
+   "IMG_4258_f01092",
+   "IMG_4258_f01068 (identification only)"
+  ],
+  "uncertainty": "+-1 px edge blur on 8-10 px widths (+-12 %), depth +-5 %, scale 4.2 %: about +-1 mm (20 %).",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Identified as the REAR stay: the 3D line passes about 0.9 m behind F and rises steeply toward the kingpost (direction about 62-70 deg from horizontal), extrapolating to the rear-end region. It appears doubled (two parallel wires ~8-10 mm apart), e.g. a loop through a thimble or two stays to the two sides of the end plate. Front stays not measured (far, against the bright ceiling only in IMG_4257/4261, unscaled). Video blur widens thin dark lines by ~1-3 px, so the true wire may be ~4-5 mm. Near 5 mm wire rope: [assumed standard] 5 mm logged, not adopted. Verify with a second clip.",
+  "plausibility": "Plausible: 4-6 mm galvanised wire rope (MBL roughly 10-20 kN) for stays carrying a few hundred N to ~1 kN on a light 10 m church jib gives a safety factor >10; doubling it is normal practice."
+ },
+ "skeleton.level_pulley_dia_F": {
+  "value": 150,
+  "unit": "mm",
+  "grade": "D",
+  "method": "IMG_4258 bridge model. A large grey disc on the -x (far-cheek) side whose centre the projected tilt axis F falls inside in f00764 and f00840. Diameter from its apparent width (~300 px) at the camera-to-F distance (1.57-1.58 m) in f00764 and f00840: ~150 mm each. A 3D circle fit (rim rays in f00764 + lower silhouette arcs in f01050/f01068 intersected with a plane normal to the tilt axis, plane offset scanned -160..0 mm) did NOT converge (rms 21-39 mm): the underside arcs are probably another part, so the fit is rejected.",
+  "frames": [
+   "IMG_4258_f00764",
+   "IMG_4258_f00840",
+   "rejected: f01050, f01068"
+  ],
+  "uncertainty": "+-30 mm (single-view width at depth, partly occluded by the bolted plate)",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Function not confirmed: it is a disc coaxial (roughly) with the tilt axis outboard of the boom on the far side, partly covered by a bolted plate (the plate-with-bolts the fulcrum worker saw). It may be the levelling pulley/drum, a tilt brake or friction disc, or a cover. The levelling cables were not traced into it. Fails target B; needs a clip from the -x side at closer range or a scaled IMG_4255 view.",
+  "plausibility": "Plausible size for a levelling pulley at the pivot of a 10 m jib (the head-end pulley would usually be the same diameter for 1:1 parallel levelling); also plausible as a tilt friction-brake disc. Either way it sits where a tilt drive would like to go: a real conflict to check for IF-06."
+ },
+ "sa2_fulcrum.tilt_shaft_dia": {
+  "value": null,
+  "unit": "mm",
+  "grade": null,
+  "method": "Not measurable: the tilt shaft is hidden inside the yoke cheeks and the boom, and on the far side behind the disc and bolted plate. Only the near-cheek top bolt head is visible (~19 mm across flats/diameter, grade D, fulcrum worker).",
+  "frames": [
+   "IMG_4258_f01139",
+   "IMG_4258_f00764",
+   "IMG_4258_f00840"
+  ],
+  "uncertainty": "n/a",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Best bound: 12 mm <= shaft <= ~30 mm. Lower bound: if the top bolt is the axle, a ~19 mm head is an M12 class bolt (12 mm shank). Upper bound: the near cheek is 80-82 mm wide and 13 mm thick with the bolt centred; a bore much above ~30 mm would leave thin ligaments. If the large disc (~150 mm) is a hub, the shaft may be larger on that side. Do not design the tilt drive to couple to the shaft; drive the boom through a clamp-on sector (IF-06).",
+  "plausibility": "An M12-M16 bolt as the tilt pivot of a hand-pushed light jib is plausible: double shear across two 13 mm cheeks with a ~1.5-2 kN boom reaction is a few MPa in a 12 mm bolt."
+ },
+ "sa2_fulcrum.yoke_gap": {
+  "value": 149,
+  "unit": "mm",
+  "grade": "C",
+  "method": "Fulcrum worker value (near cheek inner face +77, far cheek inner face -72 from the pan axis, IMG_4258 bridge model). Checked here for consistency by an independent method: the boom box left (-x) face is at 69-70 mm from the boom axis line through F (two clean underside silhouettes, f01005 / f01014, 0.4-1.9 px), and the +x side extends to at least ~+72 (52 mm hole rim on the +x face). A box of 142-149 mm fits the 149 gap centred within a few mm. Not re-measured from the cheek faces themselves.",
+  "frames": [
+   "IMG_4258_f01005",
+   "IMG_4258_f01014",
+   "IMG_4258_f01040..f01068 (fulcrum worker)",
+   "IMG_4258_f01139"
+  ],
+  "uncertainty": "+-6 mm (cheek faces) +-6 mm scale: about +-8 mm (5.5 %)",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Gated B not reached: the inner-face positions depend on the pan-axis location, which this worker found to be suspect (the boom axis appears yawed -11 deg against the pan-axis->bolt direction; see sa3_boom.box_h_at_F). The gap is a difference of two faces measured in the same views, so it is less affected than either face position. Clearance to the boom box: about 0-3 mm each side (expect spacer washers).",
+  "plausibility": "Plausible: a ~145-150 mm boom between two 13 mm cheeks with little clearance is a normal pivot fit."
+ },
+ "skeleton.level_cable_offset": {
+  "value": null,
+  "unit": "mm",
+  "grade": null,
+  "method": "Not measured. In the scaled bridge model the boom top near F is covered by a bundle of signal cables, the blue box and the kingpost base; the levelling cables could not be separated from the signal cables in any view. The top-down clips (IMG_4259, IMG_4254) show cables along the boom top but are phone-scale only (+-9.6 %) and not linked.",
+  "frames": [],
+  "uncertainty": "n/a",
+  "clips": [
+   "IMG_4258",
+   "IMG_4259",
+   "IMG_4254"
+  ],
+  "notes": "Best bound: the levelling cables lie on/above a top face about 123 mm (rear, flat) to ~145 mm (at F, overall) wide, so their spread normal to the boom is < ~145 mm across and, if they wrap a ~150 mm disc at F (unconfirmed), ~150 mm vertically at the pulley. Needs IMG_4259 after its scale link (ratio to the box width would give grade C-D).",
+  "plausibility": "n/a"
+ }
+}

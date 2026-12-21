@@ -294,3 +294,24 @@ Findings:
 5. **Upper tripod leg: one tube or two.** Cannot be resolved at video resolution.
 
 Still owed a second-clip check: frame_top_height, leg sockets, casters, kingpost_od, blue box W (IMG_4259 once linked).
+
+### Update 6b: boom section at F (boomF worker)
+
+Source: IMG_4258 bridge model, scale 0.2909 m/u ±4.2 %. Results file: `work/measure/results/boomF.json`. The register now has 43 of 56 entries filled.
+
+| Key | Value | Grade | Realism check |
+|---|---|---|---|
+| box_h_at_F / box_w_at_F | 152 / 145 mm | C / C | With about 220 kg·m of front moment, a 3 mm wall gives about 25 MPa. Low stress. The 145 mm width fits the 149 mm yoke gap |
+| hole_dia | 51.7 mm | C | A lightening or cable hole, not a bolt hole |
+| IF06_holes_at_F | One Ø52 hole on the +x face only, at s = 338 mm | C | No bolt pattern exists near F, so the tilt sector must clamp on (the B-P2-06 design-around is confirmed) |
+| yoke_gap | 149 mm | C | Consistent with the boom width |
+| box_facet | Large inclined lower +x face | D | Section shape near F is not settled; do not model a flat-bottomed box without a caveat |
+| level_pulley_dia_F | ~150 mm disc, coaxial with the tilt axis, −x side | D | Could be a levelling pulley or a brake disc; function unconfirmed |
+| stay_dia | 5.4 mm (doubled rear stay) | D | 4–6 mm wire rope; safety factor above 10 |
+| tilt_shaft_dia, level_cable_offset | null (shaft hidden, bound 12–30 mm; cables not separable from the signal bundle) | — | — |
+
+Flags:
+1. **Frame error in the bridge model.** In the bridge model's frame, the boom is yawed −11° against the pan-axis-to-yoke-bolt direction, which is impossible for a pivoting boom. This is the same root cause as the 93 mm pan-axis offset. Sizes are unaffected. Positions across the boom near F need the bridge model re-levelled first.
+2. **Method trap.** Two rays from views about 90° apart can nearly intersect even when their picks are wrong, so a low residual on such a pair proves little. Triangulate each group of views separately and compare.
+3. **Possible clash.** The ~150 mm disc on the tilt axis sits where a tilt drive would naturally go. Its function must be confirmed before CP2.
+4. **Rear height entry.** box_h_at_rear (153 mm) is probably the box width at the rear.
