@@ -1,0 +1,49 @@
+_meta:
+  description: >
+    P3-3 mass-model assumptions. These are NOT measured jib dimensions (those are only in dimensions.yaml).
+    Every value here is [assumed] unless tagged otherwise; recalled material and rope figures say "verify".
+  source: docs/P3_package.md section 2.3; carry-in C3 (head mass)
+
+materials:
+  rho_aluminium_kg_m3: {value: 2700, tag: "[assumed] 6000-series aluminium, verify"}
+  rho_steel_kg_m3: {value: 7850, tag: "[assumed] structural steel, verify"}
+
+boom:
+  material: {value: aluminium, tag: "[assumed] painted grey box; a steel boom of this section would weigh ~170 kg, too heavy for a church crew to rig"}
+  wall_rear_mm: {value: 3.0, tag: "[assumed] rear arm and root box wall"}
+  wall_front_mm: {value: 2.5, tag: "[assumed] front box wall"}
+  front_end_w_mm: {value: 136, tag: "[measured: video, grade D] sa3_boom.truss_section apparent width; used as the front-end width and height [assumed square]"}
+
+kingpost:
+  wall_mm: {value: 2.0, tag: "[assumed] aluminium tube wall"}
+
+stays:
+  rope_kg_per_m: {value: 0.10, tag: "[assumed] 5 mm steel wire rope ~0.1 kg/m, verify against a rope table"}
+  n_ropes_each: {value: 2, tag: "[measured: video, grade D] doubled stays (sa3_boom.stay_dia notes)"}
+
+spreader:
+  wall_mm: {value: 2.0, tag: "[assumed] aluminium tube"}
+  side_stay_kg_per_m: {value: 0.04, tag: "[assumed] ~3 mm rope to the nose cross bar"}
+
+cables_kg_per_m: {value: 0.30, tag: "[assumed] power + video + head control along the boom"}
+
+blue_box:
+  mass_kg: {value: 3.0, tag: "[assumed] small steel enclosure 275 x 105 x ~150"}
+  s_mm: {value: -150, tag: "[assumed] just behind F on the boom top"}
+  n_mm: {value: 150, tag: "[assumed]"}
+
+head:
+  mass_kg: {value: 10.0, tag: "[assumed] C3 (user: unknown), sensitivity 6 to 15 kg"}
+  mass_range_kg: {value: [6.0, 15.0], tag: "[assumed] C3"}
+  cg_below_nose_frac_of_H: {value: 0.5, tag: "[assumed] head CoG at half the head envelope height below the nose axis"}
+
+nose_bracket_kg: {value: 3.0, tag: "[assumed] nose block + cross bar (sa5_head.nose_bracket)"}
+end_plate_kg: {value: 4.0, tag: "[assumed] rear end plate (sa4_counterweight.end_plate_size is null)"}
+
+counterweight:
+  plates_kg_range: {value: [60, 120], tag: "[measured: video, grade D] sa4_counterweight.plate_count_mass"}
+  upper_bar_share: {value: 0.32, tag: "[measured: video, grade D] 4 of ~12.5 plates on the upper bar"}
+  plate_step_kg: {value: 1.25, tag: "[assumed] smallest standard plate (B-P2-13)"}
+
+balance:
+  theta0_deg: {value: 0.0, tag: "[assumed] the crew balances the boom level"}

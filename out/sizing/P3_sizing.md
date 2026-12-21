@@ -51,3 +51,51 @@ $$\omega_{max} = \frac{v_{tip}}{L_f} = 0.103\ \text{rad/s} = 5.9\ °/\text{s}, \
    It is carried to P3-4 (jam torque limit) and to the Phase 11 safety tests. It is proposed as risk R18.
 2. **Rear handle height changes by about 1.5 m** (2.23 m at −5°, 0.77 m at +33°). Manual override at low nose angles means pushing at or above head height. P3-4 states the push force at both ends.
 3. **The head at −5° is 0.67 m above the floor**, the height of a seated person's head. No motion over people until Phase 11 (blueprint safety posture). No-go zones are set in the controller.
+
+## P3-3 Mass model
+
+The script is `cad/sizing/mass_model.py`, and every assumption it uses is tagged in `cad/params/mass_model.yaml`. The plots are in `P3_mass_model.png` and the numbers in `P3_mass_model.json`. The model sums distributed mass elements in the boom frame: s runs along the boom and n is normal to it. With $S_1=\sum m s$ and $S_2=\sum m n$, the gravity torque about the tilt axis is
+
+$$\tau_g(\theta) = g\,(S_1\cos\theta - S_2\sin\theta)\quad(+ = \text{nose-down})$$
+
+and the inertias are $J_\psi(\theta)=\sum m\,(x^2+y^2)$ with $x = s\cos\theta - n\sin\theta$, and $J_\theta = \sum m\,(s^2+n^2)$.
+
+**Base case** `[calculated]`:
+- Aluminium boom `[assumed]`: walls 3.0 mm rear and 2.5 mm front, tapering from 145 × 152 mm to 136 mm at the nose.
+- Head 10 kg `[assumed, C3]`.
+- The counterweight is set to balance the boom level.
+
+| Body | kg | Body | kg |
+|---|---|---|---|
+| Boom rear arm | 11.2 | Head (CoG 255 mm below the nose) | 10.0 |
+| Boom front | 37.3 | Nose bracket | 3.0 |
+| Kingpost | 0.6 | Blue box | 3.0 |
+| Stays + spreader + side stays | 3.8 | Cables (0.3 kg/m) | 3.6 |
+| End plate | 4.0 | CW bars (2 × Ø25 × 796 steel) | 6.1 |
+| **CW plates for level balance** | **126.9** | **Total moving mass** | **209.6** |
+
+The CoG lies on the tilt axis along the boom (balanced) and **296 mm below the boom axis**, mostly from the hanging counterweight.
+
+| Case | CW for level balance [kg] | $J_\psi$ max [kg·m²] | $J_\theta$ [kg·m²] | $\tau_g$ over −5° to +33° [N·m] |
+|---|---|---|---|---|
+| **Base** | **126.9** | **3,321** | **3,349** | **−53 to +331** |
+| $L_f$ −800 / +800 | 108 / 147 | 2,726 / 3,994 | 2,749 / 4,025 | −46 to +286 / −61 to +379 |
+| Head 6 / 15 kg | 110 / 148 | 2,853 / 3,907 | 2,876 / 3,939 | −46 to +285 / −62 to +389 |
+| CW hang h 70 / 460 mm (drop ±10 %) | 127 / 127 | 3,318 / 3,327 | 3,330 / 3,379 | −31 to +194 / −76 to +476 |
+| Base, balanced at 14° (the best angle) | 133.9 | — | — | **±215** |
+
+**Hand check.** A hand sum of the head, nose, tapered front boom, counterweight and cables gives $J_\theta$ ≈ 3,220 kg·m² (4 % from the script). $S_2$ ≈ −62 kg·m by hand, giving τ(33°) = 9.81 × 62 × sin 33° = 331 N·m. Both are within 10 %.
+
+**Balance test (P2-6, 15 % test moved here by B-P2-07).** The model needs 127 kg of plates for level balance (108–148 across the sensitivity cases). The measured counterweight is 60–120 kg (grade D, from plate counts). The model is 6 % above the upper bound, so it is **consistent only at the top of the measured range**. Either the counterweight is near 120 kg, the plates are heavier than assumed, or the front is lighter. The test passes at the upper bound and fails against the mid value (90 kg, −41 %). The register's counterweight mass stays at grade D.
+
+### Findings (realism and safety)
+
+1. **The pan inertia is higher than in blueprint §5.5.** The model gives $J_\psi$ ≈ 3,300 kg·m² (2,700 to 4,000), against 2,030–2,600 in B-P2-14. The §5.5 estimate used a 25 kg truss and a 90 kg counterweight; the model has 48 kg of boom, and the counterweight must then be about 127 kg to balance. Peak pan torque becomes $J\alpha + \tau_f$ = 3,320 × 0.051 + 20 ≈ **190 N·m** (up to 225 N·m), against the 160 N·m design point. Hand force for manual override at 2.34 m: about 80 N to accelerate the boom at the full rate, which is firm but normal. Diff B-P3-07.
+2. **The tilt gravity torque is a pendulum torque, not a ±80 N·m offset.** Because the CoG is about 300 mm below the axis, the torque grows with tilt angle even when the boom is perfectly balanced at one angle. Over the soft range it is **−53 to +331 N·m when balanced level**, or **±215 N·m when balanced at 14°**. The ±80 N·m in B-P2-13 covers only the plate-step error, which adds to this. The value is uncertain mainly through the counterweight hang h: h is 260 mm, derived from a grade D drop, with a range of 70–460 mm, which gives 194 to 476 N·m. Diff B-P3-08.
+   - *What it means for a person:* holding the nose at +33° against 331 N·m takes about **140 N** (14 kgf) at the rear handle, today, by hand. The operator's own feel is the best check (question Q1 below).
+3. **Power-off swing (safety-critical, O9, D-12).** If the tilt drive goes limp at +33° with no brake, the boom swings back towards its equilibrium angle. It releases about 98 J, giving about 0.24 rad/s, which is **about 2.3 m/s at the nose**: more than twice the 1 m/s limit, over the congregation. Mitigations go to the CP2 memo:
+   - shorting the motor phases on power loss (passive dynamic braking, which leaves manual override possible with a viscous feel);
+   - the existing tilt lock (C2);
+   - a power-off brake (which blocks manual override);
+   - a lower top soft limit.
+4. **Tilt sizing will dominate.** Worst-case tilt torque ≈ $J_\theta\alpha$ + friction + gravity = 172 + 20 + 331 ≈ **520 N·m** at +33° when balanced level, or about 410 N·m when balanced at 14°. That is about 2.5× the pan figure, and P3-4 sizes for it.
