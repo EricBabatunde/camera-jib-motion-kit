@@ -1,6 +1,6 @@
 # Camera Jib Motion Kit Blueprint - System Architecture
 
-**Revision:** 1.0 | 2026-12-21 | **Status:** draft, ready for Phase 0 (environment and repository)
+**Revision:** 1.1 | 2026-12-21 | **Status:** Phase 0 in progress (P0-1 passed)
 **Binding reference** for all CAD, measurement, simulation, electronics, firmware, software and test work on the project. Part I is the baseline and changes only through diffs. Part II is the living state.
 **Custom instructions last reviewed at revision:** 1.0 (the custom instructions live in `CLAUDE.md` in the project root)
 **Primary domain:** general mechatronics. **Attached domains:** mechanical (reverse-engineered CAD and retrofit hardware), simulation (SolidWorks Motion, load sizing), robotics (closed-loop motion control), embedded/firmware, software/service (network control), PCB (only if a custom board is needed).
@@ -24,6 +24,7 @@ A church uses a large manual camera jib: a square dolly on casters, a heavy trip
 | G4 | Motion study and drive sizing | Axis torque and speed from CAD mass properties, confirmed in SolidWorks Motion. Peak required torque ≤ 60 % `[assumed]` of the chosen drive's continuous output torque |
 | G5 | Control system | Smoothed joystick, presets, keyframed moves, teach-by-hand, manual override and network control all demonstrated on the real jib (Phase 11) |
 | G6 | Safe commissioning in the church | E-stop, limits, link-loss stop and hold-to-run proven by test before any motion over people (Phase 11 gate) |
+| G7 | Affordable for a church that can already afford a jib (B-P0-01) | Kit hardware cost (excluding labour and the existing jib) at or below the budget ceiling in O16, default USD 1,500 `[assumed]`. Cost is a weighted criterion in every CP2 drive/electronics decision |
 
 **Non-goals (deliberately out):**
 - Motorising or replacing the remote head, zoom or focus.
@@ -941,15 +942,15 @@ Ordering logic:
 | ID | Value or input | Needed in | Can be gathered in | How to gather cheaply | State |
 |---|---|---|---|---|---|
 | F-01 | Jib and remote head make/model | 2, 3 | 1 (now) | Zoom 4K frames on the printed text; web search | Open |
-| F-02 | SolidWorks version and whether the licence includes Motion and FeatureWorks (Premium, or Simulation Professional) | 7 | 0 (now) | User checks Help → About and the Add-Ins list (2 min) | Open |
-| F-03 | Remote head + camera + lens mass and envelope | 2, 3 | 1 to 2 | From the head model (F-01), or a message to the church media team asking what camera/head they use | Open |
+| F-02 | SolidWorks version and whether the licence includes Motion and FeatureWorks (Premium, or Simulation Professional) | 7 | 0 (now) | User checks Help → About and the Add-Ins list (2 min) | Gathered (Phase 0): user confirmed Motion and FeatureWorks available; version still to record |
+| F-03 | Remote head + camera + lens mass and envelope | 2, 3 | 1 to 2 | User does not know (Phase 0). Identify from the 4K frames (F-01); otherwise size for an envelope of 6 to 15 kg `[assumed]` | Open (video only) |
 | F-04 | Counterweight plate count and masses | 2, 3 | 1 | Count plates in the 4K frames; read the printed masses on the plates | Open |
-| F-05 | (Optional) any one true dimension from the church (e.g. one boom segment length, or the dolly width), sent by someone on site | 2 | Any time | One message; no visit by the user needed. Turns a C grade into an A anchor | Open (only if possible) |
+| F-05 | (Optional) any one true dimension from the church (e.g. one boom segment length, or the dolly width), sent by someone on site | 2 | Any time | Not possible: the user cannot get anyone to measure (Phase 0) | Not needed (unavailable) |
 | F-06 | Pan and tilt ranges and typical speeds actually used in services | 3 | 1 to 2 | Footage, and the operator's own account (the user operates it) | Open |
 | F-07 | Control-room setup: switcher/streaming software (vMix, ATEM, OBS), Companion use, network access at the jib position | 9 | Now | User describes it | Open |
-| F-08 | Budget envelope for the kit | 3 (drive choice) | Now | User states a range | Open |
+| F-08 | Budget envelope for the kit | 3 (drive choice) | Now | User stated "relatively affordable for a church that can afford a jib" (Phase 0); numeric ceiling in O16 | Open (qualitative given) |
 | F-09 | Lead times and availability of the candidate drives/motors in the user's country | 3, 10 | 3 | Supplier checks | Open |
-| F-10 | GitHub account and whether `gh` may be installed | 0 | Now | User confirms | Open |
+| F-10 | GitHub account and whether `gh` may be installed | 0 | Now | User approved installing `gh` and a public repo (Phase 0) | Gathered (Phase 0) |
 | F-11 | Test equipment on hand (multimeter, bench PSU, scope) | 8 | Now | User lists it | Open |
 
 ### 11. Assumptions register
@@ -994,11 +995,18 @@ Ordering logic:
 | Rev | Date | Summary | Diffs applied | Gates rerun |
 |---|---|---|---|---|
 | 1.0 | 2026-12-21 | First version, from the approved plan and the user's decisions | None | None |
+| 1.1 | 2026-12-21 | User answers: SW Motion and FeatureWorks available; affordability goal; head/camera unknown; no on-site measurement possible; public repo; `gh` installed | B-P0-01 to B-P0-06 | None |
 
 ### L2. Blueprint diff register
 
 | ID | Section | Old | New | Reason | Affects custom instructions? | State |
 |---|---|---|---|---|---|---|
+| B-P0-01 | §1 goals; L3 D-06, D-10; L4 O16 | No cost goal | G7 affordability; cost weighted at CP2; O16 budget ceiling, default USD 1,500 `[assumed]` | User: "relatively affordable for a church that can afford a jib" | No | Applied |
+| B-P0-02 | §10 F-02; L4 O7 | Open | Gathered / Closed: Motion and FeatureWorks available | User confirmed | No | Applied |
+| B-P0-03 | §10 F-03 | Ask the church about the head | Identify from frames, else size for 6 to 15 kg `[assumed]` | User does not know the camera or head | No | Applied |
+| B-P0-04 | §10 F-05 | Optional site measurement | Not needed (unavailable) | User cannot get anyone to measure | No | Applied |
+| B-P0-05 | L3 D-17 | Private GitHub remote (default) | Public GitHub remote (decided) | User chose public | No | Applied |
+| B-P0-06 | §10 F-10; L4 O8 | `gh` missing | `gh` 2.108.0 installed; auth pending | User approved install | No | Applied |
 
 ### L3. Decision register
 
@@ -1009,18 +1017,18 @@ Ordering logic:
 | D-03 | Control modes: smoothed joystick, presets and keyframes (incl. teach-by-hand), manual override, network control | Any subset | User stated (all four) | n/a | Decided |
 | D-04 | CAD in CadQuery → STEP AP214, built for SolidWorks FeatureWorks rebuild and SolidWorks Motion | n/a | User stated | n/a | Decided |
 | D-05 | No transcoding for analysis; frames extracted directly from the .mov files; proxies for viewing only | Transcode to MP4 / extract directly | Avoid generation loss (approved plan) | n/a | Decided |
-| D-06 | Actuator: BLDC + FOC drive (CAN-FD) + planetary ~10:1 + timing-belt final stage | Stepper/closed-loop stepper; BLDC+FOC; worm gear; integrated actuator | Quiet, smooth, no output backlash, backdrivable | 3 | Default (open) |
+| D-06 | Actuator: BLDC + FOC drive (CAN-FD) + planetary ~10:1 + timing-belt final stage | Closed-loop stepper + belt; BLDC+FOC (ODrive/moteus class); low-cost BLDC (hoverboard/gimbal class) with an open FOC driver; worm gear; integrated actuator | Quiet, smooth, no output backlash, backdrivable. At CP2 the options are scored with cost weighted (G7) | 3 | Default (open) |
 | D-07 | Pan drive: split timing-belt ring clamped to the rotating pan part, motor on the stationary tripod top, quick-release tensioner | Belt ring / friction wheel / gear ring | Clamp-on, zero backlash, manual release | 3 | Default (open) |
 | D-08 | Tilt drive: clamp-on sector with an open-ended belt omega drive | Omega belt / capstan cable / linear actuator / gear sector | Zero backlash, quiet, uses existing holes | 3 | Default (open) |
 | D-09 | Absolute output encoder on each axis, plus motor encoders | Motor encoder only / output encoder | True position at power-up; belt compliance | 3 | Default (open) |
-| D-10 | Motion MCU Teensy 4.1; host Raspberry Pi 5 | STM32 / ESP32-S3 / Teensy; Pi / mini-PC | CAN-FD, speed, ecosystem | 8 | Default (open) |
+| D-10 | Motion MCU Teensy 4.1; host Raspberry Pi 5 | STM32 / ESP32-S3 / Teensy; Pi 5 / Pi 4 / Pi Zero 2 W / no separate host (ESP32 with web UI) | CAN-FD, speed, ecosystem. Cost weighted (G7) | 8 | Default (open) |
 | D-11 | Power: 48 V DC from an enclosed, certified mains PSU | Mains PSU / battery / both | Mains at the jib (A-09) | 3 | Default (open) |
 | D-12 | No power-off holding brake on tilt; rely on balance, the existing lock and a manual brake lever | Spring brake / none | A spring brake blocks manual override with power off | 3 | Default (open) |
 | D-13 | Pan range ±170° with a cable service loop; no slip ring | Slip ring / limited range | Simpler, cheaper; jib use rarely exceeds this `[assumed]` | 3 | Default (open) |
 | D-14 | Stop behaviour: controlled stop (decelerate then disable) for E-stop, link loss and faults, with a hardware timer forcing torque-off if not done in 1 s `[assumed]`; the hardwired loop always cuts drive power | Immediate torque-off / controlled stop | A coasting 500 kg·m² boom is worse than a controlled stop | 8 | Default (open) |
 | D-15 | Network: VISCA-over-IP subset + OSC + HTTP/WebSocket UI, token auth, isolated network | Any subset | Works with common switchers and Companion | 9 | Default (open) |
 | D-16 | Strictness: Standard with Pushback = Strict and Independent verification = Strict for safety items | Light / Standard / Strict | Moving, mains-powered machine near people; CAD phases are low risk | 0 | Default (open) |
-| D-17 | Repository: local git; private GitHub remote | Local only / private remote / public | Backup and history | 0 | Default (open) |
+| D-17 | Repository: local git with a **public** GitHub remote | Local only / private remote / public | User chose public (Phase 0). Nothing confidential, church-identifying or credential-bearing is committed | 0 | Decided |
 | D-18 | Dolly frame: one STEP part per structural member plus a frame sub-assembly | Multi-body weldment STEP / per-member parts | Single-body rule; easy SolidWorks weldment rebuild | 4 | Default (open) |
 | D-19 | Leveling cables modelled as a rigid virtual link for Motion; cables shown as cosmetic bodies | Virtual link / omit | Motion cannot simulate cables | 4 | Default (open) |
 
@@ -1034,8 +1042,8 @@ Ordering logic:
 | O4 | Head + camera mass | 10 kg `[assumed]` | 2, 3 | | Open |
 | O5 | Counterweight mass and position | 50 kg at 1.5 m `[assumed]` | 2 | | Open |
 | O6 | Pan and tilt ranges and speeds used | ±170°, θ from −30° to +45° `[assumed]` | 2, 3 | | Open |
-| O7 | SolidWorks licence includes Motion and FeatureWorks | Assume yes | 0 (F-02) | | Open |
-| O8 | `gh` not installed; the GitHub remote needs install and auth or the web UI | Install `gh` with user approval | 0 | | Open |
+| O7 | SolidWorks licence includes Motion and FeatureWorks | Assume yes | 0 (F-02) | User confirmed both available (B-P0-02) | Closed (Phase 0) |
+| O8 | `gh` not installed; the GitHub remote needs install and auth or the web UI | Install `gh` with user approval | 0 | `gh` 2.108.0 installed to `~/.local/bin` (checksum verified); waiting for the user's `gh auth login` | Open |
 | O9 | **Safety-critical**: manual override versus holding and stopping. Backdrive torque, stop category, and behaviour when power fails mid-move | D-12 + D-14 defaults; backdrive ≤ 30 N·m `[assumed]` | 3 (design), 8 (prove) | | Open |
 | O10 | **Safety-critical**: operating policy with people under the boom. Who may arm; hold-to-run for playback; no-go zones; speed caps in services | Operator always present; hold-to-run; no-go zones over aisles; service speed cap at 50 % of $v_{max}$ `[assumed]` | 3 (policy), 11 (prove), 12 (procedure) | | Open |
 | O11 | **Safety-critical**: mains wiring of the PSU/enclosure by a qualified person, earthing, RCD | A certified enclosed PSU; a qualified electrician wires and checks it | 8 | | Open |
@@ -1043,6 +1051,7 @@ Ordering logic:
 | O13 | Confirm the strictness profile | D-16 default | 0 | | Open |
 | O14 | **BLOCKER**: IF-10 MCU ↔ host message set undefined | Define in M6 | 8 | | Open |
 | O15 | Effect of iPhone stabilisation on intrinsics | Short spans; check residuals | 1, 2 | | Open |
+| O16 | Numeric budget ceiling for the kit hardware | USD 1,500 `[assumed]`, excluding labour | 3 (CP2) | | Open |
 
 ### L5. Risk register
 
@@ -1069,6 +1078,7 @@ Ordering logic:
 
 | Gate or stage | Date | Result | Evidence | Deviations |
 |---|---|---|---|---|
+| P0-1 | 2026-12-21 | Passed | Commit c220b7c; `git check-ignore` confirms the videos are ignored | None |
 
 ### L7. Change-impact matrix
 
