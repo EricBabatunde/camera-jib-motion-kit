@@ -1,0 +1,35 @@
+{
+ "_note": "Full-boom model. nose_tip = top front end of truss at head mount; spreader_L = left end of the lateral spreader bar at the nose.",
+ "nose_tip": {
+  "IMG_4257_f00322.jpg": [
+   840,
+   850
+  ],
+  "IMG_4257_f00480.jpg": [
+   1175,
+   1030
+  ]
+ },
+ "spreader_L": {
+  "IMG_4257_f00322.jpg": [
+   715,
+   930
+  ],
+  "IMG_4257_f00480.jpg": [
+   810,
+   1255
+  ]
+ },
+ "blue_TL": {
+  "IMG_4257_f00206.jpg": [
+   921,
+   857
+  ]
+ },
+ "blue_BR": {
+  "IMG_4257_f00206.jpg": [
+   1229,
+   1093
+  ]
+ }
+}
