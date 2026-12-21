@@ -114,3 +114,47 @@ Either way, the sizing still closes, and the mechanical layout (drive on the mot
 **Tilt encoder idler** `[calculated]`: an 8M 40-tooth idler (pitch radius 50.9 mm) against the 300 mm sector gives 5.89:1. The envelope (47.4°) maps to 279° of idler rotation, under 360°, so the encoder stays absolute. Resolution at the nose is 2π/16384/5.89 × 9.72 m ≈ 0.63 mm.
 
 New finding **H-9:** a limit switch that opens the E-stop loop also stops the boom from being driven back out. A **hold-to-run recovery mode** is needed: a key switch that allows slow motion away from the limit only, at a reduced current limit. This is specified in topic 4 and proven in Phase 8.
+
+## 7. Topic 4: Safety chain (decided 2026-12-22)
+
+**Finding H-10:** with the CP2 wording (E-stop opens the contactor at once, stop category 0), the boom only coasts against the phase-short damping $b_{out} \approx (K_t^2/R)N^2\eta$ `[calculated, ±50 %]`:
+
+| Axis | $b_{out}$ (N·m·s/rad) | Time constant $J/b$ | Coast from 0.103 rad/s |
+|---|---|---|---|
+| Pan (N 114, J 3,300) | ≈ 870 | ≈ 3.8 s | ≈ 22°, **≈ 3.8 m at the nose** |
+| Tilt (N 171, J 3,350) | ≈ 1,950 | ≈ 1.7 s | ≈ 10°, ≈ 1.7 m at the nose |
+
+A controlled stop (category 1) at the pan design torque (339 N·m → α ≈ 0.10 rad/s²) stops pan in ≈ 1.0 s over ≈ 3° (≈ 0.5 m at the nose). The blueprint's original D-14 already intended a controlled stop for the E-stop; the wording applied with B-P3-12 lost it.
+
+**User decisions:**
+1. **E-stop is stop category 1.** The safety relay's instant output tells the MCU and drives to brake at the E-stop current limit. Its **delayed outputs (1 s `[assumed]`)** then drop the drive enables, open the 24 V motor-bus contactor and de-energise the phase-short relays (shorting the windings) whatever the firmware state. Phase 8 checks the delay against the measured stopping time: at the design torque, pan needs ≈ 1.0 s, so the delay may have to be 1.5 s.
+2. **E-stop buttons:** on the handset, on the enclosure, and at the **jib base** (dolly or tripod), all in one loop.
+3. **A monitored dual-channel safety relay** with manual reset and delayed outputs. Two contacts per button, cross-monitored, so a welded contact or a broken wire is detected.
+4. **Key arming with hold-to-run recovery (H-9):**
+   - A key switch on the enclosure: OFF / ARM / RECOVER.
+   - In RECOVER, a held button allows slow, low-current motion **away from a tripped limit only**.
+
+```
+ E-stop handset --+
+ E-stop enclosure-+-- dual-channel NC loop --+-- limit switches (pan +/-, tilt top/bottom; bypassed only in RECOVER, away-direction)
+ E-stop jib base -+                          |
+                                    MONITORED SAFETY RELAY (manual reset)
+                          instant output |                         | delayed outputs (1 s, to verify in Phase 8)
+                                         v                         v
+                 MCU + drives: controlled stop at the     drive enables dropped -> bus contactor opens
+                 E-stop current limit                     -> phase-short relays de-energise (windings shorted)
+                                                             (relays close only after the contactor is open: H-4)
+ Key switch OFF/ARM/RECOVER -> arm request to the MCU; RECOVER = hold-to-run, reduced current, away from the limit only
+ Watchdogs (unchanged): host heartbeat 250 ms -> controlled stop; handset link loss -> controlled stop, then disarm
+```
+
+## 8. Blueprint diffs collected so far (applied at P3-6 close, with CP2)
+
+| ID | Section | Change | Source |
+|---|---|---|---|
+| B-P3-17 | L3 D-14; §5.8; B-P3-12 wording | E-stop is **stop category 1**: monitored safety relay, controlled stop, then delayed (1 s, verify in Phase 8) drive-enable drop, bus contactor open and phase-short relays closed. Buttons on the handset, enclosure and jib base. Key OFF/ARM/RECOVER with hold-to-run recovery | Topic 4, H-9, H-10 |
+| B-P3-18 | L4 O18; A-09; IF-14; SA64 | O18 closed: mains only. One 24 V ≈ 600 W enclosed PSU; 12 V and 5 V bucks tapped before the contactor; S1 bus-current limits share the PSU | Topic 1 |
+| B-P3-19 | SA61, SA62, SA64; IF-09 | Each drive mounted on its motor (onboard absolute rotor encoder), on an aluminium heat-spreader plate; its own brake resistor; motor NTC wired to the drive; phase-short relays at each motor | Topic 2, H-2, H-7, H-8 |
+| B-P3-20 | SA63; D-09 | Output encoders are 14-bit on the drive (AS5048A/AMT212B; the MT6835 is not supported). Tilt: 40T idler on the omega belt (5.89:1, absolute over the envelope). Pan: on-axis if reachable, else coarse + fine; no homing move | Topic 3, H-1 |
+| B-P3-21 | §5.8; L5 | Limit switches on both axes in the E-stop chain; buffered pan hard stop at ≈ ±180° | Topic 3 |
+| B-P3-22 | L5 | New risk: S1 availability (sold out 2026-12-22). Fallbacks sized: moteus-x1 (preferred), ODrive Pro | Topic 2, H-5 |
