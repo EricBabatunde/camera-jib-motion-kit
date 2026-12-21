@@ -1,0 +1,23 @@
+# Source footage (large, read-only; kept outside version control)
+camera jib videos/
+*.mov
+*.MOV
+*.mp4
+
+# Reproducible working data
+work/frames/
+work/proxies/
+work/colmap/
+work/cache/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
