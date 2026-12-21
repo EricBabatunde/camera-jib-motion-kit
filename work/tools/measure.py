@@ -170,6 +170,10 @@ def refine(clip, model, half=31, search=90, min_score=0.75, max_res=4.0):
     rec = load_rec(clip, model)
     by = _image_by_name(rec)
     picks = json.loads(picks_path(clip, model).read_text())
+    # "_max_frame": ignore frames after this index (e.g. where SfM poses drift; see P2 report)
+    maxf = picks.get("_max_frame")
+    if maxf is not None:
+        by = {k: v for k, v in by.items() if int(k.rsplit("_f", 1)[1][:5]) <= maxf}
     order = sorted(by)                       # frame names sort in time order
     auto = {}
     for name, obs in picks.items():

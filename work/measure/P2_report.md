@@ -80,3 +80,36 @@ Focal spread of 2800 to 4251 px across clips: check clips with a fixed focal of 
 1. People: ≥ 10 adults per model in 4255, 4257 and 4258 (with a sex-mixed mean height of 1.63 to 1.68 m `[assumed]`; σ_person ≈ 7 cm → σ_mean ≈ 2 %).
 2. Chairs: ≥ 5 cushion-top and back-top heights per model.
 3. Cross-model links via rigid shared objects (blue box, dolly casters, counterweight plates) measured only by triangulation, not floor mosaics.
+
+## Update 2: pose drift found; scale chain via the blue box; first arm lengths
+
+**IMG_4257 poses after f00365 are invalid.** The camera height jumps from 1.45 u to 1.9 to 5.5 u (physically impossible) once the view is mostly ceiling. All 4257 picks now use `_max_frame: 365`. The earlier nose estimate (13.3 u, which used f00480) is withdrawn.
+*Rule for all models: check the camera-height trace for jumps before using a frame.*
+
+| Quantity | Model | Value | Quality |
+|---|---|---|---|
+| Blue box front-face corner height | 4255 | 10.216 u55 = **1.87 m** at s55 | 26 views, 1.5 px |
+| Blue box top corner height | 4257 | 1.617 u57 | 11 views, 1.3 px |
+| Blue box → nose tip | 4257 | **8.0 u57** (horiz 6.75, rise 4.30, **32.5° up**) | 6 views f00287 to f00340, ~2.5 px |
+| Nose tip height | 4257 | 5.9 u57 | as above |
+| Upper counterweight bar length | 4255 | 4.29 u55 = 0.79 m | Poor (7 to 20 px; correspondence suspect) |
+| Bar centre → blue box | 4255 | 12.9 u55 = 2.36 m (horiz 1.93, rise 1.37, **35° down to the rear**) | Poor, indicative only |
+| Woman (yellow) head height | 4255 | 9.009 u55 (camera 8.484 u55) | 1 person |
+
+### Scale per model (current best)
+
+| Model | Basis | m/u | Spread |
+|---|---|---|---|
+| 4255 | Woman at 1.65 m `[assumed]` (camera then 1.55 m) | 0.183 | ±6 % (single person) |
+| 4258 m0 | Banquet chair cushion 0.46 m; phone at 1.55 m | 0.39 to 0.42 | ±6 % |
+| 4257 m1 | Blue box height 1.87 m (from 4255), corner offset ≤ 0.15 m | 1.16 to 1.23 | ±8 % |
+| 4257 m1 (rejected) | Four people near the rail → 1.44 | n/a | Likely standing on a different floor level from the jib; check |
+
+### Provisional jib numbers (grade C, ±10 to 15 %)
+- Fulcrum (blue box) height above the floor ≈ **1.9 m**
+- Front arm, blue box → nose ≈ **8.0 u57 × 1.2 ≈ 9.6 m** (horizontal 8.1 m, nose ≈ 7.1 m above the floor at the observed 32.5° tilt)
+- Rear arm, blue box → counterweight bar ≈ **2.4 m**. $L_f/L_r$ ≈ 4
+- The boom was tilted ~33° nose-up when filmed (front and rear slopes agree: 32.5° and 35°)
+
+### Consequence for sizing (flag for CP1/CP2)
+A-05 assumed $L_f$ ≈ 5 m. With $L_f$ ≈ 9.6 m, a 10 kg head `[assumed]`, a ~25 kg truss front `[assumed]` and the counterweight balancing it (≈ 90 kg at 2.4 m), pan inertia ≈ 10·9.6² + 90·2.4² + 25·9.6²/3 ≈ **2,200 kg·m²** `[assumed]`, ~4× the §5.5 estimate. For the same 0.5 m/s² tip acceleration, axis torque ≈ 115 N·m + friction ≈ **150 N·m peak**. A blueprint diff will follow at CP1.

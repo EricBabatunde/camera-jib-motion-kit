@@ -1,23 +1,19 @@
 {
- "_note": "Full-boom model. nose_tip = top front end of truss at head mount; spreader_L = left end of the lateral spreader bar at the nose.",
+ "_note": "Full-boom model. nose_tip = top front end of truss at head mount; spreader_L = left end of the lateral spreader bar at the nose. Poses after f00365 are invalid (camera height jumps to 1.9-5.5 u): _max_frame=365.",
  "nose_tip": {
   "IMG_4257_f00322.jpg": [
    840,
    850
   ],
-  "IMG_4257_f00480.jpg": [
-   1175,
-   1030
+  "IMG_4257_f00365.jpg": [
+   1030,
+   1045
   ]
  },
  "spreader_L": {
   "IMG_4257_f00322.jpg": [
    715,
    930
-  ],
-  "IMG_4257_f00480.jpg": [
-   810,
-   1255
   ]
  },
  "blue_TL": {
@@ -31,5 +27,6 @@
    1229,
    1093
   ]
- }
+ },
+ "_max_frame": 365
 }

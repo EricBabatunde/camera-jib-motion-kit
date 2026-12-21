@@ -1,0 +1,35 @@
+{
+ "_note": "Blue box (fulcrum proxy): front face corners as seen in f00448.",
+ "blue_face_TL": {
+  "IMG_4255_f00448.jpg": [
+   880,
+   295
+  ]
+ },
+ "blue_face_BR": {
+  "IMG_4255_f00448.jpg": [
+   1110,
+   425
+  ]
+ },
+ "cwbar_upper_Lend": {
+  "IMG_4255_f00060.jpg": [
+   288,
+   2000
+  ],
+  "IMG_4255_f00152.jpg": [
+   250,
+   2075
+  ]
+ },
+ "cwbar_upper_Rend": {
+  "IMG_4255_f00060.jpg": [
+   1725,
+   2430
+  ],
+  "IMG_4255_f00152.jpg": [
+   1238,
+   2938
+  ]
+ }
+}
