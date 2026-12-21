@@ -81,3 +81,23 @@ CP1 needs your explicit sign-off. This pack gives the gate status against the Ph
 1. **Criterion 1:** Option A (fill about 15 measurable dolly, tripod and fulcrum entries first, then close CP1) or Option B (close CP1 now; the remaining modelling dimensions are measured on demand in Phase 4).
 2. **Approve, edit or reject diffs B-P2-01 to B-P2-12.**
 3. **Accept the register** as it stands, apart from whatever criterion 1 adds.
+
+## 6. After review (2026-12-21)
+
+The user chose option A, approved diffs B-P2-01 to B-P2-12 (applied in blueprint revision 1.3), and accepted the register. CP1 is held until the measurable SA1/SA2 entries are filled.
+
+### Realism check of the load figures (the user requires human-plausible values)
+
+| Figure | Value | What it means for a person | Verdict |
+|---|---|---|---|
+| Pan inertia | ≈ 2,300 kg·m² | Comparable to swinging a 90 kg counterweight 2.3 m out against a ~10 kg head 9.7 m out | Plausible for a ~10 m jib |
+| Pan torque for 0.5 m/s² at the nose | 118 N·m + 20 N·m friction | About **60 N push** at the rear handle (≈ 2.3 m): a firm but normal push | Plausible |
+| Tip speed limit | 1 m/s at the nose | About 0.24 m/s at the operator's hand (a slow walk); 5.9 °/s at the axis | Plausible for live shots |
+| Balance (P2-6) | Counterweight moment 140 to 280 kg·m against ≈ 220 kg·m in front | 90 kg × 2.34 m ≈ 210 kg·m against 10 kg × 9.72 m + 25 kg truss × 4.86 m | Consistent |
+| **Tilt imbalance allowance** | **±30 N·m `[assumed]`** | Only **0.3 kg at the nose**. The smallest standard plate step (1.25 kg at 2.34 m) is already **29 N·m**, so a crew cannot balance more finely than this | **Optimistic. Proposed diff B-P2-13 below** |
+
+### Proposed diff (not applied, needs approval)
+
+| ID | Section | Old | New | Reason | Affects custom instructions? |
+|---|---|---|---|---|---|
+| B-P2-13 | §5.5 tilt; A-03 | Static imbalance ±30 N·m `[assumed]` | ±80 N·m `[assumed]` design allowance: one 1.25 kg plate step at 2.34 m (29 N·m) plus 0.5 kg of head-side error at 9.72 m (48 N·m). Manual override at this imbalance is about a 35 N push at the rear handle | A real crew balances in plate steps; the old figure is finer than achievable | No |

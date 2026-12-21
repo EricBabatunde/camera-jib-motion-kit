@@ -1,6 +1,6 @@
 # Camera Jib Motion Kit Blueprint - System Architecture
 
-**Revision:** 1.2 | 2026-12-21 | **Status:** Phases 0 and 1 passed; Phase 2 in progress (CP1 at its end)
+**Revision:** 1.3 | 2026-12-21 | **Status:** Phases 0 and 1 passed; Phase 2 at CP1: register accepted by the user, gate held until the measurable SA1/SA2 entries are filled (B-P2-08 option A)
 **Binding reference** for all CAD, measurement, simulation, electronics, firmware, software and test work on the project. Part I is the baseline and changes only through diffs. Part II is the living state.
 **Custom instructions last reviewed at revision:** 1.0 (the custom instructions live in `CLAUDE.md` in the project root)
 **Primary domain:** general mechatronics. **Attached domains:** mechanical (reverse-engineered CAD and retrofit hardware), simulation (SolidWorks Motion, load sizing), robotics (closed-loop motion control), embedded/firmware, software/service (network control), PCB (only if a custom board is needed).
@@ -270,13 +270,15 @@ Not applicable at revision 1.0, because no board is chosen. Added in Phase 8 thr
 
 Pan inertia about the pan axis:
 
-$$J_\psi \approx m_h L_f^2 + m_{cw} L_r^2 + J_{boom} \approx 10\cdot5^2 + 50\cdot1.5^2 + 150 \approx 510\ \text{kg·m}^2$$
+$$J_\psi \approx m_h L_f^2 + m_{cw} L_r^2 + J_{boom} \approx 10\cdot9.72^2 + 90\cdot2.34^2 + \tfrac{25\cdot9.72^2}{3} + 80 \approx 2{,}300\ \text{kg·m}^2$$
 
-For a tip acceleration $a_{tip} = 0.5$ m/s² `[assumed]` at $L_f = 5$ m: $\alpha = 0.1$ rad/s², so $\tau_\psi = J_\psi\alpha \approx 51$ N·m, plus friction (say 20 N·m `[assumed]`). The design point is **≈ 100 N·m peak at the axis**. The tip speed limit is 1 m/s `[assumed]`, i.e. $\omega \le 0.2$ rad/s ≈ 1.9 rpm.
+$L_f$ = 9.72 m and $L_r$ = 2.34 m are `[measured: video, grade C]`; the counterweight 60 to 120 kg is `[measured: video, grade D]` (90 kg used); head 10 kg, truss 25 kg and the rear box term 80 kg·m² are `[assumed]`. Range: 2,170 to 2,500 kg·m² over the counterweight range (B-P2-01).
 
-Tilt is similar in inertia. It adds the static imbalance across the tilt range, ±30 N·m `[assumed]`.
+For a tip acceleration $a_{tip} = 0.5$ m/s² `[assumed]` at $L_f = 9.72$ m: $\alpha = 0.051$ rad/s², so $\tau_\psi = J_\psi\alpha \approx 118$ N·m, plus friction (say 20 N·m `[assumed]`). The design point is **≈ 150 N·m peak at the axis**. The tip speed limit is 1 m/s `[assumed]`, i.e. $\omega \le 0.10$ rad/s ≈ 1 rpm.
 
-Power: each axis is ≈ 100 N·m × 0.2 rad/s ≈ 20 W mechanical at peak, so drive power is set by torque, not power. A 48 V, 10 A `[assumed]` PSU leaves wide margin. Final numbers come from P3-3 and P7-2.
+Tilt is similar in inertia (same masses in the vertical plane). It adds the static imbalance across the tilt range, ±30 N·m `[assumed]`, re-checked in P3-3.
+
+Power: each axis is ≈ 150 N·m × 0.10 rad/s ≈ 15 W mechanical at peak, so drive power is set by torque, not power. A 48 V, 10 A `[assumed]` PSU leaves wide margin. Final numbers come from P3-3 and P7-2.
 
 #### 5.6 Control laws
 
@@ -346,8 +348,8 @@ Power: each axis is ≈ 100 N·m × 0.2 rad/s ≈ 20 W mechanical at peak, so dr
 | IF-02 | Measurement → CAD | `dimensions.yaml` entries | mm, grade, frame refs | n/a | Phase 2 | P2-5, CP1 | Default |
 | IF-03 | CAD → SolidWorks | STEP AP214, one solid per part, product name = file stem, colour | mm, W frame for assemblies | n/a | `cad/lib/export.py` | P4 verify, P7-1 | Default |
 | IF-04 | CAD/SW mass properties → drive sizing | mass, CoG, inertia tensors per moving group | kg, mm, kg·m² about F | n/a | `cad/lib/massprops.py` | P3-3, P7-2 | Default |
-| IF-05 | Pan drive (SA61) ↔ pan base / tripod crown | Clamp diameter and height band on the rotating part; stationary mounting surfaces; clearances | mm | n/a | Phase 5 | P5-1 fit study, P11 fit | **BLOCKER (O1)**: geometry unknown until Phase 2 |
-| IF-06 | Tilt drive (SA62) ↔ boom fulcrum section and yoke | Existing hole pattern/pitch, section size, side plate surfaces, tilt range | mm, deg | n/a | Phase 5 | P5-2, P11 | **BLOCKER (O2)**: geometry unknown until Phase 2 |
+| IF-05 | Pan drive (SA61) ↔ pan base / tripod crown | Clamp diameter and height band on the rotating part; stationary mounting surfaces; clearances | mm | n/a | Phase 5 | P5-1 fit study, P11 fit | Flagged with design-around (B-P2-05): split ring for Ø163 ±10 mm at 1.645 to 1.68 m, or a clamp on the rotating upright; choose at CP2 |
+| IF-06 | Tilt drive (SA62) ↔ boom fulcrum section and yoke | Existing hole pattern/pitch, section size, side plate surfaces, tilt range | mm, deg | n/a | Phase 5 | P5-2, P11 | Flagged with design-around (B-P2-06): motor bracket on the yoke hole column (3 × ~Ø6.5 mm, pitch 52.3 mm, slotted ±3 mm); sector saddle for a 100 to 200 mm box `[assumed range]`; boom section at F still open |
 | IF-07 | Output encoders (SA63) ↔ axes | Magnet or gear on the axis, sensor bracket on the stationary side | mm, counts | 1 kHz | Phase 5/8 | P8 bench, P11 | Default |
 | IF-08 | Encoders ↔ MCU | SPI/SSI or the drive's auxiliary encoder input | counts → rad | 1 kHz | Phase 8 | P8-3 | Default |
 | IF-09 | MCU ↔ drives | CAN-FD: enable, mode, position/velocity/torque setpoints, status, faults | rad, rad/s, N·m (output side) | 1 kHz | Phase 8 | P8-2 | Default |
@@ -410,7 +412,7 @@ Power: each axis is ≈ 100 N·m × 0.2 rad/s ≈ 20 W mechanical at peak, so dr
 |---|---|---|---|---|---|
 | 0 | Environment and repository | Tools installed and smoke-tested; git repo; GitHub remote | G0 | `docs/P0_package.md` | Passed (2026-12-21) |
 | 1 | Footage processing and identification | Frames, proxies, contact sheets; brand/model hunt | G1 | `docs/P1_package.md` | Passed (2026-12-21, with deviation) |
-| 2 | Dimension register (video metrology) | Graded `dimensions.yaml` | **CP1** | `docs/P2_package.md` | Not started |
+| 2 | Dimension register (video metrology) | Graded `dimensions.yaml` | **CP1** | `docs/CP1_review.md`, `work/measure/P2_report.md` | At CP1 (register accepted; filling SA1/SA2 entries) |
 | 3 | Skeleton, kinematics, load sizing, control architecture | Layout, mass/inertia estimate, drive choice, control decisions | **CP2** | `docs/P3_package.md` | Not started |
 | 4 | CAD of the existing jib (SA1 to SA5) | Verified STEP parts and sub-assemblies | G4 | `docs/P4_package.md` | Not started |
 | 5 | CAD of the motion kit (SA6) | Kit parts designed against the real interfaces | G5 | `docs/P5_package.md` | Not started |
@@ -536,10 +538,10 @@ Ordering logic:
 
 **Entry criteria:** G1.
 **Exit criteria (CP1):**
-- Every dimension in the needed list (P2-1) has an entry: value, grade, method, frames and uncertainty.
+- Every dimension in the needed list (P2-1) has an entry: value, grade, method, frames and uncertainty (kept by B-P2-08 option A).
 - Every interface dimension for IF-05 and IF-06 is grade B or better, or is flagged with a design-around.
 - At least three independent scale references agree within 3 % `[assumed]`.
-- The balance cross-check (P2-6) agrees with the measured arm lengths within 15 % `[assumed]`.
+- The balance cross-check (P2-6) is a bounded consistency check, because the front masses are not observable from video; the 15 % `[assumed]` test moves to P3-3 with the CAD mass model (B-P2-07).
 - The user has reviewed and accepted the register.
 
 **Scope in / out:** in: scale references, SfM, triangulation, single-view metrology, standard-size snapping, balance check. Out: CAD.
@@ -961,10 +963,10 @@ Ordering logic:
 | A-02 | The jib configuration (segments, counterweight) is identical across all clips | All clips are within 3 min on one evening `[measured: ffprobe]` | Per-clip dimensions disagree; treat clips separately | 1, 2 | Open |
 | A-03 | The boom is statically balanced within ±30 N·m across the tilt range | Typical operation of counterweighted jibs | Larger tilt torque; motor resize; brake decision changes | 3, 11 | Open |
 | A-04 | Head + camera ≈ 10 kg | Typical for an L-shaped broadcast remote head with a camcorder | Inertia and torque change proportionally | 2, 3 | Open |
-| A-05 | Counterweight ≈ 50 kg at $L_r$ ≈ 1.5 m; $L_f$ ≈ 5 m | Rough read of the footage | Sizing changes | 2 | Open |
+| A-05 | Counterweight ≈ 50 kg at $L_r$ ≈ 1.5 m; $L_f$ ≈ 5 m | Rough read of the footage | Sizing changes | 2 | **Closed** (B-P2-02): superseded by measurement, $L_f$ 9.72 m (C), $L_r$ 2.34 m (C), counterweight 60 to 120 kg (D) |
 | A-06 | The leveling is a cable parallelogram with equal pulleys at the fulcrum and the nose | Visible parallel cables with swaged ends | Leveling model and virtual link change | 2, 4 | Open |
-| A-07 | The rotating part above the tripod's pan bearing offers a clampable cylindrical or prismatic band | Common jib pan-head design | Pan drive concept changes (e.g. a friction wheel or a ring on the bowl) | 2 (O1) | Open |
-| A-08 | Existing bolt holes at the boom fulcrum section can take a sector clamp | Hole rows visible near the fulcrum | Sector uses a clamp saddle instead | 2 (O2) | Open |
+| A-07 | The rotating part above the tripod's pan bearing offers a clampable cylindrical or prismatic band | Common jib pan-head design | Pan drive concept changes (e.g. a friction wheel or a ring on the bowl) | 2 (O1), 3 (CP2) | Open, partly verified (B-P2-03): Ø163 mm disc about 35 mm tall at 1.65 to 1.68 m (D); alternative is the rotating upright (80 × ≥140 mm box) |
+| A-08 | Existing bolt holes at the boom fulcrum section can take a sector clamp | Hole rows visible near the fulcrum | Sector uses a clamp saddle instead | 2 (O2) | **Refuted** for the boom at F (B-P2-04). Tilt motor bracket on the existing 3-hole column of the yoke upright; sector clamped to the boom with an adjustable saddle |
 | A-09 | Mains power is available at the jib position | Extension sockets on the boom | Battery option needed | 3 | Open |
 | A-10 | An operator is always at the jib when the kit is armed | Live service practice | Remote-only operation would need far stronger safeguards | 3, 11 | Open |
 | A-11 | The sockets on the boom are BS 1363 type, usable as a scale reference | Visual: three rectangular pins and the faceplate shape | Drop that reference | 2 | Open |
@@ -997,6 +999,7 @@ Ordering logic:
 | 1.0 | 2026-12-21 | First version, from the approved plan and the user's decisions | None | None |
 | 1.1 | 2026-12-21 | User answers: SW Motion and FeatureWorks available; affordability goal; head/camera unknown; no on-site measurement possible; public repo; `gh` installed | B-P0-01 to B-P0-06 | None |
 | 1.2 | 2026-12-21 | Front truss sections recorded; strictness confirmed | B-P1-01 | None |
+| 1.3 | 2026-12-21 | CP1 review: measured arm lengths and load budget, interface design-arounds, R17, O17; register accepted, gate held for option A | B-P2-01 to B-P2-12 | None (Phase 3 not started) |
 
 ### L2. Blueprint diff register
 
@@ -1009,6 +1012,18 @@ Ordering logic:
 | B-P0-05 | L3 D-17 | Private GitHub remote (default) | Public GitHub remote (decided) | User chose public | No | Applied |
 | B-P0-06 | §10 F-10; L4 O8 | `gh` missing | `gh` 2.108.0 installed; auth pending | User approved install | No | Applied |
 | B-P1-01 | §8.1 SA3 Boom row; §5.1 SA3 | "Lighter labelled front sections" | "Front sections are a light-coloured (aluminium-look) lattice truss; rear and fulcrum are grey faceted box sections" `[measured: video, grade C]` | P1-5 observation (IMG_4257 f00420 to f00535) | No | Applied |
+| B-P2-01 | §5.5; L3 D-14 | J ≈ 510 kg·m²; ≈ 100 N·m; ω ≤ 0.2 rad/s | J ≈ 2,300 kg·m²; ≈ 150 N·m peak; ω ≤ 0.10 rad/s; D-14 wording 2,300 | Measured arm lengths and counterweight | No | Applied |
+| B-P2-02 | §11 A-05 | Open | Closed, superseded by measurement | P2 results | No | Applied |
+| B-P2-03 | §11 A-07 | Open | Partly verified (Ø163 disc / rotating upright) | P2 results | No | Applied |
+| B-P2-04 | §11 A-08 | Open | Refuted at F; yoke hole column + boom saddle | P2 results | No | Applied |
+| B-P2-05 | §7 IF-05; L4 O1 | BLOCKER | Design-around; choose at CP2 | P2 results | No | Applied |
+| B-P2-06 | §7 IF-06; L4 O2 | BLOCKER | Design-around; boom section at F open | P2 results | No | Applied |
+| B-P2-07 | §9 Phase 2 exit 4; P2-6 | Balance within 15 % | Bounded check; 15 % test at P3-3 | Front masses not observable | No | Applied |
+| B-P2-08 | §9 Phase 2 exit 1 | Every needed entry filled | Kept (option A chosen by the user) | 37 empty entries at review | No | Applied |
+| B-P2-09 | L5 | n/a | R17 jib motion during clips | IMG_4255 | No | Applied |
+| B-P2-10 | L4 | n/a | O17 single upright or yoke | Far side unseen | No | Applied |
+| B-P2-11 | L6 | n/a | P1-3, P2-1 to P2-7 rows | Gate record | No | Applied |
+| B-P2-12 | Header; L1 | Rev 1.2 | Rev 1.3, CP1 held | Gate record | No | Applied |
 
 ### L3. Decision register
 
@@ -1027,7 +1042,7 @@ Ordering logic:
 | D-11 | Power: 48 V DC from an enclosed, certified mains PSU | Mains PSU / battery / both | Mains at the jib (A-09) | 3 | Default (open) |
 | D-12 | No power-off holding brake on tilt; rely on balance, the existing lock and a manual brake lever | Spring brake / none | A spring brake blocks manual override with power off | 3 | Default (open) |
 | D-13 | Pan range ±170° with a cable service loop; no slip ring | Slip ring / limited range | Simpler, cheaper; jib use rarely exceeds this `[assumed]` | 3 | Default (open) |
-| D-14 | Stop behaviour: controlled stop (decelerate then disable) for E-stop, link loss and faults, with a hardware timer forcing torque-off if not done in 1 s `[assumed]`; the hardwired loop always cuts drive power | Immediate torque-off / controlled stop | A coasting 500 kg·m² boom is worse than a controlled stop | 8 | Default (open) |
+| D-14 | Stop behaviour: controlled stop (decelerate then disable) for E-stop, link loss and faults, with a hardware timer forcing torque-off if not done in 1 s `[assumed]`; the hardwired loop always cuts drive power | Immediate torque-off / controlled stop | A coasting 2,300 kg·m² boom is worse than a controlled stop | 8 | Default (open) |
 | D-15 | Network: VISCA-over-IP subset + OSC + HTTP/WebSocket UI, token auth, isolated network | Any subset | Works with common switchers and Companion | 9 | Default (open) |
 | D-16 | Strictness: Standard with Pushback = Strict and Independent verification = Strict for safety items | Light / Standard / Strict | Moving, mains-powered machine near people; CAD phases are low risk | 0 | Decided (user, rev 1.2) |
 | D-17 | Repository: local git with a **public** GitHub remote | Local only / private remote / public | User chose public (Phase 0). Nothing confidential, church-identifying or credential-bearing is committed | 0 | Decided |
@@ -1038,8 +1053,8 @@ Ordering logic:
 
 | ID | Item | Default | Owner phase | Resolution | State |
 |---|---|---|---|---|---|
-| O1 | **BLOCKER**: IF-05 pan-drive interface geometry (clamp band on the rotating pan part) is unknown | Design around a clamp band with ±10 mm adjustment | 2 (measure), 5 (design) | | Open |
-| O2 | **BLOCKER**: IF-06 tilt-sector interface (boom section, hole pattern at the fulcrum) is unknown | Saddle clamp if the holes are not usable | 2, 5 | | Open |
+| O1 | IF-05 pan-drive interface geometry (clamp band on the rotating pan part) | Design around a clamp band with ±10 mm adjustment | 2 (measure), 3 (CP2 choice), 5 (design) | Phase 2: Ø174 flange / Ø163 disc / rotating upright measured (B-P2-05) | Partly resolved (design-around); open until P5-1 |
+| O2 | IF-06 tilt-sector interface (boom section, hole pattern at the fulcrum) | Saddle clamp if the holes are not usable | 2, 4, 5 | Phase 2: no boom hole row at F; yoke-upright hole column found; boom section at F not measured (B-P2-06) | Partly resolved (design-around); open until P5-2 |
 | O3 | Jib and head make/model | Unknown; estimate from the video | 1 | Not identified in P1-5: the lettering is unreadable at 4K (`work/measure/identification.md`) | Deferred (trigger: any new evidence of make/model) |
 | O4 | Head + camera mass | 10 kg `[assumed]` | 2, 3 | | Open |
 | O5 | Counterweight mass and position | 50 kg at 1.5 m `[assumed]` | 2 | | Open |
@@ -1054,6 +1069,7 @@ Ordering logic:
 | O14 | **BLOCKER**: IF-10 MCU ↔ host message set undefined | Define in M6 | 8 | | Open |
 | O15 | Effect of iPhone stabilisation on intrinsics | Short spans; check residuals | 1, 2 | | Open |
 | O16 | Numeric budget ceiling for the kit hardware | USD 1,500 `[assumed]`, excluding labour | 3 (CP2) | | Open |
+| O17 | Single upright or two-sided yoke at F (far side never seen) | The kit mounts on the near side only; SA2 modelled with a single upright and flagged | 4 (P4-3) | | Open |
 
 ### L5. Risk register
 
@@ -1075,6 +1091,7 @@ Ordering logic:
 | R14 | Motion study misrepresents the cable leveling | Head-level check differs from CAD | Virtual rigid link with the same kinematics; documented | 6, 7 | Open |
 | R15 | Mains or PSU fault | Inspection | O11; certified PSU; RCD; fuse on the 48 V bus | 8 | Open |
 | R16 | A network client commands an unsafe move | Adversarial test P9-4 | Limits enforced in the MCU and drives; auth; isolated network | 9 | Open |
+| R17 | The jib moved during a clip, so multi-view triangulation of moving parts is invalid | Residual > 4 px with good picks | Residual and ray-angle (≥ 5°) gates; use a static clip; flag in the clip map (IMG_4255 boom) | 2, 4 | Open |
 
 ### L6. Gate and results log
 
@@ -1091,6 +1108,14 @@ Ordering logic:
 | P1-4 | 2026-12-21 | Passed | `work/measure/clip_map.md` | Jib-static status confirmed in Phase 2 |
 | P1-5 | 2026-12-21 | Passed (negative) | `work/measure/identification.md`: make/model not identified; front sections found to be lattice truss | O3 deferred |
 | G1 | 2026-12-21 | Passed | P1-1, P1-2, P1-4, P1-5 | P1-3 deferred (see above) |
+| P1-3 | 2026-12-21 | Closed in Phase 2 | Detail frames extracted on demand, incl. the IMG_4258 bridge set (54 frames, `work/frames/IMG_4258/bridge/`) | None |
+| P2-1 | 2026-12-21 | Passed | 56 entries in `cad/params/dimensions.yaml` with target grades and clips | Keys added in Phase 2: `yoke_hole_pattern` |
+| P2-2 | 2026-12-21 | Passed | 9 of 10 clips reconstructed (1.2 to 1.4 px); IMG_4258 bridge model 106/106 at 1.31 px; IMG_4262 failed | IMG_4257 valid to f00365 only; IMG_4259 floor invalid |
+| P2-3 | 2026-12-21 | Passed | Joint scale via the dolly link; phone ×2, woman and the 25 mm bar agree within 2.7 % (`work/measure/scales.json`, `work/tools/fuse_link.py`) | Chairs rejected (floor level) |
+| P2-4 | 2026-12-21 | Passed with gates | Residual and ray-angle gates; IMG_4255 boom motion found (R17) | 4256 scale link invalid (1.1° ray angle) |
+| P2-5 | 2026-12-21 | Passed | Edge-line, ray-to-plane and silhouette-cylinder methods (`work/tools/silhouette_cyl.py`) | None |
+| P2-6 | 2026-12-21 | Bounded only | CW moment 140 to 280 kg·m against ≈ 220 kg·m front `[assumed]` | Quantitative test moved to P3-3 (B-P2-07) |
+| P2-7 | 2026-12-21 | Register accepted by the user | `docs/CP1_review.md`; diffs B-P2-01 to B-P2-12 approved | CP1 held until the measurable SA1/SA2 entries are filled (option A) |
 
 ### L7. Change-impact matrix
 

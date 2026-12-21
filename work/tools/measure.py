@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import cv2
@@ -20,7 +21,8 @@ import numpy as np
 import pycolmap
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRATCH = Path("/tmp/claude-1000/s/545964254303/scratchpad")
+SCRATCH = Path(os.environ.get("MEASURE_SCRATCH", "/tmp/claude-1000/s/754203149986/scratchpad"))
+SCRATCH.mkdir(parents=True, exist_ok=True)
 
 
 def frame_path(clip: str, frame: str) -> Path:
@@ -36,7 +38,9 @@ def load_rec(clip: str, model: int) -> pycolmap.Reconstruction:
 
 
 def picks_path(clip: str, model: int) -> Path:
-    return ROOT / "work" / "measure" / "picks" / f"{clip}_m{model}.json"
+    """PICKS_TAG=<name> gives each parallel worker its own picks file: <clip>_m<model>_<tag>.json."""
+    tag = os.environ.get("PICKS_TAG")
+    return ROOT / "work" / "measure" / "picks" / f"{clip}_m{model}{'_' + tag if tag else ''}.json"
 
 
 def grid(clip, frame, box=None, step=None, out=None, max_w=1400):
