@@ -1,0 +1,713 @@
+_meta:
+  description: "Single source of jib dimensions (BLUEPRINT.md \xA73.7). Fill only through Phase 2 or approved diffs."
+  frames: "W: Z up, X toward camera at pan 0, origin on floor under pan axis (\xA73.2)"
+  grades: "A \xB12%, B \xB15%, C \xB110%, D \xB120% (\xA73.4)"
+  revision: 0
+skeleton:
+  F_height:
+    desc: Floor to fulcrum point F (tilt axis on pan axis)
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    - IMG_4255
+    notes: null
+  L_f:
+    desc: F to remote-head mounting axis (front arm)
+    value: null
+    unit: mm
+    grade: null
+    target_grade: C
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4257
+    - IMG_4254
+    notes: null
+  L_r:
+    desc: F to counterweight bar axis (rear arm)
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4255
+    - IMG_4256
+    - IMG_4259
+    - IMG_4260
+    notes: null
+  tilt_pan_offset:
+    desc: Horizontal offset tilt axis to pan axis (0 if intersecting)
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    notes: null
+  kingpost_height:
+    desc: Kingpost top above F
+    value: null
+    unit: mm
+    grade: null
+    target_grade: C
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4255
+    - IMG_4261
+    - IMG_4257
+    notes: null
+  spreader_from_F:
+    desc: Lateral spreader bar distance along boom from F
+    value: null
+    unit: mm
+    grade: null
+    target_grade: C
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4257
+    - IMG_4254
+    notes: null
+  spreader_half_span:
+    desc: Spreader half span (boom centreline to stay anchor)
+    value: null
+    unit: mm
+    grade: null
+    target_grade: C
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4254
+    - IMG_4262
+    notes: null
+  level_cable_offset:
+    desc: Leveling cable separation normal to boom
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4259
+    - IMG_4254
+    notes: null
+  level_pulley_dia_F:
+    desc: Leveling pulley/link diameter at fulcrum
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    - IMG_4259
+    notes: null
+  tilt_range:
+    desc: Tilt range seen in use (min, max)
+    value: null
+    unit: deg
+    grade: null
+    target_grade: C
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4257
+    - IMG_4255
+    notes: null
+sa1_dolly:
+  frame_length:
+    desc: Dolly frame outer length
+    value: null
+    unit: mm
+    grade: null
+    target_grade: A
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    - IMG_4253
+    notes: null
+  frame_width:
+    desc: Dolly frame outer width
+    value: null
+    unit: mm
+    grade: null
+    target_grade: A
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    notes: null
+  frame_tube_w:
+    desc: Frame tube section width
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    - IMG_4253
+    notes: null
+  frame_tube_h:
+    desc: Frame tube section height
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    - IMG_4253
+    notes: null
+  frame_top_height:
+    desc: Floor to top of frame tube
+    value: null
+    unit: mm
+    grade: null
+    target_grade: A
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    notes: null
+  caster_wheel_dia:
+    desc: Caster wheel diameter
+    value: null
+    unit: mm
+    grade: null
+    target_grade: A
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    - IMG_4253
+    notes: null
+  caster_wheel_width:
+    desc: Single wheel width / dual pair overall width
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    notes: null
+  caster_swivel_offset:
+    desc: Caster swivel axis to wheel axle offset
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    notes: null
+  leg_socket_positions:
+    desc: Tripod foot socket positions on frame (from centre)
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    notes: null
+sa1_tripod:
+  leg_od_upper:
+    desc: Tripod leg upper tube OD
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    - IMG_4253
+    notes: null
+  leg_od_lower:
+    desc: Tripod leg lower tube OD
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    - IMG_4253
+    notes: null
+  crown_height:
+    desc: Floor to tripod crown top
+    value: null
+    unit: mm
+    grade: null
+    target_grade: A
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    notes: null
+  foot_radius:
+    desc: Foot pivot radius from tripod axis
+    value: null
+    unit: mm
+    grade: null
+    target_grade: A
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    notes: null
+  collar_heights:
+    desc: Leg clamp collar heights
+    value: null
+    unit: mm
+    grade: null
+    target_grade: C
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    notes: null
+sa2_fulcrum:
+  pan_base_dia:
+    desc: Stationary pan base / bowl diameter
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    notes: null
+  pan_rot_band_dia:
+    desc: 'IF-05: rotating pan part clampable band diameter'
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    notes: null
+  pan_rot_band_height:
+    desc: 'IF-05: clampable band height and position'
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    notes: null
+  yoke_plate_t:
+    desc: Yoke side plate thickness
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    notes: null
+  yoke_plate_w:
+    desc: Yoke side plate width
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    - IMG_4255
+    notes: null
+  yoke_plate_h:
+    desc: Yoke side plate height
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    - IMG_4255
+    notes: null
+  yoke_gap:
+    desc: Yoke inner gap (= boom width at fulcrum + clearance)
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    notes: null
+  tilt_shaft_dia:
+    desc: Tilt pivot shaft / boss diameter
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    notes: null
+  kingpost_od:
+    desc: Kingpost tube OD
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4255
+    - IMG_4258
+    notes: null
+  blue_box_size:
+    desc: Blue junction box L x W x H
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    - IMG_4259
+    notes: null
+sa3_boom:
+  box_w_at_F:
+    desc: Box section width at fulcrum
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    - IMG_4259
+    notes: null
+  box_h_at_F:
+    desc: Box section height at fulcrum
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    - IMG_4255
+    notes: null
+  box_facet:
+    desc: Corner facet/chamfer size
+    value: null
+    unit: mm
+    grade: null
+    target_grade: C
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4259
+    - IMG_4260
+    notes: null
+  box_h_at_rear:
+    desc: Box section height at rear end
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4255
+    - IMG_4260
+    notes: null
+  hole_dia:
+    desc: Bolt-hole diameter in box sides
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4259
+    - IMG_4260
+    notes: null
+  hole_pitch:
+    desc: Bolt-hole pitch along boom
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4259
+    - IMG_4260
+    notes: null
+  IF06_holes_at_F:
+    desc: 'IF-06: hole pattern near fulcrum usable for sector'
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4258
+    - IMG_4259
+    notes: null
+  box_front_length:
+    desc: Grey box length from F forward to first truss joint
+    value: null
+    unit: mm
+    grade: null
+    target_grade: C
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4257
+    - IMG_4254
+    notes: null
+  truss_section:
+    desc: Truss section width / height, chord tube OD
+    value: null
+    unit: mm
+    grade: null
+    target_grade: C
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4257
+    - IMG_4262
+    notes: null
+  truss_segment_lengths:
+    desc: Truss segment lengths and count
+    value: null
+    unit: mm
+    grade: null
+    target_grade: C
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4257
+    - IMG_4254
+    notes: null
+  spreader_od:
+    desc: Spreader bar tube OD
+    value: null
+    unit: mm
+    grade: null
+    target_grade: C
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4254
+    - IMG_4262
+    notes: null
+  stay_dia:
+    desc: Stay cable diameter
+    value: null
+    unit: mm
+    grade: null
+    target_grade: D
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4259
+    notes: null
+sa4_counterweight:
+  end_plate_size:
+    desc: Rear end plate W x H x t
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4255
+    - IMG_4254
+    - IMG_4260
+    notes: null
+  bar_dia:
+    desc: Weight bar diameter
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4255
+    - IMG_4254
+    notes: null
+  bar_length:
+    desc: Weight bar length each side
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4254
+    - IMG_4255
+    notes: null
+  bar_positions:
+    desc: Upper / lower bar positions relative to boom axis
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4254
+    - IMG_4255
+    notes: null
+  plate_od:
+    desc: Plate outer diameters by size
+    value: null
+    unit: mm
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4254
+    - IMG_4255
+    notes: null
+  plate_count_mass:
+    desc: Plate count and nominal masses
+    value: null
+    unit: kg
+    grade: null
+    target_grade: B
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4254
+    - IMG_4255
+    - IMG_4261
+    notes: null
+sa5_head:
+  head_envelope:
+    desc: Remote head + camera envelope L x W x H
+    value: null
+    unit: mm
+    grade: null
+    target_grade: D
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4262
+    - IMG_4257
+    notes: null
+  head_mass:
+    desc: Remote head + camera mass
+    value: null
+    unit: kg
+    grade: null
+    target_grade: D
+    method: null
+    frames: []
+    uncertainty: null
+    clips: []
+    notes: null
+  nose_bracket:
+    desc: Nose / leveling cradle bracket size
+    value: null
+    unit: mm
+    grade: null
+    target_grade: D
+    method: null
+    frames: []
+    uncertainty: null
+    clips:
+    - IMG_4262
+    notes: null
