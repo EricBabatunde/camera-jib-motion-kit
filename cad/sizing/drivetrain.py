@@ -10,8 +10,10 @@ Sources (tag each figure):
   CubeMars AK80-64: 48 Nm rated, 120 Nm peak, ~$890-1,240  [retailer listings; verify against datasheet]
   Belt working tension per 25.4 mm width: 5M GT2 712 N, 8M GT2 1690 N, 8M HTD 792 N  [SDP/SI Synchronous Belt Data Summary
       17611-T 3/07 p.1; basis: near-minimum pulleys, < 300 rpm; proportion directly with width]
-Assumed: belt stage efficiency 0.95, 8MGT minimum pulley 22 teeth (verify against the Gates GT2 manual),
-      S1 peak current 80 A only at a bus voltage well below 48 V (verify the derating curve) -> 24 V bus proposed.
+Verified (P3-6, 2026-12-22): 8MGT minimum 22 grooves at 20/30 mm width (28 at 50 mm)  [Gates PowerGrip GT2
+      Belt Drive Design Manual, 8M power rating tables p.46-47]; S1 peak 80 A flat up to a
+      dc_bus_overvoltage_trip_level of 36 V, falling to 40 A at 51 V  [ODrive S1 datasheet, current-vs-voltage chart].
+Assumed: belt stage efficiency 0.95.
 """
 import json
 from pathlib import Path
@@ -28,7 +30,7 @@ OMEGA = max(r["omega"] for r in REQ)             # rad/s at the output
 ETA_BELT = 0.95                                   # [assumed]
 GT8_N_PER_MM = 1690 / 25.4                        # [SDP/SI p.1]
 P8 = 8.0                                          # mm pitch
-Z_MIN_8M = 22                                     # [assumed, verify]
+Z_MIN_8M = 22                                     # [datasheet: Gates GT2 manual p.46, 8MGT 30 mm min 22 grooves]
 r_p8 = Z_MIN_8M * P8 / (2 * np.pi)                # pitch radius of the 22T 8M pulley, mm
 
 MOTORS = {  # Kt [Nm/A], continuous torque [Nm], peak torque [Nm] usable on an S1 at a 24 V bus (80 A cap)
