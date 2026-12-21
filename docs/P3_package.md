@@ -155,6 +155,8 @@ Also read:
 
 | B-P3-11 | §5.5 tilt sizing basis; Phase 10 entry | n/a | Tilt drive sized on the **hand-operable bound**: gravity + plate step ≤ 165 N·m `[assumed]` (≤ ~70 N hold at the rear handle). Tilt peak 357–411 N·m, continuous 185 N·m, design 500–575 N·m. **Gate before Phase 10:** the operator answers (Q1–Q3) or a bench measurement of the real hold force confirm it; otherwise add a passive spring counterbalance or lower the top soft limit | The model's pendulum torque (331 N·m, 174 N hold) is not humanly plausible for hand operation; the counterweight hang h is grade D and sensitive (≈ 40 mm per degree) | No | Approved by the user 2026-12-21; applied at close-out |
 
+| B-P3-12 | §5 safety architecture; SA64; D-14 | Hardwired E-stop "cuts drive power (STO)" | The selected drive (ODrive S1) has no STO and no SIL/PL rating. The hardwired E-stop opens a contactor on the motor DC bus, and normally-closed relays short the motor phases when de-energised (passive dynamic braking). Firmware disable remains an extra layer. A certified STO drive is outside the budget | ODrive S1 datasheet (no STO; only a configurable enable pin) | No | Pending (CP2) |
+
 The agent adds rows as the phase uncovers conflicts.
 
 ## 8. Results

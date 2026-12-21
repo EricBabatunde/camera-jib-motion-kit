@@ -1,0 +1,168 @@
+[
+ {
+  "axis": "tilt",
+  "motor": "D6374 150KV",
+  "stages": [
+   [
+    4,
+    0.95
+   ],
+   [
+    4,
+    0.95
+   ]
+  ],
+  "i_final": 10.70997495541975,
+  "N": 171.359599286716,
+  "eta": 0.8573749999999999,
+  "motor_peak_req": 3.9121944269753155,
+  "motor_peak_avail": 4.4,
+  "peak_margin": 0.12468847909530623,
+  "motor_cont_req": 1.2591935041726472,
+  "motor_cont_avail": 2.756,
+  "cont_margin": 1.188702523374935,
+  "motor_rpm": 168.35016835016833,
+  "belt_tension_N": 1915.924668162836,
+  "belt_width_mm": 28.795554184222503,
+  "backdrive_out_Nm": 9.993270114402451,
+  "gearbox_out_peak_Nm": null,
+  "name": "A all-belt"
+ },
+ {
+  "axis": "pan",
+  "motor": "D6374 150KV",
+  "stages": [
+   [
+    4,
+    0.95
+   ],
+   [
+    4,
+    0.95
+   ]
+  ],
+  "i_final": 7.139983303613166,
+  "N": 114.23973285781065,
+  "eta": 0.8573749999999999,
+  "motor_peak_req": 3.4628129831258323,
+  "motor_peak_avail": 4.4,
+  "peak_margin": 0.2706432664544831,
+  "motor_cont_req": 0.20419354121718608,
+  "motor_cont_avail": 2.756,
+  "cont_margin": 12.49699889414543,
+  "motor_rpm": 112.23344556677888,
+  "belt_tension_N": 1695.8484399086285,
+  "belt_width_mm": 25.48789962939595,
+  "backdrive_out_Nm": 6.6621800762683,
+  "gearbox_out_peak_Nm": null,
+  "name": "A all-belt"
+ },
+ {
+  "axis": "tilt",
+  "motor": "NEMA34 servo",
+  "stages": [
+   [
+    10,
+    0.96
+   ]
+  ],
+  "i_final": 10.70997495541975,
+  "N": 107.0997495541975,
+  "eta": 0.9119999999999999,
+  "motor_peak_req": 5.88459245057537,
+  "motor_peak_avail": 3.8,
+  "peak_margin": -0.3542458493232693,
+  "motor_cont_req": 1.8940368958596903,
+  "motor_cont_avail": 2.0,
+  "cont_margin": 0.055945638847871404,
+  "motor_rpm": 105.21885521885521,
+  "belt_tension_N": 1915.924668162836,
+  "belt_width_mm": 28.795554184222503,
+  "backdrive_out_Nm": 9.39471487317522,
+  "gearbox_out_peak_Nm": 56.49208752552356,
+  "name": "B NEMA34 + EG34 10:1 + belt"
+ },
+ {
+  "axis": "pan",
+  "motor": "NEMA34 servo",
+  "stages": [
+   [
+    10,
+    0.96
+   ]
+  ],
+  "i_final": 7.139983303613166,
+  "N": 71.39983303613165,
+  "eta": 0.9119999999999999,
+  "motor_peak_req": 5.20864786211844,
+  "motor_peak_avail": 3.8,
+  "peak_margin": -0.27044405753809597,
+  "motor_cont_req": 0.3071411182475174,
+  "motor_cont_avail": 2.0,
+  "cont_margin": 5.511664772895206,
+  "motor_rpm": 70.1459034792368,
+  "belt_tension_N": 1695.8484399086285,
+  "belt_width_mm": 25.48789962939595,
+  "backdrive_out_Nm": 6.263143248783479,
+  "gearbox_out_peak_Nm": 50.003019476337016,
+  "name": "B NEMA34 + EG34 10:1 + belt"
+ },
+ {
+  "axis": "tilt",
+  "motor": "NEMA34 servo",
+  "stages": [
+   [
+    10,
+    0.96
+   ],
+   [
+    3,
+    0.95
+   ]
+  ],
+  "i_final": 10.70997495541975,
+  "N": 321.2992486625925,
+  "eta": 0.8663999999999998,
+  "motor_peak_req": 2.064769280903639,
+  "motor_peak_avail": 3.8,
+  "peak_margin": 0.8403993294286822,
+  "motor_cont_req": 0.6645743494244528,
+  "motor_cont_avail": 2.0,
+  "cont_margin": 2.009445070716433,
+  "motor_rpm": 315.65656565656565,
+  "belt_tension_N": 1915.924668162836,
+  "belt_width_mm": 28.795554184222503,
+  "backdrive_out_Nm": 29.66752065213228,
+  "gearbox_out_peak_Nm": 19.821785096674937,
+  "name": "B' NEMA34 + EG34 10:1 + 3:1 belt"
+ },
+ {
+  "axis": "pan",
+  "motor": "NEMA34 servo",
+  "stages": [
+   [
+    10,
+    0.96
+   ],
+   [
+    3,
+    0.95
+   ]
+  ],
+  "i_final": 7.139983303613166,
+  "N": 214.19949910839497,
+  "eta": 0.8663999999999998,
+  "motor_peak_req": 1.8275957410941892,
+  "motor_peak_avail": 3.8,
+  "peak_margin": 1.0792344360164265,
+  "motor_cont_req": 0.10776881342018153,
+  "motor_cont_avail": 2.0,
+  "cont_margin": 17.55824460275134,
+  "motor_rpm": 210.4377104377104,
+  "belt_tension_N": 1695.8484399086285,
+  "belt_width_mm": 25.48789962939595,
+  "backdrive_out_Nm": 19.778347101421517,
+  "gearbox_out_peak_Nm": 17.544919114504218,
+  "name": "B' NEMA34 + EG34 10:1 + 3:1 belt"
+ }
+]
