@@ -253,7 +253,9 @@ skeleton:
       from the -x side at closer range or a scaled IMG_4255 view. Rev 3 flag (boomF worker): the bridge-model frame shows
       the boom yawed -11 deg against the pan-axis->yoke-bolt direction (impossible for a pivoting boom); likely pan-axis/vertical
       error (axis fitted 285 mm lower, vertical tilted ~2.5 deg). Sizes unaffected; cross-boom (x) positions near F are not
-      trusted until the bridge model is re-levelled.'
+      trusted until the bridge model is re-levelled. P3 C2 (user, 2026-12-21): this 150 mm disc is treated as the TILT LOCK,
+      not the levelling pulley [assumed: user judgement from video]. The value describes that disc; the levelling pulley/link
+      size at F remains unmeasured. Do not use this value as a levelling parameter.'
     plausibility: 'Plausible size for a levelling pulley at the pivot of a 10 m jib (the head-end pulley would usually be
       the same diameter for 1:1 parallel levelling); also plausible as a tilt friction-brake disc. Either way it sits where
       a tilt drive would like to go: a real conflict to check for IF-06.'

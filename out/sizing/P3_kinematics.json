@@ -1,0 +1,76 @@
+{
+ "geometric_tilt_min_deg": -8.990791330327829,
+ "geometric_tilt_max_deg": 38.38453314626844,
+ "soft_tilt": [
+  -5,
+  33
+ ],
+ "margin_to_geometric_deg": [
+  3.990791330327829,
+  5.3845331462684385
+ ],
+ "pan_half_range_deg": 170,
+ "omega_max_rad_s": 0.10288065843621398,
+ "omega_max_deg_s": 5.894627521922049,
+ "alpha_rad_s2": 0.05144032921810699,
+ "hand_speed_at_rear_m_s": 0.24022633744855965,
+ "tilt_sweep_time_s": 6.446548125166256,
+ "pan_sweep_time_s": 57.6796411199086,
+ "rows": [
+  {
+   "theta": -8.990791330327829,
+   "nose_z": 510.0,
+   "head_bottom_z": 0.0,
+   "cw_lower_plate_bottom_z": 1690.9143854950657,
+   "cw_upper_plate_bottom_z": 1980.3144322744201,
+   "kingpost_top_z": 2994.09135341725,
+   "rear_end_z": 2391.6430475232837
+  },
+  {
+   "theta": -5,
+   "nose_z": 1181.8461804927626,
+   "head_bottom_z": 671.8461804927626,
+   "cw_lower_plate_bottom_z": 1525.8331366634454,
+   "cw_upper_plate_bottom_z": 1817.7181832043268,
+   "kingpost_top_z": 3015.6956255990804,
+   "rear_end_z": 2231.2478227959805
+  },
+  {
+   "theta": 0.0,
+   "nose_z": 2029.0,
+   "head_bottom_z": 1519.0,
+   "cw_lower_plate_bottom_z": 1321.482819184966,
+   "cw_upper_plate_bottom_z": 1614.482819184966,
+   "kingpost_top_z": 3036.0,
+   "rear_end_z": 2029.0
+  },
+  {
+   "theta": 33.75,
+   "nose_z": 7429.142664950533,
+   "head_bottom_z": 6919.142664950533,
+   "cw_lower_plate_bottom_z": 125.37940359535435,
+   "cw_upper_plate_bottom_z": 369.0000000000001,
+   "kingpost_top_z": 2971.292673629368,
+   "rear_end_z": 739.7806497181259
+  },
+  {
+   "theta": 33,
+   "nose_z": 7322.891420346064,
+   "head_bottom_z": 6812.891420346064,
+   "cw_lower_plate_bottom_z": 146.76696330406526,
+   "cw_upper_plate_bottom_z": 392.49743971207454,
+   "kingpost_top_z": 2976.478039538882,
+   "rear_end_z": 765.1468611378143
+  },
+  {
+   "theta": 38.38453314626844,
+   "nose_z": 8064.499878984424,
+   "head_bottom_z": 7554.499878984424,
+   "cw_lower_plate_bottom_z": -8.526512829121202e-14,
+   "cw_upper_plate_bottom_z": 229.67130407959326,
+   "kingpost_top_z": 2935.705075907577,
+   "rear_end_z": 588.0967284783935
+  }
+ ],
+ "level_ratio_tol_pct": 1.5151515151515151
+}
