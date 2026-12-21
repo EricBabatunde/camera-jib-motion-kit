@@ -113,3 +113,28 @@ Focal spread of 2800 to 4251 px across clips: check clips with a fixed focal of 
 
 ### Consequence for sizing (flag for CP1/CP2)
 A-05 assumed $L_f$ ≈ 5 m. With $L_f$ ≈ 9.6 m, a 10 kg head `[assumed]`, a ~25 kg truss front `[assumed]` and the counterweight balancing it (≈ 90 kg at 2.4 m), pan inertia ≈ 10·9.6² + 90·2.4² + 25·9.6²/3 ≈ **2,200 kg·m²** `[assumed]`, ~4× the §5.5 estimate. For the same 0.5 m/s² tip acceleration, axis torque ≈ 115 N·m + friction ≈ **150 N·m peak**. A blueprint diff will follow at CP1.
+
+## Update 3: fused scales (user height added)
+
+User-stated: the user is **1.80 m (5'11")** and held the phone roughly at chest height, varying while moving.
+The references imply a phone height of 1.52 (4255, woman), 1.67 (4258, chairs) and ~1.5 m (4257, blue-box chain), i.e. chest-to-face. **The phone height is taken as 1.52 ± 0.10 m** and fused per model with the model's own references (`work/measure/scales.json`, `work/measure/camera_heights.json`).
+
+| Model | m/u | ±1σ | Basis |
+|---|---|---|---|
+| IMG_4255 m0 | 0.1799 | 4.4 % | phone + woman |
+| IMG_4258 m0 | 0.4093 | 4.4 % | phone + 2 chairs (cushion 1.094 and 1.084 u) |
+| IMG_4257 m1 | 1.2149 | 5.1 % | phone (early frames) + blue-box chain |
+| IMG_4253/4254/4256/4260/4261 | phone only | 9.6 % | needs cross-links |
+| IMG_4259 m1 | n/a | n/a | floor plane invalid |
+
+The four "short" people in 4257 (1.40 m at this scale) suggest they stood on a floor level about 0.25 m below the jib's floor (the jib may stand on a raised section). Check in 4259/4260.
+
+### Provisional dimensions written to `dimensions.yaml` (revision 1)
+
+| Key | Value | Grade |
+|---|---|---|
+| F_height (blue box proxy) | 1840 mm | C |
+| L_f (blue box → nose tip) | 9720 mm (horizontal 8.2 m at 32.5°; nose 7.2 m up) | C |
+| L_r (bar → blue box) | 2320 mm | D |
+| Dolly caster spacing | 1060 × 1060 mm | C |
+| Counterweight bar length | 790 mm | D |

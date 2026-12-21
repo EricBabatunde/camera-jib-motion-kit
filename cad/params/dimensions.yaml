@@ -2,49 +2,58 @@ _meta:
   description: "Single source of jib dimensions (BLUEPRINT.md \xA73.7). Fill only through Phase 2 or approved diffs."
   frames: "W: Z up, X toward camera at pan 0, origin on floor under pan axis (\xA73.2)"
   grades: "A \xB12%, B \xB15%, C \xB110%, D \xB120% (\xA73.4)"
-  revision: 0
+  revision: 1
 skeleton:
   F_height:
     desc: Floor to fulcrum point F (tilt axis on pan axis)
-    value: null
+    value: 1840
     unit: mm
-    grade: null
+    grade: C
     target_grade: B
-    method: null
-    frames: []
-    uncertainty: null
+    method: "Blue-box front-face lower corner, 26-view triangulation in IMG_4255 m0 (1.5 px), x scale 0.180 m/u (\xB14.4 %).\
+      \ Proxy for F: pivot offset from box still to measure"
+    frames:
+    - IMG_4255_f00448 + 25 tracked
+    uncertainty: "\xB1120 mm"
     clips:
     - IMG_4258
     - IMG_4255
-    notes: null
+    notes: Blue box sits on the boom top at the fulcrum; the true tilt axis is lower by the boom half-height + yoke offset
+      (to measure in 4258 m1)
   L_f:
     desc: F to remote-head mounting axis (front arm)
-    value: null
+    value: 9720
     unit: mm
-    grade: null
+    grade: C
     target_grade: C
-    method: null
-    frames: []
-    uncertainty: null
+    method: "Blue box top corner \u2192 nose tip, 6-view triangulation in IMG_4257 m1 (f00287 to f00340, ~2.5 px), x scale\
+      \ 1.215 m/u (\xB15.1 %)"
+    frames:
+    - IMG_4257_f00287..f00340
+    uncertainty: "\xB1800 mm"
     clips:
     - IMG_4257
     - IMG_4254
-    notes: null
+    notes: "Measured from the blue box (fulcrum proxy) to the truss nose tip, not to the head axis. Boom at 32.5\xB0 nose-up\
+      \ when filmed; horizontal 8.2 m, nose 7.2 m above the floor"
   L_r:
     desc: F to counterweight bar axis (rear arm)
-    value: null
+    value: 2320
     unit: mm
-    grade: null
+    grade: D
     target_grade: B
-    method: null
-    frames: []
-    uncertainty: null
+    method: "Upper counterweight bar centre \u2192 blue box in IMG_4255 m0, x 0.180 m/u"
+    frames:
+    - IMG_4255_f00060
+    - IMG_4255_f00152
+    uncertainty: "\xB1400 mm"
     clips:
     - IMG_4255
     - IMG_4256
     - IMG_4259
     - IMG_4260
-    notes: null
+    notes: "Bar-end picks disagree (7 to 20 px): redo with better correspondences. Rear slope 35\xB0 down agrees with the\
+      \ front 32.5\xB0"
   tilt_pan_offset:
     desc: Horizontal offset tilt axis to pan axis (0 if intersecting)
     value: null
@@ -139,29 +148,34 @@ skeleton:
 sa1_dolly:
   frame_length:
     desc: Dolly frame outer length
-    value: null
+    value: 1060
     unit: mm
-    grade: null
+    grade: C
     target_grade: A
-    method: null
-    frames: []
-    uncertainty: null
+    method: Caster footprint centre spacing on the floor orthomosaic (2.6 u) and king-bolt A-B triangulation (2.51 u), IMG_4258
+      m0, x 0.409 m/u
+    frames:
+    - IMG_4258 m0 mosaic
+    - IMG_4258_f00001
+    - IMG_4258_f00131
+    uncertainty: "\xB180 mm"
     clips:
     - IMG_4258
     - IMG_4253
-    notes: null
+    notes: "Caster centre-to-centre, not the frame outer size. Square dolly (2.6 \xD7 2.6 to 2.8 u)"
   frame_width:
     desc: Dolly frame outer width
-    value: null
+    value: 1060
     unit: mm
-    grade: null
+    grade: C
     target_grade: A
-    method: null
-    frames: []
-    uncertainty: null
+    method: As frame_length (square)
+    frames:
+    - IMG_4258 m0 mosaic
+    uncertainty: "\xB1100 mm"
     clips:
     - IMG_4258
-    notes: null
+    notes: Caster centre-to-centre
   frame_tube_w:
     desc: Frame tube section width
     value: null
@@ -199,7 +213,7 @@ sa1_dolly:
     uncertainty: null
     clips:
     - IMG_4258
-    notes: null
+    notes: Caster king-bolt tops at 1.00 to 1.04 u = 410 to 425 mm (bolt top, not frame top)
   caster_wheel_dia:
     desc: Caster wheel diameter
     value: null
@@ -623,17 +637,19 @@ sa4_counterweight:
     notes: null
   bar_length:
     desc: Weight bar length each side
-    value: null
+    value: 790
     unit: mm
-    grade: null
+    grade: D
     target_grade: B
-    method: null
-    frames: []
-    uncertainty: null
+    method: Upper bar end-to-end, IMG_4255 m0, x 0.180 m/u
+    frames:
+    - IMG_4255_f00060
+    - IMG_4255_f00152
+    uncertainty: "\xB1120 mm"
     clips:
     - IMG_4254
     - IMG_4255
-    notes: null
+    notes: Correspondence suspect; redo
   bar_positions:
     desc: Upper / lower bar positions relative to boom axis
     value: null

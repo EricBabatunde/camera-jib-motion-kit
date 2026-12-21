@@ -1,0 +1,66 @@
+{
+ "_note": "Phase 2 provisional scales (m per model unit). Fused log-mean of independent references. Phone height 1.52 m fused from refs; user 1.80 m tall (user-stated), phone near chest-to-face.",
+ "scales": {
+  "IMG_4253": {
+   "model": 0,
+   "m_per_u": 0.01454,
+   "rel_sigma": 0.096,
+   "basis": "phone height 1.52+-0.10 m",
+   "cam_h_u": 104.555
+  },
+  "IMG_4254": {
+   "model": 1,
+   "m_per_u": 0.03381,
+   "rel_sigma": 0.096,
+   "basis": "phone height 1.52+-0.10 m",
+   "cam_h_u": 44.957
+  },
+  "IMG_4255": {
+   "model": 0,
+   "m_per_u": 0.17986,
+   "rel_sigma": 0.044,
+   "basis": "phone height 1.52+-0.10 m + woman 1.62 m",
+   "cam_h_u": 8.443
+  },
+  "IMG_4256": {
+   "model": 0,
+   "m_per_u": 0.02781,
+   "rel_sigma": 0.096,
+   "basis": "phone height 1.52+-0.10 m",
+   "cam_h_u": 54.651
+  },
+  "IMG_4257": {
+   "model": 1,
+   "m_per_u": 1.21489,
+   "rel_sigma": 0.051,
+   "basis": "phone height 1.52+-0.10 m + blue-box chain from 4255",
+   "cam_h_u": 1.21
+  },
+  "IMG_4258": {
+   "model": 0,
+   "m_per_u": 0.40932,
+   "rel_sigma": 0.044,
+   "basis": "phone height 1.52+-0.10 m + 2 chairs 0.455 m",
+   "cam_h_u": 4.004
+  },
+  "IMG_4259": {
+   "m_per_u": null,
+   "rel_sigma": null,
+   "basis": "floor plane invalid (camera height 0 to 7.7 u); needs a cross-model link"
+  },
+  "IMG_4260": {
+   "model": 0,
+   "m_per_u": 0.28113,
+   "rel_sigma": 0.096,
+   "basis": "phone height 1.52+-0.10 m",
+   "cam_h_u": 5.407
+  },
+  "IMG_4261": {
+   "model": 0,
+   "m_per_u": 0.07618,
+   "rel_sigma": 0.096,
+   "basis": "phone height 1.52+-0.10 m",
+   "cam_h_u": 19.953
+  }
+ }
+}
