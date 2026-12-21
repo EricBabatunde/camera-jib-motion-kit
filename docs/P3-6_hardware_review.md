@@ -100,3 +100,17 @@ Sources: `[datasheet: docs.odriverobotics.com/v/latest/hardware/pro-datasheet.ht
 2. **ODrive Pro** keeps the same software, but it needs an extra absolute encoder on each motor, a fan and a regen clamp.
 
 Either way, the sizing still closes, and the mechanical layout (drive on the motor) is unchanged. Re-check prices and stock at CP2.
+
+## 6. Topic 3: Sensing (decided 2026-12-22)
+
+**User decisions:**
+1. **Output encoders are 14-bit, read by the drive** (AS5048A over SPI or AMT212B over RS-485; H-1 closed). The output encoder gives absolute position at power-up and detects belt slip. Fine control uses the motor encoder through the 114–171:1 reduction.
+2. **Pan absolute position:** an on-axis magnet and AS5048A at the pan-axis centre if it is reachable. Otherwise a coarse absolute sensor (a pot or coarse encoder geared from the ring, ±0.5° `[assumed]`) combined with the fine motor encoder. There is no homing move in either case. Decided in Phase 5; the operator photo list now asks for the tripod top.
+3. **Hardware limits (approved):**
+   - End-of-travel limit switches on both axes, beyond the soft limits, wired into the hardwired E-stop chain.
+   - A buffered mechanical hard stop on pan at about ±180° to protect the cable loop.
+   - The tilt output encoder rides on an idler of the omega belt. Because the belt is anchored to the sector, it cannot slip there.
+
+**Tilt encoder idler** `[calculated]`: an 8M 40-tooth idler (pitch radius 50.9 mm) against the 300 mm sector gives 5.89:1. The envelope (47.4°) maps to 279° of idler rotation, under 360°, so the encoder stays absolute. Resolution at the nose is 2π/16384/5.89 × 9.72 m ≈ 0.63 mm.
+
+New finding **H-9:** a limit switch that opens the E-stop loop also stops the boom from being driven back out. A **hold-to-run recovery mode** is needed: a key switch that allows slow motion away from the limit only, at a reduced current limit. This is specified in topic 4 and proven in Phase 8.

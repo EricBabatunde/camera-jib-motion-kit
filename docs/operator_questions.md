@@ -47,6 +47,7 @@ We are designing a motor kit that will move the jib's long arm left-right and up
 - The back end of the arm (the end plate and the bars the weights sit on).
 - A joint between two arm sections.
 - Where the levelling cables or rods end, at the pivot and at the camera end.
+- The top of the tripod where the arm turns left and right: the top surface and underneath, so we can see whether the centre of the turning part can be reached (for a position sensor).
 
 ---
 
@@ -67,3 +68,4 @@ We are designing a motor kit that will move the jib's long arm left-right and up
 | 18, 19 | Operator position; crush zone | Rear handle `[assumed]` | Manual override force; R18 |
 | 20 | Mains availability (A-09) | Assumed available | D-11 |
 | 21 | Friction, compliance, wobble | τ_f 20 N·m `[assumed]` | P3-4; R6 |
+| Photo: tripod top | Pan-axis centre access | Unknown | P3-6 sensing: on-axis pan encoder or coarse+fine |
