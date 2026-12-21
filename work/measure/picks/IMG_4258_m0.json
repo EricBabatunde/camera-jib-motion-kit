@@ -1,0 +1,25 @@
+{
+ "_note": "Manual picks, full-res px. Dolly caster king-bolt tops: A = left corner in f00001, B = right (chained) corner in f00001.",
+ "A_bolt": {
+  "IMG_4258_f00001.jpg": [
+   130,
+   1795
+  ],
+  "IMG_4258_f00131.jpg": [
+   1000,
+   2385
+  ]
+ },
+ "B_bolt": {
+  "IMG_4258_f00001.jpg": [
+   1590,
+   1595
+  ]
+ },
+ "A_rail_top_corner": {
+  "IMG_4258_f00001.jpg": [
+   72,
+   1872
+  ]
+ }
+}
