@@ -56,6 +56,7 @@ LANGUAGE AND STYLE
 USER PROFILE AND INTERACTION
 - The user is an engineer, fluent in SolidWorks (FeatureWorks, Motion). They run SolidWorks on Windows; scripting runs in WSL2 Ubuntu.
 - They delegate photogrammetry, CadQuery and scripting, and want to discuss control-system choices as the model develops.
+- They have not operated the jib. Operating facts (feel, balance, ranges, speeds) come from an experienced operator; the questions are in `docs/operator_questions.md`. Never tag a value as the user's operating account.
 - Ask a few focused questions at a time, with a recommendation.
 - Give one-line progress updates during long jobs.
 
@@ -68,7 +69,8 @@ DECISIONS SUMMARY (the blueprint wins on conflict)
 - Dimensions come from the video only; there is no further site access (D-01).
 - Scope is boom pan and tilt; the existing remote head is untouched (D-02).
 - Frames are extracted directly from the .mov files, never from transcodes (D-05).
-- Default actuator concept is BLDC + FOC + planetary + timing belt, with output-side absolute encoders. It is open until CP2 (D-06, D-09).
+- Actuator: BLDC + FOC, all-belt (ODrive S1 + D6374 per axis, no planetary), output-side absolute encoders, 24 V bus, E-stop by bus contactor + NC phase-short relays (the S1 has no STO). Decided by the user but provisional until the P3-6 hardware review (D-06 to D-14).
+- No STEP file (existing jib or kit) is built before CP2 is signed after P3-6 (B-P3-14).
 
 SYNC NOTE
-- Last reviewed against blueprint revision 1.0. If the blueprint header shows a later revision, check the diff register for rows marked "Affects custom instructions: Yes" before relying on this file.
+- Last reviewed against blueprint revision 1.5. If the blueprint header shows a later revision, check the diff register for rows marked "Affects custom instructions: Yes" before relying on this file.

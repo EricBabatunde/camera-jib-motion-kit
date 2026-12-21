@@ -1,8 +1,8 @@
 # Camera Jib Motion Kit Blueprint - System Architecture
 
-**Revision:** 1.4 | 2026-12-21 | **Status:** Phases 0, 1 and 2 passed; CP1 signed off by the user (register rev 3); Phase 3 next
+**Revision:** 1.5 | 2026-12-21 | **Status:** Phases 0, 1 and 2 passed; CP1 signed off (register rev 3). Phase 3: P3-1 to P3-5 done, CP2 decisions recorded as provisional; **P3-6 hardware review next; CP2 held; no STEP files until CP2** (B-P3-14)
 **Binding reference** for all CAD, measurement, simulation, electronics, firmware, software and test work on the project. Part I is the baseline and changes only through diffs. Part II is the living state.
-**Custom instructions last reviewed at revision:** 1.0 (the custom instructions live in `CLAUDE.md` in the project root)
+**Custom instructions last reviewed at revision:** 1.5 (the custom instructions live in `CLAUDE.md` in the project root)
 **Primary domain:** general mechatronics. **Attached domains:** mechanical (reverse-engineered CAD and retrofit hardware), simulation (SolidWorks Motion, load sizing), robotics (closed-loop motion control), embedded/firmware, software/service (network control), PCB (only if a custom board is needed).
 **Strictness profile:** Standard, with Pushback = Strict and Independent verification = Strict for safety-critical items (see §2.3). Confirmed by the user (D-16).
 
@@ -192,11 +192,11 @@ docs/                           phase and stage packages (P<P>-<n>_package.md)
         +--------+---------+                          | IF-13      |
         v                  v                          v            |
   +-----------+      +-----------+          +-------------------+  |
-  | PAN DRIVE |      | TILT DRIVE|<---------| SAFETY CHAIN: STO |  |
-  | FOC servo |      | FOC servo |<---------| / contactor, 48 V |  |
+  | PAN DRIVE |      | TILT DRIVE|<---------| SAFETY: contactor |  |
+  | FOC servo |      | FOC servo |<---------| + phase short, 24V|  |
   +-----+-----+      +-----+-----+          +---------+---------+  |
         |                  |                          ^ IF-14      |
-   motor+planetary    motor+planetary           mains -> 48 V PSU  |
+   motor+2 belts      motor+2 belts             mains -> 24 V PSU  |
         | belt ring        | omega belt + sector                   |
         v                  v                                       |
    PAN AXIS (tripod)   TILT AXIS (fulcrum)                         |
@@ -230,10 +230,10 @@ docs/                           phase and stage packages (P<P>-<n>_package.md)
 | SA3 (31xx to 35xx) | Boom segments (grey box rear and centre, lattice-truss front), spreader bar, stays, turnbuckles, accessory mounts | Existing boom | Front arm $L_f \approx 5$ m `[assumed]` | Existing, keep |
 | SA4 (41xx to 43xx) | End plate, weight bars, plates, collars | Existing counterweight | ~50 kg `[assumed]`, plate count from frames (F-04) | Existing, keep |
 | SA5 (51xx to 53xx) | Leveling cables and cradle, remote head envelope | Existing leveling and head | Head and camera ~10 kg `[assumed]` (F-03) | Existing, keep |
-| SA61 | Pan drive: split timing-belt ring on the rotating pan part, motor bracket on the stationary tripod top, cam tensioner with quick release | Motorises pan | Axis torque ~50 to 100 N·m peak `[assumed]`, reduction 50 to 100:1 `[assumed]` | Default (D-06, D-07) |
-| SA62 | Tilt drive: clamp-on sector (r ≈ 250 to 300 mm `[assumed]`), open-ended belt omega drive, motor bracket on the yoke | Motorises tilt | As pan, plus ±80 N·m `[assumed]` imbalance allowance (B-P2-13) | Default (D-06, D-08) |
+| SA61 | Pan drive: split timing-belt ring on the rotating pan part, motor bracket on the stationary tripod top, cam tensioner with quick release | Motorises pan | Design 339 N·m peak at the axis `[calculated: P3-4]`; reduction ≈ 114:1 (4:1 × 4:1 × ring/pulley) | Decided, provisional until P3-6 (D-06, D-07) |
+| SA62 | Tilt drive: clamp-on sector (r ≈ 250 to 300 mm `[assumed]`), open-ended belt omega drive, motor bracket on the yoke | Motorises tilt | Design 575 N·m peak, 185 N·m continuous on the hand-operable basis `[calculated: P3-4]` (B-P3-11); reduction ≈ 171:1; sector clamps on (no usable holes at F) | Decided, provisional until P3-6 (D-06, D-08) |
 | SA63 | Output encoders, one per axis (absolute, ≥ 18 bit `[assumed]`; at 5 m an 18-bit encoder resolves ≈ 0.12 mm at the tip) | True axis position at power-up; unaffected by belt slip | MT6835 or AS5047 class, *verify against datasheet* | Default (D-09) |
-| SA64 | Electronics enclosure: drives, MCU, host, 48 V PSU, safety chain | Control and power | 48 V DC bus `[assumed]` | Default (D-10, D-11) |
+| SA64 | Electronics enclosure: drives, MCU, host, 24 V supply, safety chain (DC-bus contactor, NC phase-short relays) | Control and power | 24 V DC bus (D-11); source open (O18) | Decided, provisional until P3-6 (D-11); D-10 open |
 | SA65 | Operator handset: hall-effect 2-axis joystick, speed knob, preset buttons, free/teach button, E-stop | Operator interface beside the existing head controller | n/a | Default |
 | n/a | Actuators: BLDC + FOC drive (ODrive S1 / moteus class, CAN-FD) + planetary ~10:1 + belt final stage ~5 to 10:1 | Quiet, zero-backlash output, backdrivable | Ratings *verify against datasheet* at CP2 | Default (D-06) |
 
@@ -272,13 +272,15 @@ Pan inertia about the pan axis:
 
 $$J_\psi \approx m_h L_f^2 + m_{cw} L_r^2 + J_{boom} \approx 10\cdot9.72^2 + 90\cdot2.34^2 + \tfrac{25\cdot9.72^2}{3} + 80 \approx 2{,}300\ \text{kg·m}^2$$
 
-$L_f$ = 9.72 m ± 0.8 m is `[measured: video, grade D]` (nose-tip ray angle 0.48°, fails the 5° gate) and $L_r$ = 2.34 m is `[measured: video, grade C]`; the counterweight 60 to 120 kg is `[measured: video, grade D]` (90 kg used); head 10 kg, truss 25 kg and the rear box term 80 kg·m² are `[assumed]`. Range: 2,030 to 2,600 kg·m² over the $L_f$ and counterweight ranges (B-P2-01, B-P2-14).
+$L_f$ = 9.72 m ± 0.8 m is `[measured: video, grade D]` (nose-tip ray angle 0.48°, fails the 5° gate) and $L_r$ = 2.34 m is `[measured: video, grade C]`; the counterweight 60 to 120 kg is `[measured: video, grade D]` (90 kg used); head 10 kg, truss 25 kg and the rear box term 80 kg·m² are `[assumed]`. Range: 2,030 to 2,600 kg·m² over the $L_f$ and counterweight ranges (B-P2-01, B-P2-14). **Superseded by the P3-3 mass model (B-P3-07):** with a 48 kg aluminium boom and the 127 kg counterweight needed for level balance, $J_\psi$ ≈ 3,300 kg·m² (2,700 to 4,000) `[calculated: cad/sizing/mass_model.py]`.
 
-For a tip acceleration $a_{tip} = 0.5$ m/s² `[assumed]` at $L_f = 9.72$ m: $\alpha = 0.051$ rad/s², so $\tau_\psi = J_\psi\alpha \approx 118$ N·m (104 to 133 N·m over the J range), plus friction (say 20 N·m `[assumed]`). The design point is **≈ 160 N·m peak at the axis** (B-P2-14); manual override at that torque is about a 70 N push at the rear handle (2.34 m). The tip speed limit is 1 m/s `[assumed]`, i.e. $\omega \le 0.10$ rad/s ≈ 1 rpm.
+For a tip acceleration $a_{tip} = 0.5$ m/s² `[assumed]` at $L_f = 9.72$ m: $\alpha = 0.051$ rad/s², so $\tau_\psi = J_\psi\alpha \approx 118$ N·m (104 to 133 N·m over the J range), plus friction (say 20 N·m `[assumed]`). The design point was **≈ 160 N·m peak at the axis** (B-P2-14). **P3-4 result (B-P3-07):** peak 191 N·m (242 at the upper J), design 267 to 339 N·m with the 40 % margin `[calculated: cad/sizing/requirements.py]`; manual override at that torque is about a 70 N push at the rear handle (2.34 m). The tip speed limit is 1 m/s `[assumed]`, i.e. $\omega \le 0.10$ rad/s ≈ 1 rpm.
 
 Tilt is similar in inertia (same masses in the vertical plane). It adds the static imbalance across the tilt range, ±80 N·m `[assumed]` (B-P2-13): one 1.25 kg plate step at 2.34 m (29 N·m) plus 0.5 kg of head-side error at 9.72 m (48 N·m); about a 35 N push at the rear handle. Re-checked in P3-3.
 
-Power: each axis is ≈ 160 N·m × 0.10 rad/s ≈ 16 W mechanical at peak, so drive power is set by torque, not power. A 48 V, 10 A `[assumed]` PSU leaves wide margin. Final numbers come from P3-3 and P7-2.
+**P3-3 result (B-P3-08):** the hanging counterweight puts the CoG ≈ 300 mm below the tilt axis, so the gravity torque is a pendulum term $\tau_g = g(S_1\cos\theta - S_2\sin\theta)$: −53 to +331 N·m over −5° to +33° when balanced level, ±215 N·m when balanced at 14°, plus ±80 N·m for the plate step and head error `[calculated]`. The counterweight hang dominates the uncertainty (194 to 476 N·m). **Sizing basis (B-P3-11):** a jib operated by hand cannot need 174 N at the rear handle, so the tilt drive is sized on the hand-operable bound, gravity + plate step ≤ 165 N·m `[assumed]` (≤ ~70 N hold): peak 357 to 411 N·m, continuous 185 N·m, design 500 to 575 N·m. This bound must be confirmed before Phase 10 (operator answers or a bench hold-force measurement); otherwise add a passive spring counterbalance or lower the top soft limit.
+
+Power: each axis is ≈ 160 N·m × 0.10 rad/s ≈ 16 W mechanical at peak, so drive power is set by torque, not power. A 24 V supply (D-11) sized in P3-6 leaves wide margin. Final numbers come from P3-3 and P7-2.
 
 #### 5.6 Control laws
 
@@ -309,9 +311,9 @@ Power: each axis is ≈ 160 N·m × 0.10 rad/s ≈ 16 W mechanical at peak, so d
 
 | Element | Design | State |
 |---|---|---|
-| Emergency stop independent of software | Hardwired NC loop (handset + enclosure button) → drive STO inputs or a contactor on the 48 V bus | Default (D-14) |
+| Emergency stop independent of software | Hardwired NC loop (handset + enclosure button) → opens a contactor on the 24 V motor bus; normally-closed relays short the motor phases when de-energised (passive braking). The ODrive S1 has no STO and no SIL/PL rating `[docs: ODrive S1 datasheet]` (B-P3-12) | Decided, provisional until P3-6 (D-14) |
 | Safe state on power-up | Disarmed; drives disabled until a deliberate arm action on the handset | Default |
-| Hardware default-off | Drive enable lines pulled to disable; STO open when the loop is broken | Default |
+| Hardware default-off | Drive enable lines pulled to disable; bus contactor open and phase-short relays closed when the loop is broken | Default |
 | Loss of host link | MCU heartbeat timeout 250 ms `[assumed]` → controlled stop; joystick control continues | Default |
 | Loss of handset link | Controlled stop, then disarm | Default |
 | Loss of output encoder | Controlled stop on the motor encoder, then disarm and flag | Default |
@@ -321,7 +323,7 @@ Power: each axis is ≈ 160 N·m × 0.10 rad/s ≈ 16 W mechanical at peak, so d
 | Hold-to-run | Keyframe playback and preset moves run only while a handset button is held (dead-man) `[assumed]` | Default (O10) |
 | People under the boom | Operator present whenever armed; no-go zones; low speed caps during services | **Open, O10 (safety-critical)** |
 | Pinch points | Guards over belt/pulley nips and the sector; no exposed nips within reach | Default, designed in Phase 5 |
-| Mains | A certified, enclosed 48 V PSU; earthed; on an RCD circuit; mains wiring done by a qualified person | **Open, O11 (safety-critical)** |
+| Mains | A certified, enclosed 24 V PSU (source O18); earthed; on an RCD circuit; mains wiring done by a qualified person | **Open, O11 (safety-critical)** |
 | Load paths | Clamp parts: safety factor ≥ 3 on yield `[assumed]` at peak drive torque plus a jam load; fastener retention by nyloc or threadlocker | Default, Phase 5 |
 
 ### 6. Platform and environment
@@ -356,8 +358,8 @@ Power: each axis is ≈ 160 N·m × 0.10 rad/s ≈ 16 W mechanical at peak, so d
 | IF-10 | MCU ↔ host | Message set: state, setpoints, presets, keyframe tracks, arm/disarm requests (the MCU may refuse), heartbeat | deg, deg/s, s | 100 Hz | Phase 8 | P8-5, P9-1 | **BLOCKER (O14)**: message set undefined, closes Phase 8 |
 | IF-11 | Host ↔ network clients | VISCA-over-IP pan/tilt/preset subset; OSC; HTTP/WebSocket UI; auth token | deg, deg/s | Event | Phase 9 | P9-3 | Default |
 | IF-12 | Handset ↔ MCU | Joystick axes, speed knob, buttons, status LED; E-stop on its own loop | normalised −1..1 | 1 kHz | Phase 8 | P8-4 | Default |
-| IF-13 | E-stop chain ↔ drive power | NC loop → STO inputs or contactor coil | 24 V `[assumed]` loop | Hardwired | Phase 8 | P8-4 independent test | Default (D-14) |
-| IF-14 | Mains → PSU → 48 V bus → drives and logic | Power | V, A | n/a | Phase 8 | P8-1 | Default (O11) |
+| IF-13 | E-stop chain ↔ drive power | NC loop → bus contactor coil and phase-short relay coils | 24 V `[assumed]` loop | Hardwired | Phase 8 | P8-4 independent test | Default (D-14) |
+| IF-14 | Mains (and battery, if O18 adds one) → PSU → 24 V bus → drives and logic | Power | V, A | n/a | Phase 8 | P8-1 | Default (O11) |
 | IF-15 | Kit cabling ↔ pan rotation | Service loop for the tilt motor and encoder cables across ±170° pan | deg, mm bend radius | n/a | Phase 5 | P6 sweep, P11 | Default (D-13) |
 | IF-16 | Kit ↔ existing remote head system | None electrically. Physically: the handset sits beside the head controller, and the kit cable runs share the boom | n/a | n/a | Phase 5 | P11 | Default |
 
@@ -413,7 +415,7 @@ Power: each axis is ≈ 160 N·m × 0.10 rad/s ≈ 16 W mechanical at peak, so d
 | 0 | Environment and repository | Tools installed and smoke-tested; git repo; GitHub remote | G0 | `docs/P0_package.md` | Passed (2026-12-21) |
 | 1 | Footage processing and identification | Frames, proxies, contact sheets; brand/model hunt | G1 | `docs/P1_package.md` | Passed (2026-12-21, with deviation) |
 | 2 | Dimension register (video metrology) | Graded `dimensions.yaml` | **CP1** | `docs/CP1_review.md`, `work/measure/P2_report.md` | Passed (CP1 signed 2026-12-21, register rev 3) |
-| 3 | Skeleton, kinematics, load sizing, control architecture | Layout, mass/inertia estimate, drive choice, control decisions | **CP2** | `docs/P3_package.md` | Not started |
+| 3 | Skeleton, kinematics, load sizing, control architecture | Layout, mass/inertia estimate, drive choice, control decisions | **CP2** | `docs/P3_package.md` | In progress: P3-1 to P3-5 done; P3-6 hardware review next; CP2 held |
 | 4 | CAD of the existing jib (SA1 to SA5) | Verified STEP parts and sub-assemblies | G4 | `docs/P4_package.md` | Not started |
 | 5 | CAD of the motion kit (SA6) | Kit parts designed against the real interfaces | G5 | `docs/P5_package.md` | Not started |
 | 6 | Assemblies, verification and Motion hand-off | Top assemblies, interference sweep, reprojection check, SW Motion notes | **CP3** | `docs/P6_package.md` | Not started |
@@ -588,7 +590,7 @@ Ordering logic:
 ### Phase 3: Skeleton, kinematics, load sizing and control architecture
 
 **ID and package file:** Phase 3, `docs/P3_package.md`
-**State:** Not started
+**State:** In progress (P3-1 to P3-5 done 2026-12-21; P3-6 next; CP2 held)
 **Objective:**
 - Build the master layout (skeleton) from the register.
 - Compute the kinematics (tilt and pan ranges, leveling geometry) and the masses and inertias.
@@ -613,16 +615,17 @@ Ordering logic:
 | ID | Work | Acceptance criteria |
 |---|---|---|
 | P3-1 | Skeleton: F, pan axis, tilt axis, $L_f$, $L_r$, kingpost, leveling offsets, floor datum | Sheet renders; all values trace to yaml keys |
-| P3-2 | Kinematics: tilt range and pan range from the footage (O6); leveling check across θ (head stays level within 0.5° `[assumed]`) | Range table, leveling error plot |
+| P3-2 | Kinematics: tilt and pan ranges from the operator's account (C1; the footage shows only the parked pose, 32.5–36° nose-up) and the geometric envelope (O6); leveling check across θ (head stays level within 0.5° `[assumed]`) | Range table, leveling error plot |
 | P3-3 | Mass model: simplified bodies with materials; masses, CoG and inertia about F | Totals compared with the balance check (P2-6) |
 | P3-4 | Drive sizing: inertia + friction + imbalance at worst pose; speed; reduction split (planetary × belt); reflected inertia ratio; backdrive torque at the axis (manual override feel) | Margins table; backdrive torque ≤ 30 N·m `[assumed]` at the axis |
 | P3-5 | Decision memo for CP2: actuators, belt types (e.g. HTD 8M or GT2/GT3 equivalent), sector radius, encoder type, brake, pan range, power, stop category | Each decision Decided or Deferred with a trigger |
+| P3-6 | Full hardware review before CP2 (B-P3-14): electronics (drives, MCU, host, encoders, relays, contactor, E-stop chain), motors, power (mains PSU, battery or mains + battery buffer, O18), mechanisms (belts, pulleys, bearings, sector, ring, tensioners, guards), cabling and the safety chain; open verifications (S1 80 A at 24 V derating, 8M GT2 minimum teeth, S1 encoder inputs) | Each item has a datasheet source and a cost; total within the US$1,500 budget (O16); the user signs CP2 |
 
 **Hardware and software needed:** `cad` venv; drive and motor datasheets.
 **Decisions to close here:** D-06, D-07, D-08, D-09, D-11, D-12, D-13 (D-14 is proposed here, closed in Phase 8).
 **Open items owned:** O4, O5, O6, O9.
 **Risks:** R5, R6, R10.
-**Verification checklist:** [ ] hand calculation agrees with the script within 10 % [ ] worst-case pose identified [ ] margins met [ ] CP2 sign-off.
+**Verification checklist:** [x] hand calculation agrees with the script within 10 % (4 %) [x] worst-case pose identified [x] margins met (hand-operable basis) [ ] P3-6 hardware review [ ] CP2 sign-off.
 
 **Documentation to collect:**
 
@@ -646,7 +649,7 @@ Ordering logic:
 **Objective:** Model every SA1 to SA5 part parametrically in CadQuery from `dimensions.yaml`, verified, and exported one STEP AP214 per part plus sub-assemblies.
 **Why this phase is here:** the kit is designed against these parts, and SolidWorks Motion needs them with correct mass.
 
-**Entry criteria:** CP1. SA1 may start before CP2; SA2 and SA3 fulcrum parts wait for CP2 if drive choice affects which details matter.
+**Entry criteria:** CP1 and CP2. No STEP file (existing jib or kit) is built before CP2 is signed after the P3-6 hardware review (B-P3-14, user decision 2026-12-21).
 **Exit criteria (G4):**
 - Every part script builds.
 - Every STEP re-imports with the AP214 header, exactly one valid solid, the right product name and colour, and a bounding box equal to the yaml-derived size (±0.15 mm).
@@ -697,7 +700,7 @@ Ordering logic:
 **Objective:** Design SA61 to SA65 against the modelled interfaces, clamp-on and adjustable, with guards and cable routing.
 **Why this phase is here:** it turns the CP2 decisions into hardware that fits the real jib.
 
-**Entry criteria:** CP2; P4-3 (SA2) verified.
+**Entry criteria:** CP2 (signed after P3-6); P4-3 (SA2) verified.
 **Exit criteria (G5):**
 - Kit parts verified like Phase 4.
 - Adjustable range ≥ ±10 mm `[assumed]` at IF-05 and IF-06.
@@ -891,7 +894,7 @@ Ordering logic:
 **State:** Not started
 **Objective:** Buy bought-outs and make the kit parts (machining, laser cutting, 3D-printed guards).
 **Why this phase is here:** it is the irreversible spend, so it sits behind a validation gate.
-**Entry criteria (validation gate):** G6 (CP3), G7, G8 passed. Fabrication drawings exported from SolidWorks by the user.
+**Entry criteria (validation gate):** G6 (CP3), G7, G8 passed. The tilt hand-operable bound (B-P3-11) is confirmed by the operator's answers or a bench hold-force measurement; otherwise a passive spring counterbalance is added or the top soft limit lowered. Fabrication drawings exported from SolidWorks by the user.
 **Exit criteria (G10):**
 - Parts received and inspected against the drawings `[measured]`.
 - Kit pre-assembled on a mock interface (a printed or plywood template of the IF-05/IF-06 geometry).
@@ -948,7 +951,7 @@ Ordering logic:
 | F-03 | Remote head + camera + lens mass and envelope | 2, 3 | 1 to 2 | User does not know (Phase 0). Identify from the 4K frames (F-01); otherwise size for an envelope of 6 to 15 kg `[assumed]` | Open (video only) |
 | F-04 | Counterweight plate count and masses | 2, 3 | 1 | Count plates in the 4K frames; read the printed masses on the plates | Open |
 | F-05 | (Optional) any one true dimension from the church (e.g. one boom segment length, or the dolly width), sent by someone on site | 2 | Any time | Not possible: the user cannot get anyone to measure (Phase 0) | Not needed (unavailable) |
-| F-06 | Pan and tilt ranges and typical speeds actually used in services | 3 | 1 to 2 | Footage, and the operator's own account (the user operates it) | Open |
+| F-06 | Pan and tilt ranges and typical speeds actually used in services | 3 | 1 to 2 | An experienced operator contacted by the user (the user has not operated the jib); questions in `docs/operator_questions.md`. The footage shows only the parked pose | Open |
 | F-07 | Control-room setup: switcher/streaming software (vMix, ATEM, OBS), Companion use, network access at the jib position | 9 | Now | User describes it | Open |
 | F-08 | Budget envelope for the kit | 3 (drive choice) | Now | User stated "relatively affordable for a church that can afford a jib" (Phase 0); numeric ceiling in O16 | Open (qualitative given) |
 | F-09 | Lead times and availability of the candidate drives/motors in the user's country | 3, 10 | 3 | Supplier checks | Open |
@@ -961,13 +964,13 @@ Ordering logic:
 |---|---|---|---|---|---|
 | A-01 | iPhone XR main camera at 4K60 with standard stabilisation; intrinsics roughly constant within a short span | Metadata shows an iPhone XR; stabilisation crop varies slightly | Triangulation residuals grow; use shorter spans or per-frame intrinsics | 2 | Open |
 | A-02 | The jib configuration (segments, counterweight) is identical across all clips | All clips are within 3 min on one evening `[measured: ffprobe]` | Per-clip dimensions disagree; treat clips separately | 1, 2 | Open |
-| A-03 | The boom is statically balanced within ±80 N·m across the tilt range (B-P2-13) | Typical operation of counterweighted jibs | Larger tilt torque; motor resize; brake decision changes | 3, 11 | Open |
+| A-03 | The boom is statically balanced within ±80 N·m across the tilt range (B-P2-13); superseded for sizing by the pendulum torque (B-P3-08) and the hand-operable bound ≤ 165 N·m (B-P3-11) | Typical operation of counterweighted jibs | Larger tilt torque; motor resize; brake decision changes | 3, 11 | Open |
 | A-04 | Head + camera ≈ 10 kg | Typical for an L-shaped broadcast remote head with a camcorder | Inertia and torque change proportionally | 2, 3 | Open |
 | A-05 | Counterweight ≈ 50 kg at $L_r$ ≈ 1.5 m; $L_f$ ≈ 5 m | Rough read of the footage | Sizing changes | 2 | **Closed** (B-P2-02): superseded by measurement, $L_f$ 9.72 m (C), $L_r$ 2.34 m (C), counterweight 60 to 120 kg (D) |
 | A-06 | The leveling is a cable parallelogram with equal pulleys at the fulcrum and the nose | Visible parallel cables with swaged ends | Leveling model and virtual link change | 2, 4 | Open |
 | A-07 | The rotating part above the tripod's pan bearing offers a clampable cylindrical or prismatic band | Common jib pan-head design | Pan drive concept changes (e.g. a friction wheel or a ring on the bowl) | 2 (O1), 3 (CP2) | Open, partly verified (B-P2-03): Ø163 mm disc about 35 mm tall at 1.65 to 1.68 m (D); alternative is the rotating upright (80 × ≥140 mm box) |
 | A-08 | Existing bolt holes at the boom fulcrum section can take a sector clamp | Hole rows visible near the fulcrum | Sector uses a clamp saddle instead | 2 (O2) | **Refuted** for the boom at F (B-P2-04). Tilt motor bracket on the existing 3-hole column of the yoke upright; sector clamped to the boom with an adjustable saddle |
-| A-09 | Mains power is available at the jib position | Extension sockets on the boom | Battery option needed | 3 | Open |
+| A-09 | Mains power is available at the jib position | Extension sockets on the boom | Battery option needed | 3 | Open: reviewed with O18 in P3-6 |
 | A-10 | An operator is always at the jib when the kit is armed | Live service practice | Remote-only operation would need far stronger safeguards | 3, 11 | Open |
 | A-11 | The sockets on the boom are BS 1363 type, usable as a scale reference | Visual: three rectangular pins and the faceplate shape | Drop that reference | 2 | Open |
 
@@ -1001,6 +1004,7 @@ Ordering logic:
 | 1.2 | 2026-12-21 | Front truss sections recorded; strictness confirmed | B-P1-01 | None |
 | 1.3 | 2026-12-21 | CP1 review: measured arm lengths and load budget, interface design-arounds, R17, O17; register accepted, gate held for option A | B-P2-01 to B-P2-12 | None (Phase 3 not started) |
 | 1.4 | 2026-12-21 | CP1 signed off: register rev 3 (50 of 56); tilt imbalance ±80 N·m; pan J range 2,030 to 2,600 kg·m², design point 160 N·m; F_height 2029 mm; O17 closed (two-sided yoke) | B-P2-13 to B-P2-15 | None (Phase 3 not started) |
+| 1.5 | 2026-12-21 | Phase 3 P3-1 to P3-5: skeleton, envelope −9.0/+38.4° (soft −5/+33°), mass model ($J_\psi$ ≈ 3,300 kg·m², pendulum tilt torque), tilt sized on the hand-operable bound, all-belt S1 + D6374 drive at 24 V, contactor + phase-short E-stop (no STO). CP2 decisions recorded as provisional; P3-6 hardware review added; no STEP files until CP2 | B-P3-01 to B-P3-16 | Yes: `CLAUDE.md` decisions summary, user profile and sync note |
 
 ### L2. Blueprint diff register
 
@@ -1028,6 +1032,22 @@ Ordering logic:
 | B-P2-13 | §5.5 tilt; A-03; SA62 row | Static imbalance ±30 N·m `[assumed]` | ±80 N·m `[assumed]`: one 1.25 kg plate step at 2.34 m (29 N·m) plus 0.5 kg head-side error at 9.72 m (48 N·m) | A crew balances in plate steps; ±30 N·m is finer than achievable | No | Applied |
 | B-P2-14 | §5.5 pan sizing and power | J range 2,170 to 2,500 kg·m²; design point 150 N·m; L_f grade C; 15 W | J range 2,030 to 2,600 kg·m²; design point 160 N·m; L_f grade D (±0.8 m); 16 W | L_f nose-tip ray angle 0.48° fails the 5° gate; the upper J gives 153 N·m | No | Applied |
 | B-P2-15 | Header; L1; phase table; L6 | Rev 1.3, CP1 held | Rev 1.4, CP1 passed | Gate record (user sign-off) | No | Applied |
+| B-P3-01 | L4 O5 | 50 kg at 1.5 m `[assumed]` | 60 to 120 kg at 2.34 m `[measured: video, grade D]` | Phase 2 | No | Applied |
+| B-P3-02 | L3 D-08 reason | Uses existing holes | Sector clamps on (no usable holes at F) | Phase 2 finding | No | Applied |
+| B-P3-03 | Phase 3 P3-2 | Ranges from the footage | Ranges from the operator (C1); footage shows the parked pose only | Footage has no range | No | Applied |
+| B-P3-04 | L4 O6; operating range | θ −30° to +45° | Envelope −9.0° to +38.4°; soft limits −5° to +33° (user) | Default geometrically impossible | No | Applied |
+| B-P3-05 | L5 | n/a | R18 counterweight crush | P3-2 | No | Applied |
+| B-P3-06 | dimensions.yaml note; L4 | Disc = levelling pulley | Disc = tilt lock (C2); O19 levelling geometry | C2 answer | No | Applied |
+| B-P3-07 | §5.5 pan | J 2,030–2,600; 160 N·m | J ≈ 3,300 (2,700–4,000); design 267–339 N·m | P3-3 mass model | No | Applied |
+| B-P3-08 | §5.5 tilt; A-03; SA62 | ±80 N·m | Pendulum $\tau_g$ −53..+331 N·m plus ±80 N·m | Hanging counterweight | No | Applied |
+| B-P3-09 | L5; O9 | n/a | R19 power-off swing | P3-3 | No | Applied |
+| B-P3-10 | F-06 | The user operates it | An experienced operator contacted by the user | User has not operated the jib | Yes | Applied |
+| B-P3-11 | §5.5 tilt basis; Phase 10 entry | n/a | Hand-operable bound ≤ 165 N·m; gate before Phase 10 | 174 N hold not plausible | No | Applied |
+| B-P3-12 | §5.8; SA64; D-14; IF-13 | E-stop → STO | Contactor on the 24 V bus + NC phase-short relays | S1 has no STO | No | Applied |
+| B-P3-13 | L3 D-06 to D-14 | Default (open) | Decided (user), provisional until P3-6; D-11 24 V | CP2 answers | Yes | Applied |
+| B-P3-14 | §9.0; Phase 3, 4, 5 entry | CP2 on the P3-5 memo; SA1 before CP2 | P3-6 hardware review; no STEP files until CP2 | User request | No | Applied |
+| B-P3-15 | L4; A-09 | n/a | O18 power source | User raised batteries | No | Applied |
+| B-P3-16 | L4 O4, O5, O6, O9, O16; L5 R5, R6, R10 | Pre-P3 values | P3 results | Phase 3 results | No | Applied |
 
 ### L3. Decision register
 
@@ -1038,15 +1058,15 @@ Ordering logic:
 | D-03 | Control modes: smoothed joystick, presets and keyframes (incl. teach-by-hand), manual override, network control | Any subset | User stated (all four) | n/a | Decided |
 | D-04 | CAD in CadQuery → STEP AP214, built for SolidWorks FeatureWorks rebuild and SolidWorks Motion | n/a | User stated | n/a | Decided |
 | D-05 | No transcoding for analysis; frames extracted directly from the .mov files; proxies for viewing only | Transcode to MP4 / extract directly | Avoid generation loss (approved plan) | n/a | Decided |
-| D-06 | Actuator: BLDC + FOC drive (CAN-FD) + planetary ~10:1 + timing-belt final stage | Closed-loop stepper + belt; BLDC+FOC (ODrive/moteus class); low-cost BLDC (hoverboard/gimbal class) with an open FOC driver; worm gear; integrated actuator | Quiet, smooth, no output backlash, backdrivable. At CP2 the options are scored with cost weighted (G7) | 3 | Default (open) |
-| D-07 | Pan drive: split timing-belt ring clamped to the rotating pan part, motor on the stationary tripod top, quick-release tensioner | Belt ring / friction wheel / gear ring | Clamp-on, zero backlash, manual release | 3 | Default (open) |
-| D-08 | Tilt drive: clamp-on sector with an open-ended belt omega drive | Omega belt / capstan cable / linear actuator / gear sector | Zero backlash, quiet, uses existing holes | 3 | Default (open) |
-| D-09 | Absolute output encoder on each axis, plus motor encoders | Motor encoder only / output encoder | True position at power-up; belt compliance | 3 | Default (open) |
+| D-06 | Actuator: BLDC + FOC, all-belt. Per axis an ODrive S1 drive + D6374 motor, two 4:1 belt stages and an 8M GT2 30 mm final stage (tilt sector r ≈ 300 mm, N ≈ 171; pan ring r ≈ 200 mm, N ≈ 114); no planetary | All-belt S1 + D6374; NEMA 34 servo + 10:1 planetary + belts (B′); integrated AK80-64; closed-loop stepper; worm | Cheapest that meets both axes (≈ US$1,000–1,100 both axes), no gear backlash, back-drive ≈ 10 N·m (`out/sizing/P3_sizing.md` P3-4/5) | 3 | Decided (user, 2026-12-21; provisional until P3-6) |
+| D-07 | Pan drive: split timing-belt ring (r ≈ 200 mm `[assumed]`) clamped to the rotating pan part, motor on the stationary tripod top, quick-release tensioner | Belt ring / friction wheel / gear ring | Clamp-on, zero backlash, manual release | 3 | Decided (user, 2026-12-21; provisional until P3-6) |
+| D-08 | Tilt drive: clamped sector (r ≈ 300 mm `[assumed]`) on the +x side, clear of the tilt lock and kingpost, with an open-ended belt omega drive; motor on the yoke 3-hole column | Omega belt / capstan cable / linear actuator / gear sector | Zero backlash, quiet; the sector clamps on (no usable holes at F, A-08 refuted) | 3 | Decided (user, 2026-12-21; provisional until P3-6) |
+| D-09 | Absolute output encoder on each axis, plus motor encoders | Motor encoder only / output encoder | True position at power-up; belt compliance | 3 | Decided (user, 2026-12-21; provisional until P3-6) |
 | D-10 | Motion MCU Teensy 4.1; host Raspberry Pi 5 | STM32 / ESP32-S3 / Teensy; Pi 5 / Pi 4 / Pi Zero 2 W / no separate host (ESP32 with web UI) | CAN-FD, speed, ecosystem. Cost weighted (G7) | 8 | Default (open) |
-| D-11 | Power: 48 V DC from an enclosed, certified mains PSU | Mains PSU / battery / both | Mains at the jib (A-09) | 3 | Default (open) |
-| D-12 | No power-off holding brake on tilt; rely on balance, the existing lock and a manual brake lever | Spring brake / none | A spring brake blocks manual override with power off | 3 | Default (open) |
-| D-13 | Pan range ±170° with a cable service loop; no slip ring | Slip ring / limited range | Simpler, cheaper; jib use rarely exceeds this `[assumed]` | 3 | Default (open) |
-| D-14 | Stop behaviour: controlled stop (decelerate then disable) for E-stop, link loss and faults, with a hardware timer forcing torque-off if not done in 1 s `[assumed]`; the hardwired loop always cuts drive power | Immediate torque-off / controlled stop | A coasting 2,300 kg·m² boom is worse than a controlled stop | 8 | Default (open) |
+| D-11 | Power: **24 V** DC bus (was 48 V); the source (mains PSU, battery or both) is O18, closed in P3-6 | 24 V / 48 V; mains PSU / battery / both | At 24 V the S1 can give its 80 A peak (to verify); SELV; 2,800 rpm headroom against 168 rpm needed | 3 | Decided (user, 2026-12-21; provisional until P3-6) |
+| D-12 | No power-off holding brake on tilt; NC phase-short relays (passive braking), the existing tilt lock when parked, and a top soft limit | Spring brake / none + passive measures | A spring brake blocks manual override with power off; phase shorting limits a limp boom to ≈ 0.8 m/s at the nose `[calculated, ±50 %]` | 3 | Decided (user, 2026-12-21; provisional until P3-6) |
+| D-13 | Pan range ±170° with a cable service loop; no slip ring | Slip ring / limited range | Simpler, cheaper; to be confirmed by the operator `[assumed]` | 3 | Decided (user, 2026-12-21; provisional until P3-6) |
+| D-14 | Stop behaviour: the hardwired E-stop opens the 24 V motor-bus contactor and NC relays short the motor phases (B-P3-12); faults and link loss give a controlled stop (decelerate then disable), with a hardware timer forcing torque-off if not done in 1 s `[assumed]` | Immediate torque-off / controlled stop | No STO on the S1; a coasting boom is worse than a controlled stop | 8 | Decided as concept (user, 2026-12-21); proven in Phase 8 |
 | D-15 | Network: VISCA-over-IP subset + OSC + HTTP/WebSocket UI, token auth, isolated network | Any subset | Works with common switchers and Companion | 9 | Default (open) |
 | D-16 | Strictness: Standard with Pushback = Strict and Independent verification = Strict for safety items | Light / Standard / Strict | Moving, mains-powered machine near people; CAD phases are low risk | 0 | Decided (user, rev 1.2) |
 | D-17 | Repository: local git with a **public** GitHub remote | Local only / private remote / public | User chose public (Phase 0). Nothing confidential, church-identifying or credential-bearing is committed | 0 | Decided |
@@ -1060,20 +1080,22 @@ Ordering logic:
 | O1 | IF-05 pan-drive interface geometry (clamp band on the rotating pan part) | Design around a clamp band with ±10 mm adjustment | 2 (measure), 3 (CP2 choice), 5 (design) | Phase 2: Ø174 flange / Ø163 disc / rotating upright measured (B-P2-05) | Partly resolved (design-around); open until P5-1 |
 | O2 | IF-06 tilt-sector interface (boom section, hole pattern at the fulcrum) | Saddle clamp if the holes are not usable | 2, 4, 5 | Phase 2: no boom hole row at F; yoke-upright hole column found; boom section at F not measured (B-P2-06) | Partly resolved (design-around); open until P5-2 |
 | O3 | Jib and head make/model | Unknown; estimate from the video | 1 | Not identified in P1-5: the lettering is unreadable at 4K (`work/measure/identification.md`) | Deferred (trigger: any new evidence of make/model) |
-| O4 | Head + camera mass | 10 kg `[assumed]` | 2, 3 | | Open |
-| O5 | Counterweight mass and position | 50 kg at 1.5 m `[assumed]` | 2 | | Open |
-| O6 | Pan and tilt ranges and speeds used | ±170°, θ from −30° to +45° `[assumed]` | 2, 3 | | Open |
+| O4 | Head + camera mass | 10 kg (6 to 15 kg band) `[assumed]` | 2, 3 | Not identifiable from video; sized for 10 kg with the band (C3); waiting on the operator (`docs/operator_questions.md`) | Open |
+| O5 | Counterweight mass and position | 60 to 120 kg at $L_r$ 2.34 m `[measured: video, grade D]` (90 kg used) | 2 | Phase 2 (B-P3-01); level balance needs ≈ 127 kg in the mass model | Closed (P3) |
+| O6 | Pan and tilt ranges and speeds used | Pan ±170°; tilt soft limits −5° to +33° inside the geometric envelope −9.0° to +38.4° `[calculated: skeleton.py]`; nose speed ≤ 1 m/s | 2, 3 | User choice (C1, B-P3-04); confirmation by the operator | Partly resolved |
 | O7 | SolidWorks licence includes Motion and FeatureWorks | Assume yes | 0 (F-02) | User confirmed both available (B-P0-02) | Closed (Phase 0) |
 | O8 | `gh` not installed; the GitHub remote needs install and auth or the web UI | Install `gh` with user approval | 0 | `gh` 2.108.0 installed to `~/.local/bin` (checksum verified); authenticated; public remote created and pushed | Closed (Phase 0) |
-| O9 | **Safety-critical**: manual override versus holding and stopping. Backdrive torque, stop category, and behaviour when power fails mid-move | D-12 + D-14 defaults; backdrive ≤ 30 N·m `[assumed]` | 3 (design), 8 (prove) | | Open |
+| O9 | **Safety-critical**: manual override versus holding and stopping. Backdrive torque, stop category, and behaviour when power fails mid-move | D-12 + D-14 defaults; backdrive ≤ 30 N·m `[assumed]` | 3 (design), 8 (prove) | Design closed by D-12/D-14: back-drive ≈ 10 N·m at the tilt output, phase-short drift ≈ 0.8 m/s at the nose `[calculated, ±50 %]`; proof in Phases 8 and 11 | Partly resolved |
 | O10 | **Safety-critical**: operating policy with people under the boom. Who may arm; hold-to-run for playback; no-go zones; speed caps in services | Operator always present; hold-to-run; no-go zones over aisles; service speed cap at 50 % of $v_{max}$ `[assumed]` | 3 (policy), 11 (prove), 12 (procedure) | | Open |
 | O11 | **Safety-critical**: mains wiring of the PSU/enclosure by a qualified person, earthing, RCD | A certified enclosed PSU; a qualified electrician wires and checks it | 8 | | Open |
 | O12 | Network security of the control API | Isolated production network + token; no internet exposure | 9 | | Open |
 | O13 | Confirm the strictness profile | D-16 default | 0 | User kept the default (rev 1.2) | Closed (Phase 1) |
 | O14 | **BLOCKER**: IF-10 MCU ↔ host message set undefined | Define in M6 | 8 | | Open |
 | O15 | Effect of iPhone stabilisation on intrinsics | Short spans; check residuals | 1, 2 | | Open |
-| O16 | Numeric budget ceiling for the kit hardware | USD 1,500 `[assumed]`, excluding labour | 3 (CP2) | | Open |
+| O16 | Numeric budget ceiling for the kit hardware | USD 1,500 `[assumed]`, excluding labour | 3 (CP2) | User: 1,500 for the drive hardware of both axes (currency taken as US$) | Closed (P3) |
 | O17 | Single upright or two-sided yoke at F (far side never seen) | The kit mounts on the near side only; SA2 modelled with a single upright and flagged | 4 (P4-3) | Two-sided yoke: far cheek seen through the gap below the boom (IMG_4258 f01040 to f01068, f01139); inner gap 149 mm, centred within 3 mm, boom 145 mm (`[measured: video, grade C]`, P2 report Update 6) | Closed (CP1) |
+| O18 | Power source for the 24 V bus: mains PSU, battery, or mains + battery buffer (ride-through and a controlled stop on mains loss) | Enclosed certified 24 V mains PSU `[assumed]` | 3 (P3-6) | | Open |
+| O19 | Levelling geometry at F (pulley size, cable offsets); the ~150 mm disc is the tilt lock, not the pulley (C2) | Unmeasured; parallelogram assumed | 4 (SA5) | | Open |
 
 ### L5. Risk register
 
@@ -1083,19 +1105,21 @@ Ordering logic:
 | R2 | Scale error propagates to every dimension | Scale references disagree > 3 % | ≥ 3 independent references; F-05 anchor if possible | 2 | Open |
 | R3 | The jib moves during a clip, corrupting triangulation | Large residuals on jib points but not on floor points | Triangulate only over static spans (P1-4) | 1, 2 | Open |
 | R4 | Kit does not fit the real jib | Fit check at install | Adjustable slots ±10 mm; positive engagement; mock-interface pre-assembly; adjustable parts made last | 5, 10, 11 | Open |
-| R5 | Inertia or friction underestimated, so drives are undersized | P7 Motion torque > P3 estimate | 40 % margin; recheck at P7 | 3, 7 | Open |
-| R6 | Belt compliance and boom flex cause oscillation or a wobbly shot | Ringing after stops in encoder logs | Output-encoder loop, jerk limits, notch filter at the measured mode | 8, 11 | Open |
+| R5 | Inertia or friction underestimated, so drives are undersized | P7 Motion torque > P3 estimate | 40 % margin plus +12 % (tilt) and +27 % (pan) motor headroom on D-06; P3-3 J ≈ 3,300 kg·m²; recheck at P7 | 3, 7 | Open |
+| R6 | Belt compliance and boom flex cause oscillation or a wobbly shot | Ringing after stops in encoder logs | Output-encoder loop, jerk limits, notch filter at the measured mode; all-belt train (D-06) has no gear backlash but more compliance | 8, 11 | Open |
 | R7 | Lateral boom sway at the nose during fast pans | Visible in the shot | Lower $a_{max}$ on pan; S-curves | 11 | Open |
 | R8 | Audible noise during services | Subjective test in an empty hall | Belts, FOC, low speeds, damping mounts | 11 | Open |
 | R9 | Boom strikes a person or object | Near-miss reports | O10 policy, no-go zones, collision detection, hold-to-run, E-stop | 8, 11, 12 | Open |
-| R10 | Manual override too stiff (gear backdrive) or unsafe (sudden free boom) | Backdrive torque test | Quick-release belt; free mode; size the reduction with backdrive in mind | 3, 8 | Open |
+| R10 | Manual override too stiff (gear backdrive) or unsafe (sudden free boom) | Backdrive torque test | D-06 back-drives at ≈ 10 N·m (≈ 4 N at the rear handle); quick-release belt; phase-short relays limit a free boom (D-12) | 3, 8 | Open |
 | R11 | Cables snag or break at pan | Cable tension at range ends | Service loop, ±170° limit, strain relief | 5, 11 | Open |
 | R12 | WSL 7 GB RAM limits COLMAP | Out-of-memory kill | Downscale to 2000 px, one clip at a time, raise the `.wslconfig` limit | 0, 2 | Open |
 | R13 | FeatureWorks fails on some imported geometry | Recognition table at P7-1 | Simple feature build order; avoid swept or lofted bodies where an extrude works | 4, 7 | Open |
 | R14 | Motion study misrepresents the cable leveling | Head-level check differs from CAD | Virtual rigid link with the same kinematics; documented | 6, 7 | Open |
-| R15 | Mains or PSU fault | Inspection | O11; certified PSU; RCD; fuse on the 48 V bus | 8 | Open |
+| R15 | Mains or PSU fault | Inspection | O11; certified PSU; RCD; fuse on the 24 V bus | 8 | Open |
 | R16 | A network client commands an unsafe move | Adversarial test P9-4 | Limits enforced in the MCU and drives; auth; isolated network | 9 | Open |
 | R17 | The jib moved during a clip, so multi-view triangulation of moving parts is invalid | Residual > 4 px with good picks | Residual and ray-angle (≥ 5°) gates; use a static clip; flag in the clip map (IMG_4255 boom) | 2, 4 | Open |
+| R18 | Counterweight crush at the rear: at the +33° soft limit the 60–120 kg plates come down to 147 mm above the floor | Rear clearance at the top limit | Rear keep-out marking, speed limit near the top of the range, stall current limit, Phase 11 test | 3, 11 | Open |
+| R19 | Power-off swing: a limp tilt drive at +33° lets the boom swing at up to ≈ 2.3 m/s at the nose | Phase 8 power-cut test | NC phase-short relays (≈ 0.8 m/s, D-12), tilt lock when parked, top soft limit | 3, 8, 11 | Open |
 
 ### L6. Gate and results log
 
@@ -1121,6 +1145,12 @@ Ordering logic:
 | P2-6 | 2026-12-21 | Bounded only | CW moment 140 to 280 kg·m against ≈ 220 kg·m front `[assumed]` | Quantitative test moved to P3-3 (B-P2-07) |
 | P2-7 | 2026-12-21 | Register accepted by the user | `docs/CP1_review.md`; diffs B-P2-01 to B-P2-12 approved | CP1 held until the measurable SA1/SA2 entries are filled (option A) |
 | CP1 | 2026-12-21 | **Passed** (user sign-off) | Register rev 3: 50 of 56 filled (`work/measure/results/*.json`, P2 report Updates 6 and 7, `docs/CP1_review.md` §7); IF-06: no bolt pattern near F, sector clamps on; O17: two-sided yoke, gap 149 mm; IMG_4258 m0 orbit bend (up to 6.7°) found, bridge local floor adopted; F_height 1920 → 2029 mm (user decision) | 6 entries null with reason and bound (not measurable from video: head_mass, tilt_shaft_dia, level_cable_offset, box_front_length, truss_segment_lengths, end_plate_size); most values grade C/D below target |
+| P3-1 | 2026-12-21 | Passed | `cad/params/skeleton.py`, `out/sizing/skeleton_sheet.png`, `skeleton.step` (layout reference); `build()` has no jib literals (AST scan) | New key `kingpost_foot_s` (189 mm, grade C) |
+| P3-2 | 2026-12-21 | Passed | `cad/sizing/kinematics.py`, `P3_kinematics.json`: envelope −9.0°/+38.4°, ω 0.103 rad/s, levelling ratio tolerance ±1.52 % | Ranges from the user, not the footage (B-P3-03) |
+| P3-3 | 2026-12-21 | Passed | `cad/sizing/mass_model.py`: 209.6 kg moving, $J_\theta$ 3,349, $J_\psi$ 3,321 kg·m², CoG 296 mm below the axis; hand check within 4 % | Level balance needs 127 kg, above the measured 60–120 kg |
+| P3-4 | 2026-12-21 | Passed (hand-operable basis) | `requirements.py`, `drivetrain.py`: pan 339 N·m design; tilt 575 peak / 185 continuous; D-06 A margins +12 % tilt, +27 % pan; back-drive ≈ 10 N·m | Raw mass-model tilt case gated before Phase 10 (B-P3-11); S1 80 A at 24 V to verify |
+| P3-5 | 2026-12-21 | Passed | `out/sizing/P3_sizing.md` CP2 memo; user decisions recorded (B-P3-13) | Provisional until P3-6 |
+| CP2 | 2026-12-21 | **Held** | Decisions recorded as provisional; the user asked for a full hardware review first | P3-6 added; no STEP files until CP2 (B-P3-14) |
 
 ### L7. Change-impact matrix
 
