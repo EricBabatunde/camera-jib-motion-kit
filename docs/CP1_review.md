@@ -119,7 +119,7 @@ The six measurement workers filled 31 entries, so 50 of 56 are now filled. The s
 
 | ID | Section | Old | New | Reason | Affects custom instructions? |
 |---|---|---|---|---|---|
-| B-P2-14 | §5.5 pan sizing | J ≈ 2,300 kg·m² (range 2,170 to 2,500); design point 150 N·m peak | J ≈ 2,300 kg·m² (range **2,030 to 2,600**, from L_f 9720 ± 800 at grade D); peak 124 to 153 N·m at α = 0.051 rad/s²; **design point 160 N·m peak** | L_f fails the ray-angle gate (0.48°), so its uncertainty widens. The upper end of J exceeds 150 N·m. 160 N·m covers it, and it is still about a 65 N push at the rear handle for manual override | No |
+| B-P2-14 | §5.5 pan sizing | J ≈ 2,300 kg·m² (range 2,170 to 2,500); design point 150 N·m peak | J ≈ 2,300 kg·m² (range **2,030 to 2,600**, from L_f 9720 ± 800 at grade D); peak 124 to 153 N·m at α = 0.051 rad/s²; **design point 160 N·m peak** | L_f fails the ray-angle gate (0.48°), so its uncertainty widens. The upper end of J exceeds 150 N·m. 160 N·m covers it, and it is still about a 70 N push at the rear handle (160 N·m ÷ 2.34 m) for manual override | No |
 
 ### Decisions needed to close CP1
 
