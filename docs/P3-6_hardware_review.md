@@ -68,3 +68,35 @@ Converter requirements: input rated ≥ 40 V (the bus can rise towards the 36 V 
 New finding **H-7:** the tilt drive's continuous phase current (≈ 23 A) is above the S1's **20 A free-air** rating; the 40 A rating needs the **heat-spreader plate** `[datasheet: S1 operating motor current table]`. The S1 must be bolted to an aluminium plate.
 
 New finding **H-8:** the D6374 has a built-in **NTC 10 k, B 3435** thermistor `[docs: ODrive motors page]`; wire it to the S1 THERMISTOR input for motor over-temperature limiting.
+
+## 5. Topic 2: Drives and motors (decided 2026-12-22)
+
+**User decisions:**
+- Each S1 is mounted **on the back of its motor**, using its onboard MA702 absolute encoder for commutation (a diametric magnet on the motor shaft). Commutation is calibrated once on the bench and saved, so there is no calibration motion at power-up with the boom loaded. The output encoder is the S1's second (load) encoder. Each motor position gets a 24 V, 12 V, CAN and E-stop/relay cable; the **phase-short relays sit at the motor** (H-4). The S1 is bolted to an aluminium plate on the motor bracket (H-7).
+- The D6374's **NTC thermistor is wired to the S1** THERMISTOR input (H-8).
+- **A fallback drive is sized now** (H-5).
+
+### Fallback drives
+
+The D6374 itself is the peak limit for both fallbacks: 90 A for 3 s → 4.95 N·m `[docs: ODrive motors page]`. The tilt accel phase lasts ω/α ≈ 2 s, inside the 3 s rating.
+
+| | ODrive S1 (chosen) | ODrive Pro (fallback 1) | moteus-x1 (fallback 2) |
+|---|---|---|---|
+| Bus voltage | 12–50.5 V | 15–58 V | 10–54 V (nominal 24 V) |
+| Phase current | 20 A free air / 40 A heat spreader; peak 80 A to 36 V trip | 20 A free air / 80 A active cooling; 100 A peak 3 s | 120 A peak; power ≤ 1,000 W at ≤ 36 V |
+| Tilt peak margin with D6374 (on top of the 40 % design margin) | +12 % (4.40 / 3.91 N·m) | **+27 %** (motor-limited, 4.95 / 3.91) | **+27 %** (motor-limited) |
+| Continuous (tilt 23 A) | Needs heat spreader (H-7) | Needs a fan (above 20 A free air) | Within the power rating; thermal check in Phase 8 |
+| Onboard rotor encoder | MA702, absolute | **None**: an external absolute motor encoder would be needed | AS5047P, absolute (on-axis) |
+| Output encoder | SPI (AS5047P/AS5048A) or RS-485 (AMT212B), not both | SPI, RS-485, incremental, SSI/BiSS | SPI (AS5047), RS-485 AMT21x via the onboard RS-422 transceiver |
+| Regen handling | Onboard brake chopper + its own 2 Ω 50 W resistor | **No brake chopper**: needs an external regen clamp (a mains PSU cannot absorb regen) | Power limit applies in regen too, but **no brake resistor**: needs an external regen clamp |
+| STO | None | None in the datasheet text | None |
+| Firmware and API | ODrive (CAN) | Same as the S1: no software change | mjbots moteus (CAN-FD): different Phase 8 software |
+| Price | US$149 `[docs: shop, 2026-12-22]`; sold out | Not retrieved (shop rate-limited) `[verify]` | Not retrieved (shop rate-limited) `[verify]` |
+
+Sources: `[datasheet: docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html]`, `[docs: github.com/mjbots/moteus docs/reference/hardware.md, encoders.md]`.
+
+**Ranking:**
+1. **moteus-x1** is the closer drop-in for the chosen layout: it has an absolute rotor encoder onboard, mounts on the motor and gives more peak. It needs an external regen clamp and different drive software.
+2. **ODrive Pro** keeps the same software, but it needs an extra absolute encoder on each motor, a fan and a regen clamp.
+
+Either way, the sizing still closes, and the mechanical layout (drive on the motor) is unchanged. Re-check prices and stock at CP2.
