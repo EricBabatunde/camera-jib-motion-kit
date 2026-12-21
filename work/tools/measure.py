@@ -102,8 +102,9 @@ def triangulate(rec, obs: dict[str, list[float]]):
     res = []
     for (img, x, y), cam, T in zip(poses, cams, Ps):
         p = T[:, :3] @ X + T[:, 3]
-        q = cam.img_from_cam(p)
-        res.append(float(np.hypot(q[0] - x, q[1] - y)))
+        q = cam.img_from_cam(p) if p[2] > 0 else None
+        # behind the camera or outside the distortion model: flag with a huge residual
+        res.append(float(np.hypot(q[0] - x, q[1] - y)) if q is not None else 1e6)
     return X, res
 
 

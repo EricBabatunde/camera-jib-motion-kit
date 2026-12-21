@@ -43,24 +43,25 @@ skeleton:
       \ blue-box chain moves <0.5 %, value kept."
   L_r:
     desc: F to counterweight bar axis (rear arm)
-    value: 2340
+    value: 2335
     unit: mm
-    grade: D
+    grade: C
     target_grade: B
-    method: 'Upper counterweight bar centre -> blue box in IMG_4255 m0. Joint scale (rev 2): IMG_4255 0.1813 m/u (+-3.7 %,
-      phone in 4255 and 4258 + woman) and IMG_4258 0.3724 m/u (+-4.2 %) tied by the dolly corner studs (work/tools/fuse_link.py);
-      bridge model 0.2909 m/u.'
+    method: 'IMG_4257 m1 (same model and scale as L_f, 1.215 m/u +-5.1 %): blue box top corner (11 views, 1.3 px) -> upper
+      counterweight bar left tip (6 views, 3.0 px; f00009/f00059/f00065, 0.25 m baseline) = 2.368 m; minus the half bar length
+      0.398 m (Pythagoras) -> bar axis.'
     frames:
-    - IMG_4255_f00060
-    - IMG_4255_f00152
-    uncertainty: "\xB1400 mm"
+    - IMG_4257_f00009
+    - IMG_4257_f00059
+    - IMG_4257_f00065
+    - + tracked
+    uncertainty: +-160 mm (scale 5.1 %, F proxy offset)
     clips:
+    - IMG_4257
     - IMG_4255
-    - IMG_4256
-    - IMG_4259
-    - IMG_4260
-    notes: "Bar-end picks disagree (7 to 20 px): redo with better correspondences. Rear slope 35\xB0 down agrees with the\
-      \ front 32.5\xB0"
+    notes: 'Agrees with IMG_4255 (2340 mm, joint scale) - independent scale chains. Measured from the blue box (F proxy, 1.96
+      m high in 4257 vs axle 1.92 m), to the upper bar. The 4255 rear-boom picks show 10-12 px residuals: the boom moved slightly
+      during that clip, so 4255 is not used for rear-end geometry. L_f/L_r = 4.17.'
   tilt_pan_offset:
     desc: Horizontal offset tilt axis to pan axis (0 if intersecting)
     value: 23
@@ -701,17 +702,20 @@ sa4_counterweight:
     notes: null
   bar_dia:
     desc: Weight bar diameter
-    value: null
+    value: 25
     unit: mm
-    grade: null
+    grade: C
     target_grade: B
-    method: null
-    frames: []
-    uncertainty: null
+    method: Upper bar left end cap triangulated in f00030 + f00152 (ray angle 19.5 deg, 9.8 px) -> depth 1.66 m, 0.521 mm/px;
+      end face 47 px across. IMG_4255 m0, joint scale 0.1813 m/u (+-3.7 %).
+    frames:
+    - IMG_4255_f00030
+    - IMG_4255_f00152
+    uncertainty: +-3 mm
     clips:
     - IMG_4255
-    - IMG_4254
-    notes: null
+    notes: 24.5 mm measured; consistent with a standard 25 mm (1 in) dumbbell bar [assumed standard] - logged, not adopted.
+      Also an independent check of the 4255 scale (within ~5 %).
   bar_length:
     desc: Weight bar length each side
     value: 796
@@ -728,47 +732,61 @@ sa4_counterweight:
     clips:
     - IMG_4254
     - IMG_4255
-    notes: Correspondence suspect; redo
+    notes: Correspondence suspect; redo 4255 boom moved during the clip; treat as D.
   bar_positions:
     desc: Upper / lower bar positions relative to boom axis
-    value: null
+    value:
+      upper_to_lower_bar: 293
+      upper_bar_below_F: 1505
     unit: mm
-    grade: null
+    grade: D
     target_grade: B
-    method: null
-    frames: []
-    uncertainty: null
+    method: 'IMG_4257 m1: upper and lower bar left tips triangulated (3.0 and 1.5 px). Heights 459 and 166 mm above the floor
+      at the filmed tilt; upper bar 1.505 m below the blue box.'
+    frames:
+    - IMG_4257_f00059
+    - IMG_4257_f00065
+    uncertainty: +-30 mm
     clips:
-    - IMG_4254
-    - IMG_4255
-    notes: null
+    - IMG_4257
+    notes: 'Rear arm line (blue box -> upper bar) is 40 deg below horizontal vs the front 32.5 deg up: the bars sit below
+      the boom axis on the end plate (offset to measure).'
   plate_od:
     desc: Plate outer diameters by size
-    value: null
+    value:
+      large: 310
     unit: mm
-    grade: null
+    grade: D
     target_grade: B
-    method: null
-    frames: []
-    uncertainty: null
+    method: Ellipse major axis of the upper-left black-faced plate (611 px) x 0.521 mm/px at the triangulated bar-end depth.
+      IMG_4255 m0, joint scale 0.1813 m/u (+-3.7 %).
+    frames:
+    - IMG_4255_f00030
+    uncertainty: +-30 mm (plate depth vs bar end)
     clips:
-    - IMG_4254
     - IMG_4255
-    notes: null
+    notes: Upper-right stack shows large/medium/small chrome plates; medium and small not yet measured.
   plate_count_mass:
     desc: Plate count and nominal masses
-    value: null
+    value:
+      upper_bar: 4
+      lower_bar: 8-9
+      total: 12-13
+      mass_kg_range:
+      - 60
+      - 120
     unit: kg
-    grade: null
+    grade: D
     target_grade: B
-    method: null
-    frames: []
-    uncertainty: null
+    method: 'Count from f00030 and f00152 (chrome spin-lock plates, no readable labels). Mass range [assumed]: 5-10 kg class
+      plates by size; recalled catalogue sizes - verify against a plate datasheet.'
+    frames:
+    - IMG_4255_f00030
+    - IMG_4255_f00152
+    uncertainty: mass +-35 %
     clips:
-    - IMG_4254
     - IMG_4255
-    - IMG_4261
-    notes: null
+    notes: Lower bar plates are padlocked and chained. CP1 inertia used ~90 kg (inside this range).
 sa5_head:
   head_envelope:
     desc: Remote head + camera envelope L x W x H
