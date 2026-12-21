@@ -126,3 +126,14 @@ The six measurement workers filled 31 entries, so 50 of 56 are now filled. The s
 1. **F_height:** keep 1920 mm (transferred floor; the IMG_4257 check gives 1942 ± 140) or change to 2029 mm (local floor, with the yoke column vertical within 0.86°). Recommendation: **2029 ± 120 mm, grade C**. The local vertical is confirmed by two independent features. The ±120 mm covers the scale drift that cannot be checked. F_height does not drive the pan or tilt torque. It affects only the nose height and the clearance.
 2. **Approve or reject B-P2-13** (tilt imbalance ±80 N·m) **and B-P2-14** (pan design point 160 N·m).
 3. **Sign off CP1** on register rev 3.
+
+### CP1 outcome (2026-12-21)
+
+The user signed off CP1 on register rev 3 and made these decisions:
+- F_height is 2029 mm (local floor), grade C, ±120 mm. The rev 2 value of 1920 mm is logged.
+- B-P2-13 is approved and applied: the tilt imbalance allowance is ±80 N·m.
+- B-P2-14 is approved and applied: the pan J range is 2,030 to 2,600 kg·m², and the design point is 160 N·m.
+
+Both diffs are applied in blueprint revision 1.4, together with B-P2-15, which records the gate. O17 is closed: the jib has a two-sided yoke.
+
+Still open: crown_height and pan_rot_band_height also rise by about 110 mm under the local floor (candidates 1701 and ~1780 mm). They are left unchanged until the user decides.

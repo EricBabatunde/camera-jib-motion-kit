@@ -3,23 +3,23 @@ _meta:
   frames: "W: Z up, X toward camera at pan 0, origin on floor under pan axis (\xA73.2)"
   grades: "A \xB12%, B \xB15%, C \xB110%, D \xB120% (\xA73.4)"
   revision: 3
+  cp1: Signed off by the user 2026-12-21 (register rev 3)
 skeleton:
   F_height:
     desc: Floor to fulcrum point F (tilt axis on pan axis)
-    value: 1920
+    value: 2029
     unit: mm
     grade: C
     target_grade: B
-    method: 'Yoke cheek top bolt (probable tilt axle end), 2 manual + 12 tracked views, 3.2 px mean, height above the transferred
-      floor plane. IMG_4258 bridge model (106 frames f706-f1313 joining m0 and m1); floor plane and scale transferred from
-      IMG_4258 m0 by a similarity on 20 shared camera centres (residual <0.02 u). Joint scale (rev 2): IMG_4255 0.1813 m/u
-      (+-3.7 %, phone in 4255 and 4258 + woman) and IMG_4258 0.3724 m/u (+-4.2 %) tied by the dolly corner studs (work/tools/fuse_link.py);
-      bridge model 0.2909 m/u.'
+    method: 'Yoke cheek top bolt (probable tilt axle end), triangulated in the IMG_4258 bridge model; height above the bridge
+      model''s OWN floor (planes.json IMG_4258_bridge_m0_local: RANSAC on 433 floor points 1-3 m from the jib, rms 9.9 mm).
+      Yoke hole column vertical within 0.86 deg of this floor normal. Scale 0.2909 m/u from IMG_4258 m0 via 20 shared cameras
+      (similarity confirmed by camera orientations, 0.41 deg).'
     frames:
     - IMG_4258_f01092
     - IMG_4258_f01139
     - + 12 tracked (bridge model)
-    uncertainty: +-85 mm (scale 4.2 %; pick <2 mm) + identification risk
+    uncertainty: +-120 mm (scale 4.2 % plus unverifiable scale drift in the bent part of IMG_4258 m0)
     clips:
     - IMG_4258
     notes: 'Supersedes 1840 mm (rev 1: blue-box lower corner in IMG_4255, a proxy; 1855 mm at the joint scale). Bolt centred
@@ -27,7 +27,9 @@ skeleton:
       (Update 7): IMG_4258 m0 bends round its orbit (local floor tilts 0.3 deg at f0-300 to 6.7 deg at f706-931), so the floor
       transferred to the bridge model is ~5 deg off near the jib. Against the bridge model''s own floor (planes.json IMG_4258_bridge_m0_local)
       heights near F rise ~+110 mm. CANDIDATE F_height 2029 mm (yoke bolt above the local floor) vs accepted 1920; IMG_4257
-      kingpost check gives ~1942 +-140. Value NOT changed: user decision at CP1.'
+      kingpost check gives ~1942 +-140. Value NOT changed: user decision at CP1. CP1 DECISION (user, 2026-12-21): 2029 mm
+      adopted. Logged values: 1920 (rev 2, height above the floor transferred from m0, which is ~5 deg off near the jib because
+      m0 bends round its orbit); 2029 (local floor); IMG_4257 kingpost check 1942 +-140.'
   L_f:
     desc: F to remote-head mounting axis (front arm)
     value: 9720

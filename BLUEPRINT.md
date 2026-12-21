@@ -1,6 +1,6 @@
 # Camera Jib Motion Kit Blueprint - System Architecture
 
-**Revision:** 1.3 | 2026-12-21 | **Status:** Phases 0 and 1 passed; Phase 2 at CP1: register accepted by the user, gate held until the measurable SA1/SA2 entries are filled (B-P2-08 option A)
+**Revision:** 1.4 | 2026-12-21 | **Status:** Phases 0, 1 and 2 passed; CP1 signed off by the user (register rev 3); Phase 3 next
 **Binding reference** for all CAD, measurement, simulation, electronics, firmware, software and test work on the project. Part I is the baseline and changes only through diffs. Part II is the living state.
 **Custom instructions last reviewed at revision:** 1.0 (the custom instructions live in `CLAUDE.md` in the project root)
 **Primary domain:** general mechatronics. **Attached domains:** mechanical (reverse-engineered CAD and retrofit hardware), simulation (SolidWorks Motion, load sizing), robotics (closed-loop motion control), embedded/firmware, software/service (network control), PCB (only if a custom board is needed).
@@ -231,7 +231,7 @@ docs/                           phase and stage packages (P<P>-<n>_package.md)
 | SA4 (41xx to 43xx) | End plate, weight bars, plates, collars | Existing counterweight | ~50 kg `[assumed]`, plate count from frames (F-04) | Existing, keep |
 | SA5 (51xx to 53xx) | Leveling cables and cradle, remote head envelope | Existing leveling and head | Head and camera ~10 kg `[assumed]` (F-03) | Existing, keep |
 | SA61 | Pan drive: split timing-belt ring on the rotating pan part, motor bracket on the stationary tripod top, cam tensioner with quick release | Motorises pan | Axis torque ~50 to 100 N·m peak `[assumed]`, reduction 50 to 100:1 `[assumed]` | Default (D-06, D-07) |
-| SA62 | Tilt drive: clamp-on sector (r ≈ 250 to 300 mm `[assumed]`), open-ended belt omega drive, motor bracket on the yoke | Motorises tilt | As pan, plus ±30 N·m `[assumed]` imbalance allowance | Default (D-06, D-08) |
+| SA62 | Tilt drive: clamp-on sector (r ≈ 250 to 300 mm `[assumed]`), open-ended belt omega drive, motor bracket on the yoke | Motorises tilt | As pan, plus ±80 N·m `[assumed]` imbalance allowance (B-P2-13) | Default (D-06, D-08) |
 | SA63 | Output encoders, one per axis (absolute, ≥ 18 bit `[assumed]`; at 5 m an 18-bit encoder resolves ≈ 0.12 mm at the tip) | True axis position at power-up; unaffected by belt slip | MT6835 or AS5047 class, *verify against datasheet* | Default (D-09) |
 | SA64 | Electronics enclosure: drives, MCU, host, 48 V PSU, safety chain | Control and power | 48 V DC bus `[assumed]` | Default (D-10, D-11) |
 | SA65 | Operator handset: hall-effect 2-axis joystick, speed knob, preset buttons, free/teach button, E-stop | Operator interface beside the existing head controller | n/a | Default |
@@ -272,13 +272,13 @@ Pan inertia about the pan axis:
 
 $$J_\psi \approx m_h L_f^2 + m_{cw} L_r^2 + J_{boom} \approx 10\cdot9.72^2 + 90\cdot2.34^2 + \tfrac{25\cdot9.72^2}{3} + 80 \approx 2{,}300\ \text{kg·m}^2$$
 
-$L_f$ = 9.72 m and $L_r$ = 2.34 m are `[measured: video, grade C]`; the counterweight 60 to 120 kg is `[measured: video, grade D]` (90 kg used); head 10 kg, truss 25 kg and the rear box term 80 kg·m² are `[assumed]`. Range: 2,170 to 2,500 kg·m² over the counterweight range (B-P2-01).
+$L_f$ = 9.72 m ± 0.8 m is `[measured: video, grade D]` (nose-tip ray angle 0.48°, fails the 5° gate) and $L_r$ = 2.34 m is `[measured: video, grade C]`; the counterweight 60 to 120 kg is `[measured: video, grade D]` (90 kg used); head 10 kg, truss 25 kg and the rear box term 80 kg·m² are `[assumed]`. Range: 2,030 to 2,600 kg·m² over the $L_f$ and counterweight ranges (B-P2-01, B-P2-14).
 
-For a tip acceleration $a_{tip} = 0.5$ m/s² `[assumed]` at $L_f = 9.72$ m: $\alpha = 0.051$ rad/s², so $\tau_\psi = J_\psi\alpha \approx 118$ N·m, plus friction (say 20 N·m `[assumed]`). The design point is **≈ 150 N·m peak at the axis**. The tip speed limit is 1 m/s `[assumed]`, i.e. $\omega \le 0.10$ rad/s ≈ 1 rpm.
+For a tip acceleration $a_{tip} = 0.5$ m/s² `[assumed]` at $L_f = 9.72$ m: $\alpha = 0.051$ rad/s², so $\tau_\psi = J_\psi\alpha \approx 118$ N·m (104 to 133 N·m over the J range), plus friction (say 20 N·m `[assumed]`). The design point is **≈ 160 N·m peak at the axis** (B-P2-14); manual override at that torque is about a 70 N push at the rear handle (2.34 m). The tip speed limit is 1 m/s `[assumed]`, i.e. $\omega \le 0.10$ rad/s ≈ 1 rpm.
 
-Tilt is similar in inertia (same masses in the vertical plane). It adds the static imbalance across the tilt range, ±30 N·m `[assumed]`, re-checked in P3-3.
+Tilt is similar in inertia (same masses in the vertical plane). It adds the static imbalance across the tilt range, ±80 N·m `[assumed]` (B-P2-13): one 1.25 kg plate step at 2.34 m (29 N·m) plus 0.5 kg of head-side error at 9.72 m (48 N·m); about a 35 N push at the rear handle. Re-checked in P3-3.
 
-Power: each axis is ≈ 150 N·m × 0.10 rad/s ≈ 15 W mechanical at peak, so drive power is set by torque, not power. A 48 V, 10 A `[assumed]` PSU leaves wide margin. Final numbers come from P3-3 and P7-2.
+Power: each axis is ≈ 160 N·m × 0.10 rad/s ≈ 16 W mechanical at peak, so drive power is set by torque, not power. A 48 V, 10 A `[assumed]` PSU leaves wide margin. Final numbers come from P3-3 and P7-2.
 
 #### 5.6 Control laws
 
@@ -412,7 +412,7 @@ Power: each axis is ≈ 150 N·m × 0.10 rad/s ≈ 15 W mechanical at peak, so d
 |---|---|---|---|---|---|
 | 0 | Environment and repository | Tools installed and smoke-tested; git repo; GitHub remote | G0 | `docs/P0_package.md` | Passed (2026-12-21) |
 | 1 | Footage processing and identification | Frames, proxies, contact sheets; brand/model hunt | G1 | `docs/P1_package.md` | Passed (2026-12-21, with deviation) |
-| 2 | Dimension register (video metrology) | Graded `dimensions.yaml` | **CP1** | `docs/CP1_review.md`, `work/measure/P2_report.md` | At CP1 (register accepted; filling SA1/SA2 entries) |
+| 2 | Dimension register (video metrology) | Graded `dimensions.yaml` | **CP1** | `docs/CP1_review.md`, `work/measure/P2_report.md` | Passed (CP1 signed 2026-12-21, register rev 3) |
 | 3 | Skeleton, kinematics, load sizing, control architecture | Layout, mass/inertia estimate, drive choice, control decisions | **CP2** | `docs/P3_package.md` | Not started |
 | 4 | CAD of the existing jib (SA1 to SA5) | Verified STEP parts and sub-assemblies | G4 | `docs/P4_package.md` | Not started |
 | 5 | CAD of the motion kit (SA6) | Kit parts designed against the real interfaces | G5 | `docs/P5_package.md` | Not started |
@@ -961,7 +961,7 @@ Ordering logic:
 |---|---|---|---|---|---|
 | A-01 | iPhone XR main camera at 4K60 with standard stabilisation; intrinsics roughly constant within a short span | Metadata shows an iPhone XR; stabilisation crop varies slightly | Triangulation residuals grow; use shorter spans or per-frame intrinsics | 2 | Open |
 | A-02 | The jib configuration (segments, counterweight) is identical across all clips | All clips are within 3 min on one evening `[measured: ffprobe]` | Per-clip dimensions disagree; treat clips separately | 1, 2 | Open |
-| A-03 | The boom is statically balanced within ±30 N·m across the tilt range | Typical operation of counterweighted jibs | Larger tilt torque; motor resize; brake decision changes | 3, 11 | Open |
+| A-03 | The boom is statically balanced within ±80 N·m across the tilt range (B-P2-13) | Typical operation of counterweighted jibs | Larger tilt torque; motor resize; brake decision changes | 3, 11 | Open |
 | A-04 | Head + camera ≈ 10 kg | Typical for an L-shaped broadcast remote head with a camcorder | Inertia and torque change proportionally | 2, 3 | Open |
 | A-05 | Counterweight ≈ 50 kg at $L_r$ ≈ 1.5 m; $L_f$ ≈ 5 m | Rough read of the footage | Sizing changes | 2 | **Closed** (B-P2-02): superseded by measurement, $L_f$ 9.72 m (C), $L_r$ 2.34 m (C), counterweight 60 to 120 kg (D) |
 | A-06 | The leveling is a cable parallelogram with equal pulleys at the fulcrum and the nose | Visible parallel cables with swaged ends | Leveling model and virtual link change | 2, 4 | Open |
@@ -1000,6 +1000,7 @@ Ordering logic:
 | 1.1 | 2026-12-21 | User answers: SW Motion and FeatureWorks available; affordability goal; head/camera unknown; no on-site measurement possible; public repo; `gh` installed | B-P0-01 to B-P0-06 | None |
 | 1.2 | 2026-12-21 | Front truss sections recorded; strictness confirmed | B-P1-01 | None |
 | 1.3 | 2026-12-21 | CP1 review: measured arm lengths and load budget, interface design-arounds, R17, O17; register accepted, gate held for option A | B-P2-01 to B-P2-12 | None (Phase 3 not started) |
+| 1.4 | 2026-12-21 | CP1 signed off: register rev 3 (50 of 56); tilt imbalance ±80 N·m; pan J range 2,030 to 2,600 kg·m², design point 160 N·m; F_height 2029 mm; O17 closed (two-sided yoke) | B-P2-13 to B-P2-15 | None (Phase 3 not started) |
 
 ### L2. Blueprint diff register
 
@@ -1024,6 +1025,9 @@ Ordering logic:
 | B-P2-10 | L4 | n/a | O17 single upright or yoke | Far side unseen | No | Applied |
 | B-P2-11 | L6 | n/a | P1-3, P2-1 to P2-7 rows | Gate record | No | Applied |
 | B-P2-12 | Header; L1 | Rev 1.2 | Rev 1.3, CP1 held | Gate record | No | Applied |
+| B-P2-13 | §5.5 tilt; A-03; SA62 row | Static imbalance ±30 N·m `[assumed]` | ±80 N·m `[assumed]`: one 1.25 kg plate step at 2.34 m (29 N·m) plus 0.5 kg head-side error at 9.72 m (48 N·m) | A crew balances in plate steps; ±30 N·m is finer than achievable | No | Applied |
+| B-P2-14 | §5.5 pan sizing and power | J range 2,170 to 2,500 kg·m²; design point 150 N·m; L_f grade C; 15 W | J range 2,030 to 2,600 kg·m²; design point 160 N·m; L_f grade D (±0.8 m); 16 W | L_f nose-tip ray angle 0.48° fails the 5° gate; the upper J gives 153 N·m | No | Applied |
+| B-P2-15 | Header; L1; phase table; L6 | Rev 1.3, CP1 held | Rev 1.4, CP1 passed | Gate record (user sign-off) | No | Applied |
 
 ### L3. Decision register
 
@@ -1069,7 +1073,7 @@ Ordering logic:
 | O14 | **BLOCKER**: IF-10 MCU ↔ host message set undefined | Define in M6 | 8 | | Open |
 | O15 | Effect of iPhone stabilisation on intrinsics | Short spans; check residuals | 1, 2 | | Open |
 | O16 | Numeric budget ceiling for the kit hardware | USD 1,500 `[assumed]`, excluding labour | 3 (CP2) | | Open |
-| O17 | Single upright or two-sided yoke at F (far side never seen) | The kit mounts on the near side only; SA2 modelled with a single upright and flagged | 4 (P4-3) | | Open |
+| O17 | Single upright or two-sided yoke at F (far side never seen) | The kit mounts on the near side only; SA2 modelled with a single upright and flagged | 4 (P4-3) | Two-sided yoke: far cheek seen through the gap below the boom (IMG_4258 f01040 to f01068, f01139); inner gap 149 mm, centred within 3 mm, boom 145 mm (`[measured: video, grade C]`, P2 report Update 6) | Closed (CP1) |
 
 ### L5. Risk register
 
@@ -1116,6 +1120,7 @@ Ordering logic:
 | P2-5 | 2026-12-21 | Passed | Edge-line, ray-to-plane and silhouette-cylinder methods (`work/tools/silhouette_cyl.py`) | None |
 | P2-6 | 2026-12-21 | Bounded only | CW moment 140 to 280 kg·m against ≈ 220 kg·m front `[assumed]` | Quantitative test moved to P3-3 (B-P2-07) |
 | P2-7 | 2026-12-21 | Register accepted by the user | `docs/CP1_review.md`; diffs B-P2-01 to B-P2-12 approved | CP1 held until the measurable SA1/SA2 entries are filled (option A) |
+| CP1 | 2026-12-21 | **Passed** (user sign-off) | Register rev 3: 50 of 56 filled (`work/measure/results/*.json`, P2 report Updates 6 and 7, `docs/CP1_review.md` §7); IF-06: no bolt pattern near F, sector clamps on; O17: two-sided yoke, gap 149 mm; IMG_4258 m0 orbit bend (up to 6.7°) found, bridge local floor adopted; F_height 1920 → 2029 mm (user decision) | 6 entries null with reason and bound (not measurable from video: head_mass, tilt_shaft_dia, level_cable_offset, box_front_length, truss_segment_lengths, end_plate_size); most values grade C/D below target |
 
 ### L7. Change-impact matrix
 
