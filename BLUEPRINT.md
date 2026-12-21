@@ -1,10 +1,10 @@
 # Camera Jib Motion Kit Blueprint - System Architecture
 
-**Revision:** 1.1 | 2026-12-21 | **Status:** Phases 0 and 1 passed; Phase 2 next (CP1 at its end)
+**Revision:** 1.2 | 2026-12-21 | **Status:** Phases 0 and 1 passed; Phase 2 in progress (CP1 at its end)
 **Binding reference** for all CAD, measurement, simulation, electronics, firmware, software and test work on the project. Part I is the baseline and changes only through diffs. Part II is the living state.
 **Custom instructions last reviewed at revision:** 1.0 (the custom instructions live in `CLAUDE.md` in the project root)
 **Primary domain:** general mechatronics. **Attached domains:** mechanical (reverse-engineered CAD and retrofit hardware), simulation (SolidWorks Motion, load sizing), robotics (closed-loop motion control), embedded/firmware, software/service (network control), PCB (only if a custom board is needed).
-**Strictness profile:** Standard, with Pushback = Strict and Independent verification = Strict for safety-critical items (see §2.3). `[assumed]`: proposed by the skill and to be confirmed (O13).
+**Strictness profile:** Standard, with Pushback = Strict and Independent verification = Strict for safety-critical items (see §2.3). Confirmed by the user (D-16).
 
 A church uses a large manual camera jib: a square dolly on casters, a heavy tripod, a faceted grey boom with a kingpost and stays, rear counterweight plates, and an existing motorised L-shaped remote head at the nose. Moving the boom by hand during live services is stressful and gives jerky shots. This project first rebuilds the jib as a parametric 3D model from video alone, then designs a **bolt-on motion kit** that motorises the boom's **pan (swing)** and **tilt (up/down)**. The kit offers smoothed joystick control, presets and keyframed moves, manual override, and network control. The existing remote head is not touched. **The most important constraint: there are no drawings and no further site access, so every dimension comes from ten phone videos.** The kit must therefore tolerate dimensional error and fit by clamping, not by machining to measured sizes.
 
@@ -227,7 +227,7 @@ docs/                           phase and stage packages (P<P>-<n>_package.md)
 |---|---|---|---|---|
 | SA1 (11xx to 14xx) | Dolly frame, casters, tripod legs, tripod crown/pan bowl | Existing ground base | Dimensions from Phase 2 | Existing, keep |
 | SA2 (21xx to 24xx) | Pan base, yoke side plates, tilt shaft and bearings, kingpost | Existing fulcrum. **Pan and tilt kit interfaces live here** | From Phase 2 | Existing, keep |
-| SA3 (31xx to 35xx) | Boom segments (rear, centre, front), spreader bar, stays, turnbuckles, accessory mounts | Existing boom | Front arm $L_f \approx 5$ m `[assumed]` | Existing, keep |
+| SA3 (31xx to 35xx) | Boom segments (grey box rear and centre, lattice-truss front), spreader bar, stays, turnbuckles, accessory mounts | Existing boom | Front arm $L_f \approx 5$ m `[assumed]` | Existing, keep |
 | SA4 (41xx to 43xx) | End plate, weight bars, plates, collars | Existing counterweight | ~50 kg `[assumed]`, plate count from frames (F-04) | Existing, keep |
 | SA5 (51xx to 53xx) | Leveling cables and cradle, remote head envelope | Existing leveling and head | Head and camera ~10 kg `[assumed]` (F-03) | Existing, keep |
 | SA61 | Pan drive: split timing-belt ring on the rotating pan part, motor bracket on the stationary tripod top, cam tensioner with quick release | Motorises pan | Axis torque ~50 to 100 N·m peak `[assumed]`, reduction 50 to 100:1 `[assumed]` | Default (D-06, D-07) |
@@ -370,7 +370,7 @@ Power: each axis is ≈ 100 N·m × 0.2 rad/s ≈ 20 W mechanical at peak, so dr
 | SA1 | Tripod | Black, three telescoping legs with clamp collars, feet locked into the dolly corners | Leg tube Ø, apex height, crown type |
 | SA2 | Fulcrum / yoke | Vertical side plates on the tripod top; blue box (junction or tension?) at the fulcrum; tilt pivot | Pan bearing type, tilt shaft Ø, plate size |
 | SA2 | Kingpost | Black mast above the fulcrum, stays to front and rear | Height, Ø |
-| SA3 | Boom | Grey tapered faceted box segments with bolt-hole rows; lighter labelled front sections; lateral spreader bar with side stays | Segment lengths and sections, total $L_f$, $L_r$ |
+| SA3 | Boom | Grey tapered faceted box segments with bolt-hole rows at the rear and fulcrum; **front sections are a light-coloured (aluminium-look) lattice truss** `[measured: video, grade C]`; lateral spreader bar with side stays | Segment lengths and sections, total $L_f$, $L_r$ |
 | SA3 | Accessories | Monitor and control box hung under the rear section; UK-style multi-socket strips and cables strapped on | Positions, masses |
 | SA4 | Counterweight | Two transverse bars at the rear end plate; chrome spin-lock plates (upper pair and lower cluster); padlock and chain | Plate count and mass, bar Ø |
 | SA5 | Leveling | ~4 parallel cables with swaged terminals along the top of the boom to the nose | Cable offsets, pulley Ø at each end |
@@ -996,6 +996,7 @@ Ordering logic:
 |---|---|---|---|---|
 | 1.0 | 2026-12-21 | First version, from the approved plan and the user's decisions | None | None |
 | 1.1 | 2026-12-21 | User answers: SW Motion and FeatureWorks available; affordability goal; head/camera unknown; no on-site measurement possible; public repo; `gh` installed | B-P0-01 to B-P0-06 | None |
+| 1.2 | 2026-12-21 | Front truss sections recorded; strictness confirmed | B-P1-01 | None |
 
 ### L2. Blueprint diff register
 
@@ -1007,7 +1008,7 @@ Ordering logic:
 | B-P0-04 | §10 F-05 | Optional site measurement | Not needed (unavailable) | User cannot get anyone to measure | No | Applied |
 | B-P0-05 | L3 D-17 | Private GitHub remote (default) | Public GitHub remote (decided) | User chose public | No | Applied |
 | B-P0-06 | §10 F-10; L4 O8 | `gh` missing | `gh` 2.108.0 installed; auth pending | User approved install | No | Applied |
-| B-P1-01 | §8.1 SA3 Boom row; §5.1 SA3 | "Lighter labelled front sections" | "Front sections are a light-coloured (aluminium-look) lattice truss; rear and fulcrum are grey faceted box sections" `[measured: video, grade C]` | P1-5 observation (IMG_4257 f00420 to f00535) | No | Proposed |
+| B-P1-01 | §8.1 SA3 Boom row; §5.1 SA3 | "Lighter labelled front sections" | "Front sections are a light-coloured (aluminium-look) lattice truss; rear and fulcrum are grey faceted box sections" `[measured: video, grade C]` | P1-5 observation (IMG_4257 f00420 to f00535) | No | Applied |
 
 ### L3. Decision register
 
@@ -1028,7 +1029,7 @@ Ordering logic:
 | D-13 | Pan range ±170° with a cable service loop; no slip ring | Slip ring / limited range | Simpler, cheaper; jib use rarely exceeds this `[assumed]` | 3 | Default (open) |
 | D-14 | Stop behaviour: controlled stop (decelerate then disable) for E-stop, link loss and faults, with a hardware timer forcing torque-off if not done in 1 s `[assumed]`; the hardwired loop always cuts drive power | Immediate torque-off / controlled stop | A coasting 500 kg·m² boom is worse than a controlled stop | 8 | Default (open) |
 | D-15 | Network: VISCA-over-IP subset + OSC + HTTP/WebSocket UI, token auth, isolated network | Any subset | Works with common switchers and Companion | 9 | Default (open) |
-| D-16 | Strictness: Standard with Pushback = Strict and Independent verification = Strict for safety items | Light / Standard / Strict | Moving, mains-powered machine near people; CAD phases are low risk | 0 | Default (open) |
+| D-16 | Strictness: Standard with Pushback = Strict and Independent verification = Strict for safety items | Light / Standard / Strict | Moving, mains-powered machine near people; CAD phases are low risk | 0 | Decided (user, rev 1.2) |
 | D-17 | Repository: local git with a **public** GitHub remote | Local only / private remote / public | User chose public (Phase 0). Nothing confidential, church-identifying or credential-bearing is committed | 0 | Decided |
 | D-18 | Dolly frame: one STEP part per structural member plus a frame sub-assembly | Multi-body weldment STEP / per-member parts | Single-body rule; easy SolidWorks weldment rebuild | 4 | Default (open) |
 | D-19 | Leveling cables modelled as a rigid virtual link for Motion; cables shown as cosmetic bodies | Virtual link / omit | Motion cannot simulate cables | 4 | Default (open) |
@@ -1049,7 +1050,7 @@ Ordering logic:
 | O10 | **Safety-critical**: operating policy with people under the boom. Who may arm; hold-to-run for playback; no-go zones; speed caps in services | Operator always present; hold-to-run; no-go zones over aisles; service speed cap at 50 % of $v_{max}$ `[assumed]` | 3 (policy), 11 (prove), 12 (procedure) | | Open |
 | O11 | **Safety-critical**: mains wiring of the PSU/enclosure by a qualified person, earthing, RCD | A certified enclosed PSU; a qualified electrician wires and checks it | 8 | | Open |
 | O12 | Network security of the control API | Isolated production network + token; no internet exposure | 9 | | Open |
-| O13 | Confirm the strictness profile | D-16 default | 0 | | Open |
+| O13 | Confirm the strictness profile | D-16 default | 0 | User kept the default (rev 1.2) | Closed (Phase 1) |
 | O14 | **BLOCKER**: IF-10 MCU ↔ host message set undefined | Define in M6 | 8 | | Open |
 | O15 | Effect of iPhone stabilisation on intrinsics | Short spans; check residuals | 1, 2 | | Open |
 | O16 | Numeric budget ceiling for the kit hardware | USD 1,500 `[assumed]`, excluding labour | 3 (CP2) | | Open |
