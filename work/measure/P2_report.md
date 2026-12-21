@@ -256,3 +256,10 @@ Early frames f9 to f65 look down on the counterweight. Pairs with a 0.25 m basel
 | Head envelope and mass | Open. Grade D from 4262 at best | Inertia: keep `[assumed]` 10 kg with a margin |
 | Linking the phone-only clips (4253, 4254, 4256, 4260, 4261) | Open | Needed before using them |
 | Balance check (P2-6) | Bounded only: the front masses are unknown | Shows that measured CW 60 to 120 kg × 2.33 m is plausible against a ~10 kg head at 9.7 m plus the truss |
+
+### Linking the phone-only clips: IMG_4256 attempt (failed, recorded)
+- **Hole-triangle link:** gave 0.0237 m/u, but f10 and f48 view the holes with a 1.1° ray angle. Manual-only and tracked triangulations differ in depth by 20 %, so the link is invalid.
+- **Dolly-stud link (plane method, f183):** gave 0.0168 m/u. That implies a camera height of 0.9 m, which is implausible, so the link isn't trusted.
+- **Phone height:** gives 0.0278 m/u.
+
+IMG_4256 stays **unlinked**. Lesson: before using any rigid link, check the ray angle (> 5°). The 4257 rear-boom triangulations had about 9°, and the 4255 bar end had 19.5°.
