@@ -1,0 +1,11 @@
+{
+ "_note": "Caster worker picks (full-res px). stud_D = king-bolt stud top of the bare (unguarded) caster D seen in f00407-f00496; f00443/f00452/f00422 picks were 15-17 px off the 3-view solution and were dropped. hub_A_boss = ring boss above the guard of caster A (NOT the axle: triangulates at 197 mm). Single-view picks are under _single_view (ray-to-plane, not triangulated).",
+ "stud_D": {"IMG_4258_f00407.jpg": [922, 2960], "IMG_4258_f00467.jpg": [1878, 2932], "IMG_4258_f00491.jpg": [1900, 2932]},
+ "hub_A_boss": {"IMG_4258_f00216.jpg": [1713, 2741], "IMG_4258_f00235.jpg": [1565, 2775], "IMG_4258_f00240.jpg": [1660, 2820]},
+ "_single_view": {
+  "D_wheel_extremes_set1": {"IMG_4258_f00467.jpg": [[1608, 3320], [2122, 3510]], "IMG_4258_f00491.jpg": [[1605, 3370], [2138, 3540]]},
+  "D_wheel_extremes_set2": {"IMG_4258_f00467.jpg": [[1600, 3360], [2120, 3500]], "IMG_4258_f00491.jpg": [[1627, 3420], [2142, 3510]]},
+  "B_tread_edges_row1900": {"IMG_4258_f00001.jpg": [[1508, 1900], [1587, 1900], [1618, 1900], [1688, 1900]]},
+  "B_tread_edges_row2000": {"IMG_4258_f00001.jpg": [[1510, 2000], [1590, 2000], [1625, 2000], [1690, 2000]]}
+ }
+}

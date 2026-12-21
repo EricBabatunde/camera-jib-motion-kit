@@ -1,0 +1,47 @@
+{
+ "_note": "Tripod worker results (IMG_4258 m0, scale 0.37243 m/u +-4.2 %, floor plane from planes.json IMG_4258_m0). Values in mm. Leg names follow dolly.json: R1 = leg on the left member near stud A, R2 = leg at back-member mid-span, R3 = leg chained near stud B. The m0 model has pose drift round the orbit (10-40 px between frames far apart, up to ~130 px when projecting into the far side), so every fit uses local view subsets and widths use per-view apparent width x distance. No picks file was written (all inputs are listed below); scratch scripts were in the session scratchpad.",
+ "leg_od_lower": {
+  "value": 38.5,
+  "unit": "mm",
+  "grade": "C",
+  "method": "Per-view apparent width: both silhouette edges of the lower (inner) leg tube found by sub-pixel gradient search along ~150-270 perpendicular profiles per view, robust line fit in undistorted normalised coordinates (edge rms 0.4-0.9 px), each edge back-projected as a tangent plane; OD = 2 D sin(alpha), where 2 alpha is the angle between the two tangent planes and D is the camera-to-leg-axis distance. The leg axis comes from the least-squares intersection of the per-view bisector planes (3-4 local views, max plane angle 33-80 deg). 13 readings on 3 legs: R1 39.9/36.0/36.2/33.8 (f131/177/197/240) and 37.8 (f555, opposite side); R2 37.5/40.8/43.1/35.0 (f298/318/422/467); R3 43.7/41.7/37.8/36.7 (f001/035/085/407). Leg means: R1 36.7, R2 39.1, R3 40.0.",
+  "frames": ["IMG_4258_f00001","IMG_4258_f00035","IMG_4258_f00085","IMG_4258_f00131","IMG_4258_f00177","IMG_4258_f00197","IMG_4258_f00240","IMG_4258_f00298","IMG_4258_f00318","IMG_4258_f00407","IMG_4258_f00422","IMG_4258_f00467","IMG_4258_f00555"],
+  "uncertainty": "+-3 mm (13-view sd 3.1, standard error 0.9; scale 4.2 % = 1.6; possible edge bias from blur and specular highlights +-1.5)",
+  "clips": ["IMG_4258"],
+  "notes": "Measured 38.5 mm (median 37.8, range 33.8-43.7). Near the standard 38 mm tube: [assumed standard] 38 mm logged, not adopted. The joint 3D tangent-plane cylinder fit was tried as a second method but fails here: pose drift puts the tangent planes of different views 10-50 px apart, so it is not reported. The second-leg and second-azimuth checks agree (leg means 36.7-40.0). Cross-check in IMG_4255 (f531-711) not done: the legs are seen there against crowds, and edges are unreliable.",
+  "plausibility": "Plausible. A 38-40 mm inner leg tube is normal for a heavy jib tripod. Three legs in compression share a vertical load of about 1.5-2.5 kN (jib, counterweight 60-120 kg, head, camera). A 38 mm steel or alloy tube about 0.45 m long below the collar is far from buckling under that load."
+ },
+ "leg_od_upper": {
+  "value": 47,
+  "unit": "mm",
+  "grade": "D",
+  "method": "Same per-view apparent-width method on the upper section of leg R1, above the clamp collar. D is taken as the distance to the R1 axis, extended from the lower-tube fit; the extended axis passes within 0-4 mm of the upper-band centre rays, so the sections are collinear. Readings: f131 47.9, f177 46.4, f240 44 (from the averaged cross-profile, edges -24/+23 mm), f276 55 (profile edges -25.5/+29.5 mm, probably merged with a neighbouring tube), f555 53.7 (left edge against dark trousers, rejected). Value = mean of the 4 views at azimuths -32 to -83 deg about the leg (44-48, mean 46.6).",
+  "frames": ["IMG_4258_f00131","IMG_4258_f00177","IMG_4258_f00240","IMG_4258_f00276","IMG_4258_f00555","IMG_4258_bridge_f01066","IMG_4258_bridge_f01108"],
+  "uncertainty": "+-4 mm as a single-tube envelope; the construction is unresolved (see notes)",
+  "clips": ["IMG_4258"],
+  "notes": "OPEN QUESTION: single tube or twin tubes. As one tube, the upper section measures about 47 mm, with the 38.5 mm lower tube telescoping inside it. Views from other azimuths give 54-55 mm, and the averaged cross-profiles show internal dark seams and highlights. The bridge frames f01066/f01108, looking up under the crown, show what look like two parallel tubes in at least one leg. This fits a twin-tube upper leg of about 2 x 22-26 mm, with a centre spacing of about 25-30 mm. Neither reading is resolved at video resolution, and only leg R1 was measured. Recommend a CP decision or a photo of a leg end. Standards: [assumed standard] 45 or 48 mm single tube, or 2 x 25 mm twin; all logged, not adopted. Target grade B is not met.",
+  "plausibility": "Either reading is plausible. A 45-48 mm outer tube over a 38-40 mm inner tube is a normal telescoping pair, with 3-4 mm radial clearance for the wall and a bush. Twin 22-26 mm upper tubes with a single lower tube are also a common heavy-tripod layout. A 47 mm single upper tube would be strong enough for this load."
+ },
+ "foot_radius": {
+  "value": 505,
+  "unit": "mm",
+  "grade": "C",
+  "method": "Foot point of each leg = lower-tube axis (local 3-view fits, residuals <= 3 px for R1 and R3, 3-10 px for R2) cut at the foot stop-ring height (R1 444, R2 405, R3 425 mm assumed). Plan distance to two centres: (a) the centroid of the three feet, and (b) the centre of the four dolly corner-stud tops (triangulated from the dolly worker's picks, median of pairs). The two centres agree within 10 mm. About the feet centroid: R1 523, R2 524, R3 468 mm. About the stud centre: R1 518, R2 521, R3 478 mm. Value = mean (R1/R2/R3 = 520/522/473). Check against the dolly worker's ring triangulations: R1 axis 26 mm and R2 axis 17 mm from their ring centres.",
+  "frames": ["IMG_4258_f00001","IMG_4258_f00035","IMG_4258_f00131","IMG_4258_f00177","IMG_4258_f00240","IMG_4258_f00298","IMG_4258_f00407","IMG_4258_f00422","IMG_4258_f00467"],
+  "uncertainty": "+-35 mm (leg spread +-30 about the mean, pose drift +-15-20, scale 4.2 % = 21)",
+  "clips": ["IMG_4258"],
+  "notes": "Foot heights: rings at 405-445 mm, frame top 362 mm. CONFLICT FLAGGED: the pan axis transferred from the bridge model (pan_cyl_1635.json, by the bridge-to-m0 similarity) lands 93 mm from the dolly and foot centre. About that axis the feet would be at 539/588/390 mm. That is not credible for a tripod whose three legs lean within 18-22 deg of each other. Cause: either the similarity transfer is off by about 90 mm at floor level (the shared frames are at the other end of the drifting m0 orbit), or the head is truly off-centre. The foot-centroid value is reported, and the tripod axis is [assumed] to pass through the foot centroid. Geometry closure: with feet at r = 505 and the crown hinge bolt at r = 223 (bridge model, 1586 mm), the lean is atan(282/1150) = 13.8 deg. The lower-tube fits give 18-22 deg (dolly worker: about 15 deg). Leg length, foot ring to hinge, is about 1.18-1.23 m. The lean from local fits is sensitive to pose drift (+-4 deg). Target grade A is not reachable: the scale alone is 4.2 %.",
+  "plausibility": "Plausible. A 0.5 m foot radius gives a 0.87 m side for the foot triangle on a 0.94 x 0.99 m dolly stud pattern. The feet land on the frame members, as the dolly worker observed. Tipping margin: about 0.25 m from the axis to the nearest edge of the foot triangle, which is why the dolly and counterweight carry the overturning moment. The 55 mm shorter radius of R3 is within the measurement spread but may be real (R3 is chained, its ring is hidden)."
+ },
+ "collar_heights": {
+  "value": {"R1": 865, "R2": 858, "R3": 797, "mean": 840},
+  "unit": "mm",
+  "grade": "C",
+  "method": "Telescopic leg-clamp collar (grey clamp block with lock knob, where the spreader brace also attaches) at the upper/lower tube joint. The top and bottom of the collar were picked on the tube centreline in 2-3 views per leg. Each pixel ray was intersected with that leg's 3D axis (closest point, ray-axis gap 3-29 mm, ray-to-axis angle 58-84 deg), and the height read above the floor plane. R1 (f131/177/240): top 890/880/897, bottom 841/838/845 -> 842-889, centre 865. R2 (f298/318/422): top 892/899/906, bottom incl. silver stop ring 808/815/830 -> 818-899, centre 858. R3 (f035/085): top 830/832, bottom incl. ring 765/761 -> 763-831, centre 797. Foot stop rings for reference: R1 460 by this method (dolly worker 444 triangulated), R2 394-417 (dolly worker 405).",
+  "frames": ["IMG_4258_f00131","IMG_4258_f00177","IMG_4258_f00240","IMG_4258_f00298","IMG_4258_f00318","IMG_4258_f00422","IMG_4258_f00035","IMG_4258_f00085"],
+  "uncertainty": "+-40 mm (view spread +-10, pick of the collar ends +-10, pose drift along the axis +-20, scale 4.2 % = 35)",
+  "clips": ["IMG_4258"],
+  "notes": "Collar block about 50-85 mm tall, the taller figure including a silver stop ring under the collar on R2 and R3. Heights are collar centres. The collar heights depend on how far each leg is extended, so they are a setting, not a fixed dimension. R3 sits about 65 mm lower, consistent with its shorter foot radius (a different extension). The R2 axis fit has 3-10 px residuals (above the 4 px gate); R1 and R3 pass.",
+  "plausibility": "Plausible. At 0.80-0.87 m the lock knobs are at hip height for a standing operator, a normal height for adjusting the legs. The collar sits about 0.4 m above the foot rings, which leaves a ~0.4-0.45 m extension of the inner tube; the inner tube needs a longer overlap inside the outer tube for stiffness, which is normal."
+ }
+}

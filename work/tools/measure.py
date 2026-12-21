@@ -260,7 +260,7 @@ def floor_plane(rec, thresh_frac=0.01, iters=3000, seed=0):
             best = (c, n, d)
     c, n, d = best
     inl = np.abs(P @ n + d) < thresh_frac * scale           # least-squares polish
-    Q = P[inl]; m = Q.mean(0); n = np.linalg.svd(Q - m)[2][-1]; d = -n @ m
+    Q = P[inl]; m = Q.mean(0); n = np.linalg.svd(Q - m, full_matrices=False)[2][-1]; d = -n @ m
     if np.median(cams @ n + d) < 0:
         n, d = -n, -d
     return n, d, int(inl.sum())

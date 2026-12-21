@@ -1,0 +1,129 @@
+{
+ "_note": "Dolly frame worker results (IMG_4258 m0, scale 0.37243 m/u +-4.2 %). Values in mm. Picks: work/measure/picks/IMG_4258_m0_dolly*.json (holes); stud, ring and leg-axis picks are listed in each method text.",
+ "frame_tube_w": {
+  "value": 75,
+  "unit": "mm",
+  "grade": "B",
+  "method": "Ray-to-plane: top-face inner/back and outer/front edge silhouettes found by subpixel column/row gradient search (15-20 samples per edge), rays intersected with the horizontal plane at the frame-top height (362 mm), 3D lines fitted, perpendicular distance. Three readings on three different members: f00197 side member 74.0, f00491 front member 76.0, f00491 right member 75.2 mm. Sensitivity to the assumed top height: 0.8 mm per 10 mm.",
+  "frames": [
+   "IMG_4258_f00197",
+   "IMG_4258_f00491"
+  ],
+  "uncertainty": "+-4 mm (spread +-1, edge/corner-radius +-2, scale 4.2 % = 3.2)",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Measured 75.1 mm mean (74.0/76.0/75.2). Near standard 75x75 SHS or 3 in (76.2) SHS: [assumed standard] logged, not adopted. Wall thickness not measurable (no open tube end seen). Multi-view 3D edge-line method rejected: plane angles only 5-9 deg (edges run along the camera path), results 0-130 mm = garbage.",
+  "plausibility": "75 mm square steel tube is a normal size for a dolly carrying a jib, counterweight and operator loads; matches the visual impression that the top face and side face are about equal."
+ },
+ "frame_tube_h": {
+  "value": 74,
+  "unit": "mm",
+  "grade": "C",
+  "method": "Ray-to-plane + vertical plane: front top edge line fixed on the top plane (362 mm); bottom edge silhouette (side face against floor or caster-housing shadow) rays intersected with the vertical plane through that line. f00197 73.6, f00491 74.9 (bottom vs dark housing) and 73.3 (bottom vs floor) mm.",
+  "frames": [
+   "IMG_4258_f00197",
+   "IMG_4258_f00491"
+  ],
+  "uncertainty": "+-5 mm",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Measured 73.9 mm mean. Graded C (not B): bottom edge seen against shadowed floor/housing, and assumes a vertical side face. Consistent with a square section (w 75.1). [assumed standard] 75x75 SHS logged, not adopted. Tube underside therefore about 288 mm above the floor.",
+  "plausibility": "Square section equal to the width, underside ~0.29 m above floor leaves room for ~150-200 mm casters under corner plates; plausible."
+ },
+ "frame_top_height": {
+  "value": 362,
+  "unit": "mm",
+  "grade": "C",
+  "method": "Multi-view triangulation (DLT+GN) of the central hole in the side-member top face at the f00197 corner; heights above the RANSAC floor plane. Gate-passing subsets (max residual < 4 px, ray angle >= 5 deg): (131,660) 362.8, (197,240) 363.2, (240,660) 365.9, (491,555) 352.8 mm. All 6 views: 361.0 mm but 20 px residuals (pose drift round the orbit).",
+  "frames": [
+   "IMG_4258_f00131",
+   "IMG_4258_f00197",
+   "IMG_4258_f00240",
+   "IMG_4258_f00491",
+   "IMG_4258_f00555",
+   "IMG_4258_f00660"
+  ],
+  "uncertainty": "+-17 mm (spread +-8, scale 4.2 % = 15)",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Top of the frame tube, not the corner plates: corner-plate holes triangulate at 369-372 mm (plate ~8-10 mm thick on top of the tube), corner-stud tops 395-412 mm (triangulated here; P2 report had 372-387). Full-orbit triangulations fail the 4 px gate (15-28 px), so only local subsets are used. Second-clip cross-check (IMG_4255) not done.",
+  "plausibility": "Top of tube 0.36 m: casters + housings ~0.2-0.29 m under a 75 mm tube; corner plate and king-bolt nut above it at 0.37-0.39 m. A pushable dolly of this height is normal."
+ },
+ "leg_socket_positions": {
+  "value": {
+   "frame": "Plan (floor-parallel) coordinates. Origin = centre of the four corner-stud tops. x along the long (992 mm) sides, from the A-B short side (A = front-left, B = front-right as seen in IMG_4258 f00001) toward the C-D short side; y from the A-C long side toward the B-D long side. Stud tops measured here: A (-482,-454), B (-499,454), C (503,-468), D (478,468).",
+   "R1_left_member_near_A": {
+    "ring_centre": [
+     -284,
+     -410
+    ],
+    "ring_height": 445,
+    "at_frame_top_est": [
+     -297,
+     -428
+    ],
+    "radius_ring": 499,
+    "azimuth_deg": 235
+   },
+   "R2_back_member_midspan": {
+    "ring_centre": [
+     507,
+     18
+    ],
+    "ring_height": 405,
+    "at_frame_top_est": [
+     519,
+     18
+    ],
+    "radius_ring": 507,
+    "azimuth_deg": 2
+   },
+   "R3_right_member_near_B_chained": {
+    "axis_at_frame_top": [
+     -229,
+     438
+    ],
+    "axis_at_430": [
+     -221,
+     421
+    ],
+    "radius_frame_top": 494,
+    "azimuth_deg": 118
+   },
+   "summary": "Three feet on a circle of radius ~500 mm (ring level 476-507, frame-top level 494-521) about the stud centre, at azimuths 2, 118, 235 deg (spacings 116, 117, 127 deg). Centroid of the three feet (-2, 15) mm: tripod is centred on the dolly within the uncertainty."
+  },
+  "unit": "mm",
+  "grade": "C",
+  "method": "R1, R2: leg clamp-ring centre (mid-band, between silhouettes) picked manually in 8-9 views round the orbit, median of all pairwise DLT+GN triangulations with ray angle >= 20 deg (25 and 29 pairs). R3 (ring hidden by a safety chain): leg-centreline picked at two heights in 5 views, each view gives a plane through the camera, planes intersected (max plane angle 68 deg) to a 3D axis (15 deg from vertical, leaning inward going up), intersected with horizontal planes at 362 and 430 mm. Studs: stud-top centres triangulated (2-5 views each, median of pairs, ray angle >= 8 deg). Frame-top estimates for R1/R2 move the ring point outward by (h_ring - 362) tan 15 deg, assuming the same leg lean as R3 [assumed].",
+  "frames": [
+   "IMG_4258_f00001",
+   "f00035",
+   "f00060",
+   "f00085",
+   "f00131",
+   "f00197",
+   "f00276",
+   "f00298",
+   "f00318",
+   "f00348",
+   "f00407",
+   "f00422",
+   "f00443",
+   "f00467",
+   "f00491",
+   "f00515",
+   "f00555",
+   "f00624",
+   "f00660"
+  ],
+  "uncertainty": "+-30 mm per coordinate for R1, R2 (pair spread 12.5 mm, pose drift ~15-20 mm, scale 4.2 % = 21 mm); +-40 mm for R3",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "QUALITY GATE FAILED on residuals: all-view reprojection residuals are 15-23 px (pairwise medians 11-18 px). Static check features (tube holes) show the same 10-20 px inconsistency between frames far apart on the orbit, so this is pose drift in the model, not moving parts; positions still agree within ~12-17 mm across pairs, so values are kept as grade C (R3 alone would be D). Triangulated stud spacing 908/935 x 985/977 mm vs rev 2 944 x 992 mm (-1 to -4 %), diagonals 1331/1361. Stud tops 395-412 mm. Socket hardware: leg ends in a foot/hub that sits on the member top; clamp details not resolved. R3 leg is chained to the B corner. Not cross-checked in a second clip.",
+  "plausibility": "A 3-leg tripod on a square dolly with feet at ~120 deg on a ~0.5 m radius is what one expects: each foot lands on a frame member (R1 and R3 on the long sides about 230-290 mm from the front corners, R2 at mid-span of the back side), and the foot centroid falls on the dolly centre. A 0.5 m foot radius with legs leaning 15 deg inward is a normal heavy jib-tripod stance. Pan axis assumed to pass through the foot centroid [assumed]; not measured directly."
+ }
+}

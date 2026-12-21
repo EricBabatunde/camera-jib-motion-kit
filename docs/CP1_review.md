@@ -8,7 +8,7 @@ CP1 needs your explicit sign-off. This pack gives the gate status against the Ph
 
 | # | Criterion | Status | Evidence |
 |---|---|---|---|
-| 1 | Every needed dimension (P2-1) has an entry with value, grade, method, frames and uncertainty | **Not met**: 19 of 56 filled; 37 empty (list in §2) | Register |
+| 1 | Every needed dimension (P2-1) has an entry with value, grade, method, frames and uncertainty | **Not met**: 35 of 56 filled at register rev 3 (was 19); 21 empty. A second round of workers is filling the measurable ones (boom at F, kingpost, spreader, end plate) | Register; P2 report Update 6 |
 | 2 | IF-05 and IF-06 dimensions at grade B or better, or flagged with a design-around | **Met by flagging.** No interface dimension reaches B. Each has a design-around (§3) | Diffs B-P2-05, B-P2-06 |
 | 3 | At least three independent scale references agree within 3 % | **Met.** Phone height in 4255 and in 4258 (via the dolly link), the woman, and the 25 mm counterweight bar agree within 2.7 %. The chairs were rejected (seating floor lower than the jib floor) | Update 4; bar in update 5 |
 | 4 | Balance cross-check (P2-6) within 15 % | **Not testable as written.** The front masses (head, truss) are not measurable from video. Bounded check: counterweight moment 140 to 280 kg·m against about 220 kg·m in front `[assumed]` → consistent | Diff B-P2-07 |

@@ -1,0 +1,36 @@
+{
+ "_note": "Caster worker results (IMG_4258 m0, scale 0.37243 m/u +-4.2 %). Values in mm. Picks: work/measure/picks/IMG_4258_m0_caster.json. Casters are twin-wheel swivel casters with a stem/king-bolt through the frame corner plate; some corners (A, B) carry a black sheet-metal guard with a pentagonal side plate and a brake lever, corner D (bare) shows the wheel faces. Values are measured on caster D (diameter, trail) and caster B (width); all four are assumed identical.",
+ "caster_wheel_dia": {
+  "value": 224,
+  "unit": "mm",
+  "grade": "C",
+  "method": "Ray-to-plane, single view, two views: the front and rear silhouette extremes of the near tyre of bare caster D in a side-on view were intersected with the horizontal plane at axle height (h = D/2, iterated; result changes <2 mm for h 90-125 mm). The horizontal vector between them was projected onto the rolling direction. The rolling direction (axle yaw psi = 108 +-8 deg in the floor frame) comes from the end-on view f00407/f00408, where both treads appear as narrow bands (view azimuth -162 deg, so the sight line lies within ~8 deg of the wheel plane). Results at psi 108: f00467 226 / 216, f00491 235 / 217 (two independent pick sets per view). Mean 224.",
+  "frames": ["IMG_4258_f00467", "IMG_4258_f00491", "IMG_4258_f00407", "IMG_4258_f00408"],
+  "uncertainty": "+-18 mm (pick/edge blur +-10, yaw +-8 deg +-9, scale 4.2 % +-9, root-sum-square)",
+  "clips": ["IMG_4258", "IMG_4253"],
+  "notes": "Measured 224 mm (spread 216-235). [assumed standard] 200 mm (8 in) and 250 mm (10 in) logged, not adopted; 200 mm is 1.3 sigma away, so the true wheel may well be a 200 mm wheel. Cross-checks: (1) IMG_4253 f00023 (clean low side view of the same caster D, phone-only scale) image-ratio of wheel height to stud-top (386-401 mm) and frame-top (362 mm) heights at the same corner gives 205-209 mm; this ratio is biased low because the frame corner is farther from the camera than the tyre contact, so it supports ~205-225. (2) A 5-parameter cylinder-hull fit to tyre/floor silhouette picks in 5 views gave 239-242 mm but with 15-18 px rms: rejected (silhouette assignment ambiguous, fit not converged to a consistent model). (3) A ring boss above the guard of caster A triangulates at 197 mm above the floor (3 views, 5.3 px mean, 18 deg): it is not the axle (likely brake or fork feature), recorded so nobody reuses it as the hub. QUALITY GATES: ray-to-plane method, no triangulation residual; second method (4253 ratio) agrees only to ~7 %. Fails target grade A; the 4.2 % scale alone prevents A. No better view exists in the footage (D-01: no further site access).",
+  "plausibility": "Plausible. Stack check: the frame tube underside is ~288 mm and the stud top 386-401 mm above the floor; a 224 mm wheel leaves ~64 mm for fork crown, swivel race and top plate, typical of heavy twin-wheel casters (200-250 mm twin casters have overall heights of about 245-300 mm). Load: jib + counterweight (60-120 kg) + dolly is roughly 300-500 kg, i.e. 75-125 kg per caster; a 200-250 mm rubber-tyred twin caster is normally rated 200-400 kg. Size against the 75 mm frame tube and 0.36 m frame height looks right in every frame."
+ },
+ "caster_wheel_width": {
+  "value": 115,
+  "unit": "mm",
+  "grade": "C",
+  "method": "Ray-to-plane, end-on view: caster B in IMG_4258 f00001 is seen tread-on (sight line within the wheel planes). The four tread edges (outer left, gap, gap, outer right) were picked on rows y=1900 and y=2000 and intersected with horizontal planes at h = 100-200 mm; positions were projected on the horizontal direction perpendicular to the view azimuth, so the unknown tread-point height moves points mostly along the line of sight and changes the result by only +-5 mm. Row 1900 (h~190): 113; row 2000 (h~120): 116.",
+  "frames": ["IMG_4258_f00001"],
+  "uncertainty": "+-9 mm (height assumption +-5, picks +-3 px = +-2, scale 4.2 % = +-5)",
+  "clips": ["IMG_4258"],
+  "notes": "Overall pair width 115 mm (outer face to outer face). Single tyre ~48-52 mm, gap between tyres ~21 mm (central fork leg plate between them). Cross-check on caster D (different caster, weak): the swivel axis lies 38-56 mm laterally from the near tyre's outer-face centre; if the swivel is centred on the pair this implies W = 76-112 mm. A tread-top ray-plane attempt on caster D f00443 gave 85 mm but the edge points sit at different arc positions and heights: rejected. Only one clean end-on view exists, so grade C is optimistic at the low end.",
+  "plausibility": "Plausible: two ~50 mm tyres with a ~20 mm centre plate is a normal heavy twin-wheel caster layout; width ~0.5 x diameter matches the look of the treads in f00001, f00407 and IMG_4253 f00023."
+ },
+ "caster_swivel_offset": {
+  "value": 22,
+  "unit": "mm",
+  "grade": "D",
+  "method": "Swivel axis = vertical through the caster D king-bolt stud top, triangulated in f00407/f00467/f00491 (3 views, mean residual 3.7 px, max 5.1 px, ray angle 42 deg; stud top 401 mm above floor). Axle plan position = midpoint of the near-tyre front/rear extremes on the axle-height plane (same picks as the diameter). Offset = horizontal stud-to-axle vector projected on the rolling direction (psi 108 +-8 deg). Results: 20, 19, 23, 27 mm for the four pick sets at psi 108; 12-34 mm over psi 100-116.",
+  "frames": ["IMG_4258_f00407", "IMG_4258_f00467", "IMG_4258_f00491"],
+  "uncertainty": "+-12 mm absolute (yaw +-7, axle plan position +-8, stud-vs-swivel-axis coincidence +-5); relative error ~55 %, outside the D band: treat as indicative",
+  "clips": ["IMG_4258"],
+  "notes": "Trail ~22 mm. Lateral offset of the swivel axis from the near tyre outer face 38-56 mm (consistent with a swivel axis centred between the two tyres). Swivel axis position relative to the frame corner: the stud through the corner plate appears coaxial with the swivel race below it (f00491, IMG_4253 f00023, within ~15 mm, not measured); it is ASSUMED to be the caster king bolt, so the swivel axes sit on the corner-stud rectangle 992 x 944 mm. Picks for the stud in f00422/f00443/f00452 were 15-17 px off the 3-view solution and were dropped. The bottom-silhouette point is not under the axle in these steep views (gave 62-84 mm) and was not used.",
+  "plausibility": "Plausible but at the low end: single-wheel heavy casters usually trail 30-60 mm; twin-wheel casters commonly have 20-40 mm because the two tyres already resist shimmy. 22 mm is credible for a twin caster; a value near 40 mm cannot be excluded at this grade. Flag: if the kit's dolly-drive or swivel-lock design depends on trail, keep adjustment in the kit design; there is no further site access (D-01)."
+ }
+}

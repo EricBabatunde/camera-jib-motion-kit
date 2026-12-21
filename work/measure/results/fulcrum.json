@@ -1,0 +1,102 @@
+{
+ "sa2_fulcrum.yoke_plate_t": {
+  "value": 13.0,
+  "unit": "mm",
+  "grade": "C",
+  "method": "IMG_4258 bridge model (0.2909 m/u +-4.2 %). Cheek modelled as a flat plate whose outer face passes through the triangulated hole column (yoke_h1..h3) with horizontal normal at azimuth phi; edge x-positions read from intensity profiles on the h1 and h3 image rows in three views at camera azimuths -110 deg (00985: silhouette against bright background shows inner face + side face), -85 deg (01031: side face nearly frontal, outer face grazing) and -21 deg (01139: outer face frontal, side face as a 10-12 px lit strip). Least squares for phi, t, face width, taper and one x-shift per view (17 observations, 7 unknowns). Leave-one-out t 12.5-13.5 mm.",
+  "frames": [
+   "IMG_4258_f00985",
+   "IMG_4258_f01031",
+   "IMG_4258_f01139"
+  ],
+  "uncertainty": "+-1.2 mm fit (1 sigma), +-0.6 mm scale; total about +-2 mm",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Fit gives phi = -3.1 +-0.9 deg (outer-face normal vs pan-axis->bolt direction), face width 82 +-2.4 mm at the h1 row (independent check of the existing 80 mm). Residuals rms 3.8 px, max 7.5 px. Unexplained per-view shift of 28 px in 00985 (pose or a non-centred hole column); t comes from edge separations within each view, so the shift does not enter t. Near standard 12 mm plate: [assumed standard] logged, not adopted. Solid plate, not a box: the edge face is uniform and 13 mm across in three views.",
+  "plausibility": "Plausible. Two 13 mm steel cheeks x 80 mm carrying a ~150-200 kg boom+counterweight reaction (~1-2 kN per cheek) are very lightly stressed (<5 MPa direct; bending from the 250 mm cantilever above the pan plate stays well under 50 MPa) - typical of a hand-pushed jib yoke, which is stiffness- not strength-sized."
+ },
+ "O17_evidence": "Two-sided yoke (strong evidence). In IMG_4258 bridge views from azimuth -79 to -64 deg (f01040-f01068) and -21 deg (f01139) a second vertical plate is visible beyond the boom underside, with background visible through the gap between the two plates below the boom. The label sticker (label_TL/BR, 25-26 views, 2.3-3.6 px) lies on that second plate on a face whose normal points back toward the near cheek, at -72 mm from the pan axis along the tilt-axis direction, against +90 mm for the near cheek's outer face. Near cheek outer face +90, inner face +77 (t 13 mm); far plate inner face -72: inner gap ~149 mm, centred within ~3 mm of the pan axis, matching the rear boom top-face width 123/153 mm. From the opposite side (f00764-f00877, azimuth 180 to -158) a large round disc and a plate with bolts below it are seen on the -e1 side, consistent with the far cheek carrying the disc. The earlier 'label face 70-145 mm deeper -> box depth >=140 mm' reading in P2_report Update 4 is superseded: it was the far cheek, not the depth of one upright.",
+ "sa2_fulcrum.yoke_plate_h": {
+  "value": 287,
+  "unit": "mm",
+  "grade": "C",
+  "method": "IMG_4258 bridge model. Top: the face top edge on the hole-column centreline, triangulated in f01068 + f01139 (ray angle 41.5 deg, residual 0.5 px) -> 1944.4 mm above floor; single-view ray/outer-face-plane intersections give 1944.9 and 1944.4. Foot: lower end of the visible outer face, where it meets a dark horizontal base block on the pan head, by ray/outer-face-plane intersection in f01068 (1655.8) and f01139 (1659.4-1662.6); two-view triangulation of the foot is not a same-point match (7.8 px) and is not used. Height = 1944.5 - 1658 = 287 mm.",
+  "frames": [
+   "IMG_4258_f01068",
+   "IMG_4258_f01139"
+  ],
+  "uncertainty": "+-4 mm picks, +-12 mm scale (4.2 %); total about +-13 mm",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Top of cheek is 24.5 mm above the tilt-axle bolt (1920). Foot at 1658 is at the pan upper disc (1655-1675) / pan top plate (~1670, grade D); the plate may continue into the base block, so 287 mm is the visible height. Top corners are chamfered/rounded. Supersedes the ~270 mm grade-D note.",
+  "plausibility": "Plausible: a ~290 mm cheek puts the axle ~260 mm above the pan plate, enough for a ~150 mm deep boom to tilt about +-35 deg between two cheeks."
+ },
+ "sa2_fulcrum.blue_box_size": {
+  "value": {
+   "L": 275,
+   "H": 105,
+   "W": null
+  },
+  "unit": "mm",
+  "grade": "D",
+  "method": "IMG_4258 bridge model. Box axis u from two triangulated handle features (handle knob f01139/f01249 1.5-2.0 px, handle screw 2.5-2.9 px, ray angles 44-47 deg; 197 mm apart; handle slope 33.6 deg = parallel to the boom). L: in 46 views (f01040-f01313) the extreme blue-mask pixels along the projected handle direction were back-projected and the closest point on the 3D handle line taken: knob end median -30 mm, screw end median +246 mm -> 276 mm; image-ratio checks along the handle line in f01249 and f01139 give 282 and 260 mm. H (face height across the boom seen from below): silhouette-tangent lines in the box cross-section plane (276 tangents, 46 views, inlier rms 4.2 mm) give a consistent ~100-110 mm envelope; f01249 frontal ratio gives ~110 mm. W (depth normal to the handle face) is not constrained: the views cover only ~100 deg of tangent directions and a rectangle fit collapses to a bound. Worn/chipped corners were avoided by using mask extremes over many views and lines, not corner picks.",
+  "frames": [
+   "IMG_4258_f01040..f01313 (46 views)",
+   "IMG_4258_f01139",
+   "IMG_4258_f01249"
+  ],
+  "uncertainty": "L +-15 mm, H +-10 mm, plus 4.2 % scale",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Box sits on the +e1 (near-cheek) side above the axle: handle features at 1974-2083 mm above floor, 112-120 mm outboard of the pan axis. Blue is also seen from the far side (f00764, f00877) at the same projected place, so the box stands above the boom top and is visible over it; W is probably large (>~100 mm) but unmeasured. Handle line slope 33.6 deg gives a third estimate of the boom tilt in IMG_4258 (see tilt_range). W needs IMG_4259 (top-down along the boom) after its scale is linked.",
+  "plausibility": "Plausible: ~275 x ~105 mm is a common small steel/ABS junction or power-distribution enclosure size (e.g. 280 x 110 class) [assumed standard] logged, not adopted."
+ },
+ "sa2_fulcrum.kingpost_od": {
+  "value": 42.2,
+  "unit": "mm",
+  "grade": "C",
+  "method": "IMG_4258 bridge model. Silhouette-tangent cylinder fit: both tube edges read from intensity profiles at two rows in each of f01139, f01189, f01249, f01283 (tube dark against the bright ceiling); each edge back-projected as a tangent plane; axis (4 dof) + radius by least squares with the constraint that every tangent plane contains the axis direction. 16 residuals, all <1.5 mm. Subsets: {1189,1249,1283} 42.5, {1139,1249,1283} 43.3, {1139,1283} 43.5 mm. Validated by overlaying the fitted cylinder on f01211 (not used in the fit): edges coincide along the full visible length.",
+  "frames": [
+   "IMG_4258_f01139",
+   "IMG_4258_f01189",
+   "IMG_4258_f01249",
+   "IMG_4258_f01283",
+   "check: IMG_4258_f01211"
+  ],
+  "uncertainty": "+-1.3 mm fit spread, +-1.8 mm scale (4.2 %); total about +-2.5 mm",
+  "clips": [
+   "IMG_4258"
+  ],
+  "notes": "Camera 1.08-1.67 m from the axis; max ray angle 45 deg. Kingpost axis is 34-36 deg from vertical, i.e. perpendicular to the boom (boom tilt ~34 deg), rising from just above the blue box on the boom centreline (axis 4-20 mm from the pan-axis plane along the tilt-axis direction). An earlier automatic edge scan gave 33.8 mm but its overlay sat inside the tube (it locked onto a specular band); rejected. Near standard 42.4 mm (1 1/4 in NB / DN32) tube: [assumed standard] logged, not adopted. No second clip yet: IMG_4255 or IMG_4257 views of the kingpost against the ceiling would give the independent check.",
+  "plausibility": "Plausible but slender. A ~42 mm steel tube in compression from the stay tension of a ~10 m boom is credible for a lightweight church jib (stays mainly carry the front truss weight, a few hundred N); its length and the stay forces are not yet measured, so buckling margin is unchecked."
+ },
+ "skeleton.tilt_range": {
+  "value": {
+   "min": 32.5,
+   "max": 35.0
+  },
+  "unit": "deg",
+  "grade": "C",
+  "method": "Observed nose-up boom angles to the floor plane. IMG_4257 m1: 32.5 deg (blue box -> nose tip, 6 views, existing). IMG_4255 m0: ~35 deg (rear arm slope, indicative, existing). IMG_4258 bridge (new): handle on the blue box, two triangulated features 197 mm apart (1.5-2.9 px, ray angles 44-47 deg), slope 33.6 deg; kingpost axis (perpendicular to the boom) 33.9-36.4 deg from vertical over fit subsets -> boom 34-36 deg. IMG_4258 best estimate 34 +-1.5 deg.",
+  "frames": [
+   "IMG_4258_f01139",
+   "IMG_4258_f01249",
+   "IMG_4258_f01189",
+   "IMG_4258_f01283",
+   "IMG_4257_f00287..f00340",
+   "IMG_4255 (indicative)"
+  ],
+  "uncertainty": "+-1.5 deg (4257), +-3 deg (4258, incl. possible floor-normal tilt), 4255 indicative",
+  "clips": [
+   "IMG_4257",
+   "IMG_4255",
+   "IMG_4258"
+  ],
+  "notes": "All filmed clips show the boom parked at essentially one attitude (32.5-36 deg nose-up); the clips differ by less than their uncertainties. This is not a range of use and says nothing about the mechanical limits. IMG_4258 uses two proxies (handle parallel to boom; kingpost perpendicular to boom) - each an assumption, but they agree. 4255 shows a small boom swing during the clip (10-12 px residuals), not quantified. Phone-only clips (4253/54/56/59-62) have no scaled models; angle could still be read from 4261/4254 if linked. Bridge-model vertical may be tilted ~2.5 deg (see pan_axis_offset_evidence); the boom runs mostly along the same horizontal direction as that lean, so the IMG_4258 value carries up to +-2.5 deg extra: 34 +-3 deg.",
+  "plausibility": "Plausible as a parked/rest attitude (counterweight end down on a stop or balanced nose-up). Not usable as the design tilt range: an operator on a 10 m church jib typically uses roughly -30 to +45 deg; the design range must come from the mechanical stops or the user (open item)."
+ },
+ "pan_axis_offset_evidence": "Most likely a transfer error, not a real off-centre head. Local evidence in the bridge model only: (1) Silhouette-tangent circle fits (silhouette_cyl.py, right edges, 73-99 views) at 1590 mm (hub, dia 41, centre 14 mm from the pan axis), 1610 mm (three-lobed crown, dia 107, 23 mm) and 1675 mm (upper disc, 6 mm) all sit within 25 mm of the 1635 mm pan-flange axis: the pan head is concentric with the tripod crown to within ~25 mm, so a 90 mm head offset on the crown is ruled out. (2) The yoke is centred on the pan axis: near-cheek inner face +77 mm, far-cheek inner face -72 mm -> yoke centre +2.5 mm. (3) The bridge model's 'vertical' (floor normal transferred from m0) looks tilted: the yoke hole column (3 holes + axle bolt, 1.4-3.2 px) leans 2.4-2.6 deg from it, and the cheek edges were 2-4 deg off in Update 4. A cheek on a pan head should be vertical. A 2.5-2.7 deg normal error moves a vertical line drawn down from the head (~1.65-1.9 m) by 72-90 mm at the floor - the size of the 93 mm discrepancy. The shared-camera similarity uses 20 frames from one short arc (f706-f931) at the drifting end of m0, which fits a small rotation error. Not verified: the direction of the lean versus the direction of the 93 mm offset (feet-centroid coordinates were not available to me). Remaining alternative: unequal leg splay putting the crown off the feet centroid (tripod worker radii 468-524 mm allow ~30 mm, not 90). Recommendation: re-level the bridge model from its own verticals (cheek column, tripod crown hub, balcony rails) or refit the similarity with the plane constrained; until then treat floor-level positions carried from the bridge model as +-90 mm horizontally. Heights and local sizes in this file are unaffected (cos 2.5 deg = 0.999)."
+}

@@ -263,3 +263,34 @@ Early frames f9 to f65 look down on the counterweight. Pairs with a 0.25 m basel
 - **Phone height:** gives 0.0278 m/u.
 
 IMG_4256 stays **unlinked**. Lesson: before using any rigid link, check the ray angle (> 5°). The 4257 rear-boom triangulations had about 9°, and the 4255 bar end had 19.5°.
+
+## Update 6: dolly, casters, tripod, fulcrum (four workers, register rev 3)
+
+Four measurement workers ran one at a time. An earlier parallel run crashed WSL three times: the journal shows the out-of-memory killer each time, triggered by a full-matrices SVD in `measure.floor_plane` (about 2 GB on 16k points), now `full_matrices=False`. Worker outputs are in `work/measure/results/{dolly,caster,tripod,fulcrum}.json` and were merged with `work/tools/merge_results.py`. Sixteen entries were filled: 35 of 56 in total.
+
+| Key | Value | Grade | Realism check |
+|---|---|---|---|
+| frame_tube_w / _h | 75 / 74 mm | B / C | Normal square dolly tube; underside 288 mm above the floor leaves room for the casters |
+| frame_top_height | 362 mm | C | The stack is in order: tube 362 < corner plates ~370 < stud tops 395–412 |
+| leg_socket_positions | 3 feet, r ≈ 500 mm, ~117° apart | C | Each foot sits on a frame member; the feet centroid is on the dolly centre within 15 mm |
+| caster_wheel_dia | 224 mm | C | Fits under the tube with ~64 mm for fork and swivel; 200 mm standard is 1.3σ away (logged, not adopted) |
+| caster_wheel_width | 115 mm (twin pair) | C | Normal twin caster |
+| caster_swivel_offset | 22 mm | D | Low end of the usual 20–40 mm for twin casters |
+| leg_od_lower / _upper | 38.5 / 47 mm | C / D | Normal for a jib tripod; the upper section may be twin tubes (open) |
+| foot_radius | 505 mm | C | Agrees with the dolly worker's 500 mm (independent picks) |
+| collar_heights | 797–865 mm | C | Lock collars at hip height, reachable by an operator |
+| yoke_plate_t / _h | 13 / 287 mm | C | Two 13 × 80 mm steel cheeks are lightly stressed by this boom |
+| blue_box_size | L 275, H 105, W not measured | D | Small enclosure |
+| kingpost_od | 42.2 mm | C | Slender but credible with stays; buckling margin to check in P4 |
+| tilt_range | 32.5–36° nose-up (parked) | C | One parked attitude, not a range of use. Cross-check: 2.335 m × sin 34° + ~0.2 m bar hang ≈ 1.5 m below F, matching the measured upper bar (1505 mm below F) |
+
+Quality gates. The IMG_4258 m0 model drifts 10–50 px round the orbit, so the workers triangulated on local frame subsets. frame_top_height and leg_socket_positions fail the 4 px gate on full-orbit fits and are graded C on the spread of the subsets. The R2 leg axis fails the gate. None of these reaches its target grade, and the 4.2 % scale uncertainty alone rules out grade A.
+
+Findings:
+1. **O17 answered: two-sided yoke** (strong evidence). Background is visible between the far cheek and the boom underside (f01040–f01068, f01139). The inner faces are 77 and 72 mm from the pan axis, so the gap is about 149 mm, centred within 3 mm. This matches the 123–153 mm boom. The earlier "box depth ≥140 mm" reading was the far cheek.
+2. **Pan axis about 93 mm from the feet centroid at floor level.** This is most likely a transfer error: the bridge-model vertical tilts about 2.5° (the yoke hole column leans 2.4–2.6°, and 2.5° over 1.9 m ≈ 83 mm). The head is concentric with the crown within 25 mm. The bridge floor normal must be re-levelled before positions near the floor are trusted.
+3. **Leg lean does not close.** Fits give 18–22°, against 13.8° from feet and crown geometry (fit uncertainty about ±4°).
+4. **Stud spacing.** Multi-view triangulation gives 908/935 × 985/977 mm, 1–4 % below rev 2 (944 × 992). This is within the scale band, so rev 2 is kept and flagged.
+5. **Upper tripod leg: one tube or two.** Cannot be resolved at video resolution.
+
+Still owed a second-clip check: frame_top_height, leg sockets, casters, kingpost_od, blue box W (IMG_4259 once linked).
