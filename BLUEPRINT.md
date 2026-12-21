@@ -1,6 +1,6 @@
 # Camera Jib Motion Kit Blueprint - System Architecture
 
-**Revision:** 1.1 | 2026-12-21 | **Status:** Phase 0 passed; Phase 1 in progress
+**Revision:** 1.1 | 2026-12-21 | **Status:** Phases 0 and 1 passed; Phase 2 next (CP1 at its end)
 **Binding reference** for all CAD, measurement, simulation, electronics, firmware, software and test work on the project. Part I is the baseline and changes only through diffs. Part II is the living state.
 **Custom instructions last reviewed at revision:** 1.0 (the custom instructions live in `CLAUDE.md` in the project root)
 **Primary domain:** general mechatronics. **Attached domains:** mechanical (reverse-engineered CAD and retrofit hardware), simulation (SolidWorks Motion, load sizing), robotics (closed-loop motion control), embedded/firmware, software/service (network control), PCB (only if a custom board is needed).
@@ -409,7 +409,7 @@ Power: each axis is ≈ 100 N·m × 0.2 rad/s ≈ 20 W mechanical at peak, so dr
 | Phase | Name | Goal | Gate | Package | State |
 |---|---|---|---|---|---|
 | 0 | Environment and repository | Tools installed and smoke-tested; git repo; GitHub remote | G0 | `docs/P0_package.md` | Passed (2026-12-21) |
-| 1 | Footage processing and identification | Frames, proxies, contact sheets; brand/model hunt | G1 | `docs/P1_package.md` | Not started |
+| 1 | Footage processing and identification | Frames, proxies, contact sheets; brand/model hunt | G1 | `docs/P1_package.md` | Passed (2026-12-21, with deviation) |
 | 2 | Dimension register (video metrology) | Graded `dimensions.yaml` | **CP1** | `docs/P2_package.md` | Not started |
 | 3 | Skeleton, kinematics, load sizing, control architecture | Layout, mass/inertia estimate, drive choice, control decisions | **CP2** | `docs/P3_package.md` | Not started |
 | 4 | CAD of the existing jib (SA1 to SA5) | Verified STEP parts and sub-assemblies | G4 | `docs/P4_package.md` | Not started |
@@ -1007,6 +1007,7 @@ Ordering logic:
 | B-P0-04 | §10 F-05 | Optional site measurement | Not needed (unavailable) | User cannot get anyone to measure | No | Applied |
 | B-P0-05 | L3 D-17 | Private GitHub remote (default) | Public GitHub remote (decided) | User chose public | No | Applied |
 | B-P0-06 | §10 F-10; L4 O8 | `gh` missing | `gh` 2.108.0 installed; auth pending | User approved install | No | Applied |
+| B-P1-01 | §8.1 SA3 Boom row; §5.1 SA3 | "Lighter labelled front sections" | "Front sections are a light-coloured (aluminium-look) lattice truss; rear and fulcrum are grey faceted box sections" `[measured: video, grade C]` | P1-5 observation (IMG_4257 f00420 to f00535) | No | Proposed |
 
 ### L3. Decision register
 
@@ -1038,7 +1039,7 @@ Ordering logic:
 |---|---|---|---|---|---|
 | O1 | **BLOCKER**: IF-05 pan-drive interface geometry (clamp band on the rotating pan part) is unknown | Design around a clamp band with ±10 mm adjustment | 2 (measure), 5 (design) | | Open |
 | O2 | **BLOCKER**: IF-06 tilt-sector interface (boom section, hole pattern at the fulcrum) is unknown | Saddle clamp if the holes are not usable | 2, 5 | | Open |
-| O3 | Jib and head make/model | Unknown; estimate from the video | 1 | | Open |
+| O3 | Jib and head make/model | Unknown; estimate from the video | 1 | Not identified in P1-5: the lettering is unreadable at 4K (`work/measure/identification.md`) | Deferred (trigger: any new evidence of make/model) |
 | O4 | Head + camera mass | 10 kg `[assumed]` | 2, 3 | | Open |
 | O5 | Counterweight mass and position | 50 kg at 1.5 m `[assumed]` | 2 | | Open |
 | O6 | Pan and tilt ranges and speeds used | ±170°, θ from −30° to +45° `[assumed]` | 2, 3 | | Open |
@@ -1083,6 +1084,12 @@ Ordering logic:
 | P0-3 | 2026-12-21 | Passed | `~/.venvs/photo`: opencv-python-headless 5.1.0, pycolmap 4.2.1, numpy 2.5.5, scipy 1.18.1, PyYAML, matplotlib `[docs: pip]`; ffmpeg 6.1.1-3ubuntu5 | None |
 | P0-4 | 2026-12-21 | Passed | CadQuery 2.8.0 XCAF export: FILE_SCHEMA AUTOMOTIVE_DESIGN (AP214), 1 valid solid, product name kept, bbox 40×30×10 mm | None |
 | G0 | 2026-12-21 | Passed | P0-1 to P0-4 | Strictness profile (D-16/O13) still awaiting user confirmation |
+| P1-1 | 2026-12-21 | Passed | 10 proxies in `work/proxies/` (1080p H.264, 96 MB) | None |
+| P1-2 | 2026-12-21 | Passed | 407 SfM frames, full-res 2160×3840 upright, sharpest per 12-frame window (`work/tools/extract_frames.py`, `work/frames/index.csv`, 367 MB, gitignored). IMG_4262 sharpness median 101 against 393 to 681 for the others `[measured]` | None |
+| P1-3 | 2026-12-21 | Deferred to Phase 2 | Close-up ranges identified in the clip map | Detail frames are extracted on demand per measurement, not in bulk |
+| P1-4 | 2026-12-21 | Passed | `work/measure/clip_map.md` | Jib-static status confirmed in Phase 2 |
+| P1-5 | 2026-12-21 | Passed (negative) | `work/measure/identification.md`: make/model not identified; front sections found to be lattice truss | O3 deferred |
+| G1 | 2026-12-21 | Passed | P1-1, P1-2, P1-4, P1-5 | P1-3 deferred (see above) |
 
 ### L7. Change-impact matrix
 
