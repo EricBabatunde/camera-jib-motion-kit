@@ -34,3 +34,37 @@ To go through with the user, one topic at a time:
 6. **Mechanisms**: belt stages, pulleys, bearings, tilt sector, pan ring, tensioners and quick release, guards.
 7. **Cabling and enclosure**: pan cable loop, strain relief, mounting.
 8. **Cost roll-up** against US$1,500 (O16).
+
+## 4. Topic 1: Power (decided 2026-12-22)
+
+**User decision:** mains only (O18 closed). One enclosed, certified 24 V mains supply. The 12 V drive-logic supply (H-3) and the 5 V for the host and MCU are **DC-DC step-down converters tapped from the 24 V output before the E-stop contactor** (the user's proposal). The E-stop still removes motor power while the drives, MCU and host stay alive and keep reporting. A mains failure removes everything at once and behaves like an E-stop (phase-short braking, D-12).
+
+```
+mains --[RCD, fuse, qualified electrician (O11)]--> 24 V PSU (enclosed, certified)
+                                                        |
+                                    +-------------------+--------------------+
+                                    | logic tap (before contactor)           | motor bus
+                                    |                                         |
+                        fuse -> buck 24->12 V -> S1 "12V in" x2       E-stop contactor (NO)
+                        fuse -> buck 24->5 V  -> host, MCU, encoders          |
+                                                              +---------------+---------------+
+                                                         fuse -> S1 pan DC+          fuse -> S1 tilt DC+
+                                                              (+ own brake resistor)  (+ own brake resistor)
+```
+
+Converter requirements: input rated ≥ 40 V (the bus can rise towards the 36 V over-voltage trip during braking); 12 V output regulated within the S1's **10–14 V hard limit, with inrush and over-voltage protection** `[datasheet: S1 notes]`; common DC− reference (the S1 12 V input is referenced to DC−).
+
+**Load budget** `[calculated; motor data: ODrive motors page, D6374 R = 39 mΩ phase-neutral, Kt 0.055 N·m/A]`. Copper loss $P_{cu} = \tfrac{3}{2} I_q^2 R$:
+
+| Case | Tilt motor | Pan motor | Bus power, both |
+|---|---|---|---|
+| Real peak (no margin), 2 s accel | 2.79 N·m → 51 A → 152 W copper + 49 W shaft ≈ 200 W | ≈ 150 W | ≈ 350 W (15 A) |
+| Design peak (×1.4) | 3.91 N·m → 71 A → 295 W + 69 W ≈ 365 W | ≈ 280 W | ≈ 650 W (27 A) |
+| Continuous (hold at the hand bound) | 1.26 N·m → 23 A → 31 W | < 5 W | ≈ 35 W |
+| Logic (host ≤ 25 W `[docs: Raspberry Pi 5, verify]`, MCU, 2 × S1 logic, encoders) | | | ≈ 35 W `[assumed]` |
+
+**Proposed:** a 24 V, ≈ 600 W enclosed supply `[assumed; model chosen in Phase 8]`, with the S1 bus-current limits (`I_bus_soft_max`, the "active power limit") set so the two drives together cannot exceed it. The design peak is a 2 s event.
+
+New finding **H-7:** the tilt drive's continuous phase current (≈ 23 A) is above the S1's **20 A free-air** rating; the 40 A rating needs the **heat-spreader plate** `[datasheet: S1 operating motor current table]`. The S1 must be bolted to an aluminium plate.
+
+New finding **H-8:** the D6374 has a built-in **NTC 10 k, B 3435** thermistor `[docs: ODrive motors page]`; wire it to the S1 THERMISTOR input for motor over-temperature limiting.
