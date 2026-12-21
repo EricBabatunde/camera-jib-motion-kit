@@ -131,6 +131,21 @@ skeleton:
       ~25 kg (head + truss share) at ~6-9 m is roughly 1.5-2 kN, fine for doubled ~5 mm rope, and a 1 m length of 42 mm tube
       in compression has a large buckling margin. Head block at ~2.8 m above the floor is reachable from a step ladder for
       rigging.'
+  kingpost_foot_s:
+    desc: Kingpost foot position along the boom forward of F (s), on the boom top
+    value: 189
+    unit: mm
+    grade: C
+    target_grade: C
+    method: 'IMG_4258 bridge model (upper worker, work/measure/results/upper.json, kingpost_height entry): kingpost 3D axis
+      intersected with the boom top; foot 189 mm forward of F, 7 mm off the boom centreline. Scale 0.2909 m/u +-4.2 %.'
+    frames:
+    - IMG_4258 bridge views (see upper.json)
+    uncertainty: +-20 mm
+    clips:
+    - IMG_4258
+    notes: Added in Phase 3 (P3-1) from an existing Phase 2 measurement that was only in the notes, so that skeleton.py can
+      read it. The spreader clamp (spreader_from_F 225) bears on its front.
   spreader_from_F:
     desc: Lateral spreader bar distance along boom from F
     value: 225

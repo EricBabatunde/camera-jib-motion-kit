@@ -142,6 +142,8 @@ Also read:
 | B-P3-02 | L3 D-08 reason | "Zero backlash, quiet, uses existing holes" | "Zero backlash, quiet; the sector clamps on (no usable holes at F, A-08 refuted)" | Phase 2 finding | No | Pending |
 | B-P3-03 | Phase 3 P3-2 | "tilt range and pan range from the footage (O6)" | "tilt and pan ranges from the operator's account (C1); the footage shows only the parked pose (32.5–36° nose-up)" | The footage cannot supply a range | No | Pending |
 
+| B-P3-04 | L4 O6 default; operating range | θ from −30° to +45° `[assumed]` | Geometric envelope **−9.0° to +38.4°** `[calculated: skeleton.py]`: at −9.0° the 510 mm head touches the floor; at +38.4° the lower counterweight plates (Ø310) touch the floor. Operating soft limits to be chosen by the user inside this envelope | C1 confirmed the impossible default: at −30° the nose would be 2.8 m below the floor (my recommendation was not checked against the geometry) | No | Pending (user to choose soft limits) |
+
 The agent adds rows as the phase uncovers conflicts.
 
 ## 8. Results
@@ -151,9 +153,9 @@ The agent adds rows as the phase uncovers conflicts.
 | Check | Result |
 |---|---|
 | C1 ranges and speeds | User (2026-12-21): tilt θ −30° to +45° and pan ±170°, nose speed ≤ 1 m/s; the defaults confirmed by the operator `[assumed: operator account]` |
-| C2 tilt-axis disc / lock | Pending: the user asked to see the part (IMG_4258 f00764 crop shown) |
+| C2 tilt-axis disc / lock | User (2026-12-21), after seeing the IMG_4258 f00764 crop: treat the ~150 mm disc as a **tilt lock** `[assumed: user judgement from video]`. The kit must clear it and leave it usable |
 | C3 head and camera mass | User (2026-12-21): unknown; size for 10 kg with a 6 to 15 kg sensitivity band `[assumed]` |
-| C4 budget | |
+| C4 budget | User (2026-12-21): **1,500** for the drive hardware of both axes (currency taken as US$, as proposed `[assumed]`) |
 | 1 Skeleton traceable | |
 | 2 Sizing report | |
 | 3 Torque margin | |

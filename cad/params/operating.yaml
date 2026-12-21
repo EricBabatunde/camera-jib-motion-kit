@@ -1,0 +1,8 @@
+_meta:
+  description: Operating envelope and motion targets for Phase 3 sizing. These are not jib dimensions (those live only in dimensions.yaml).
+  source: docs/P3_package.md section 8 (carry-in C1, user 2026-12-21) and BLUEPRINT.md section 5.5
+tilt_min_deg: {value: -30, tag: "[assumed: operator account, C1]"}
+tilt_max_deg: {value: 45, tag: "[assumed: operator account, C1]"}
+pan_half_range_deg: {value: 170, tag: "[assumed: operator account, C1; D-13 default]"}
+tip_speed_m_s: {value: 1.0, tag: "[assumed: operator account, C1; section 5.5]"}
+tip_accel_m_s2: {value: 0.5, tag: "[assumed] section 5.5"}
