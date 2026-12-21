@@ -1,6 +1,6 @@
 # Camera Jib Motion Kit Blueprint - System Architecture
 
-**Revision:** 1.1 | 2026-12-21 | **Status:** Phase 0 in progress (P0-1 passed)
+**Revision:** 1.1 | 2026-12-21 | **Status:** Phase 0 passed; Phase 1 in progress
 **Binding reference** for all CAD, measurement, simulation, electronics, firmware, software and test work on the project. Part I is the baseline and changes only through diffs. Part II is the living state.
 **Custom instructions last reviewed at revision:** 1.0 (the custom instructions live in `CLAUDE.md` in the project root)
 **Primary domain:** general mechatronics. **Attached domains:** mechanical (reverse-engineered CAD and retrofit hardware), simulation (SolidWorks Motion, load sizing), robotics (closed-loop motion control), embedded/firmware, software/service (network control), PCB (only if a custom board is needed).
@@ -408,7 +408,7 @@ Power: each axis is ≈ 100 N·m × 0.2 rad/s ≈ 20 W mechanical at peak, so dr
 
 | Phase | Name | Goal | Gate | Package | State |
 |---|---|---|---|---|---|
-| 0 | Environment and repository | Tools installed and smoke-tested; git repo; GitHub remote | G0 | `docs/P0_package.md` | Not started |
+| 0 | Environment and repository | Tools installed and smoke-tested; git repo; GitHub remote | G0 | `docs/P0_package.md` | Passed (2026-12-21) |
 | 1 | Footage processing and identification | Frames, proxies, contact sheets; brand/model hunt | G1 | `docs/P1_package.md` | Not started |
 | 2 | Dimension register (video metrology) | Graded `dimensions.yaml` | **CP1** | `docs/P2_package.md` | Not started |
 | 3 | Skeleton, kinematics, load sizing, control architecture | Layout, mass/inertia estimate, drive choice, control decisions | **CP2** | `docs/P3_package.md` | Not started |
@@ -1080,6 +1080,9 @@ Ordering logic:
 |---|---|---|---|---|
 | P0-1 | 2026-12-21 | Passed | Commit c220b7c; `git check-ignore` confirms the videos are ignored | None |
 | P0-2 | 2026-12-21 | Passed | Public remote https://github.com/EricBabatunde/camera-jib-motion-kit, `main` tracking `origin/main` | Commits keep the user's normal email (user choice) |
+| P0-3 | 2026-12-21 | Passed | `~/.venvs/photo`: opencv-python-headless 5.1.0, pycolmap 4.2.1, numpy 2.5.5, scipy 1.18.1, PyYAML, matplotlib `[docs: pip]`; ffmpeg 6.1.1-3ubuntu5 | None |
+| P0-4 | 2026-12-21 | Passed | CadQuery 2.8.0 XCAF export: FILE_SCHEMA AUTOMOTIVE_DESIGN (AP214), 1 valid solid, product name kept, bbox 40×30×10 mm | None |
+| G0 | 2026-12-21 | Passed | P0-1 to P0-4 | Strictness profile (D-16/O13) still awaiting user confirmation |
 
 ### L7. Change-impact matrix
 
