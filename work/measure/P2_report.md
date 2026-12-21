@@ -138,3 +138,73 @@ The four "short" people in 4257 (1.40 m at this scale) suggest they stood on a f
 | L_r (bar → blue box) | 2320 mm | D |
 | Dolly caster spacing | 1060 × 1060 mm | C |
 | Counterweight bar length | 790 mm | D |
+
+## Update 4: fulcrum close-ups, a bridge model, and a joint 4255/4258 scale
+
+### Bridge model (IMG_4258 f706 to f1313)
+COLMAP split IMG_4258 at the fulcrum close-ups (m0 to f931, m1 from f1031), so m1 had no floor and no scale. I extracted 54 extra frames across the two gaps (every 3rd frame from f933 to f1039, every 2nd from f1042 to f1088) into `work/frames/IMG_4258/bridge/` and reconstructed f706 to f1313 as one model: **106/106 frames, 7,776 points, 1.31 px** (`sfm_clip.py --set bridge`).
+- The model's own RANSAC plane is not the floor (85° off), so the floor plane and scale come from m0 by a similarity fit on 20 shared camera centres (residual < 0.02 u). These are stored in `work/measure/planes.json`.
+- The camera height stays at 1.5 to 1.75 m through the close-ups (joint scale), with no drift.
+
+### Fulcrum (bridge model, joint scale)
+| Feature | Result | Evidence |
+|---|---|---|
+| Yoke cheek top bolt (taken as the tilt axle) | **1920 mm** above floor | 14 views, 3.2 px |
+| Cheek front face width | **80 mm** | Edge lines in 2 views → 3D lines, vertical within 2 to 4° |
+| Hole column on the cheek centreline | 3 holes, pitch **52.3 mm** (52.8 / 51.9), 65.5 mm below the top bolt, ~6.5 mm dia | 16 to 22 views, 1.4 to 2.0 px |
+| Cheek section | Box or channel; the label face sits 70 to 145 mm deeper → depth ≳ 140 mm | Grade D |
+| Pan-head top plate (front-right corner) | 1670 mm | 3 views, 3.7 px, grade D |
+| Tripod crown leg-hinge bolt | 1586 mm | 3 views, 4.2 px, grade D |
+| Top bolt head | ~19 mm across (M12 class) | Grade D |
+
+Reading: the stationary yoke is a vertical box-section upright on the pan head. The tilt axle passes through its top, about 250 mm above the pan-head top plate. The hole column is an existing set of holes on a part that **pans but does not tilt**, so it is a candidate mount for the tilt motor bracket (IF-06). The pan body between about 1.60 and 1.67 m is the candidate IF-05 band. Its diameter is still unmeasured, because the underside views are too dark to pick corners.
+
+Not resolved: the blue-box corners in the close-ups are worn and chipped (picks disagree by 12 to 48 px). They are recorded only as roughly at or above the axle.
+
+### Scale conflict found and resolved: the dolly link
+The rigid dolly frame appears in both 4255 and 4258. Its corner-stud tops were measured in each model by intersecting rays with the plane of the stud tops (h = 0.42 m). Triangulation was ill-conditioned here (ray angles 0.8 to 2.3°, because the camera moved along the line of sight).
+- **4255 (f00531):** 938 × 983 mm at the old scale, corner 93.8°.
+- **4258 (f00001), all four studs:** 1027/1049 × 1102/1079 mm at the old scale.
+- The ratio is the same for the short and the long sides (2.0565 vs 2.0514 u55/u58). So the two old scales disagreed by **~10 %**.
+
+Fusing both clips through the link gives these per-reference scales (m/u55):
+- phone in 4255: 0.1800
+- phone in 4258: 0.1848
+- woman: 0.1798
+
+They agree. The 4258 chair is the odd one out: at the joint scale its cushion reads **0.41 m**. A chair standing about 0.25 m below the jib floor reads short by H/(H+δ) ≈ 0.87 in a single-view measurement, which matches what the 4257 people showed. The chairs are therefore **excluded** as a reference.
+
+| Model | Old m/u | New m/u | ±1σ |
+|---|---|---|---|
+| IMG_4255 m0 | 0.1799 | **0.1813** | 3.7 % |
+| IMG_4258 m0 | 0.4093 | **0.3724** | 4.2 % |
+| IMG_4258 bridge | n/a | **0.2909** | 4.2 % |
+| IMG_4257 m1 | 1.2149 | unchanged (<0.5 % via the box chain) | 5.1 % |
+
+Consequences:
+- Every 4258-derived length falls by 9 %.
+- The dolly stud spacing is now **944 × 992 mm** (both clips agree within 2 mm). It was 1060 mm (caster spacing) at the old scale.
+- F_height becomes **1920 mm**. The old 1840 mm proxy (blue box in 4255) is now 1855 mm, which fits a box mounted just below the axle at a 33 to 35° tilt.
+- L_f is unchanged, so the inertia flag for CP1 still stands (~2,200 kg·m²).
+
+### dimensions.yaml revision 2
+| Key | Value | Grade |
+|---|---|---|
+| F_height (tilt axle) | 1920 mm | C |
+| L_f | 9720 mm | C |
+| L_r | 2340 mm | D |
+| Dolly stud spacing | 992 × 944 mm | C |
+| Tripod crown (hinge bolt) | 1586 mm | D |
+| Pan-head top plate | 1670 mm | D |
+| Yoke cheek face width | 80 mm | C |
+| Yoke hole column | 3 × Ø~6.5, pitch 52.3, 65.5 below the axle bolt | C |
+| Counterweight bar length | 796 mm | D |
+
+### Still open in Phase 2
+- Pan-head diameter (IF-05).
+- Yoke inner gap and boom width at F.
+- Kingpost.
+- Boom section and hole pitch.
+- Counterweight plates and balance check (P2-6).
+- Redo L_r with good correspondences.
+- Cross-link the phone-only clips.

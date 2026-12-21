@@ -4,7 +4,7 @@ One SIMPLE_RADIAL camera per clip (A-01), SIFT on images downscaled to
 MAX_SIZE px (RAM limit, R12), sequential matching (video order), incremental
 mapping. Writes work/colmap/<clip>/{database.db, sparse/<k>/, summary.json}.
 
-Usage: ~/.venvs/photo/bin/python -I work/tools/sfm_clip.py IMG_4258 [--max-size 2000]
+Usage: ~/.venvs/photo/bin/python -I work/tools/sfm_clip.py IMG_4258 [--max-size 2000] [--set bridge]
 """
 from __future__ import annotations
 
@@ -19,9 +19,11 @@ import pycolmap
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def run(clip: str, max_size: int, overlap: int, threads: int = 6) -> dict:
-    images = ROOT / "work" / "frames" / clip / "sfm"
-    out = ROOT / "work" / "colmap" / clip
+def run(clip: str, max_size: int, overlap: int, threads: int = 6, frame_set: str = "sfm") -> dict:
+    """frame_set: sub-folder of work/frames/<clip>/; a set other than "sfm" writes to
+    work/colmap/<clip>_<set>/ (e.g. "bridge": extra frames that join two models)."""
+    images = ROOT / "work" / "frames" / clip / frame_set
+    out = ROOT / "work" / "colmap" / (clip if frame_set == "sfm" else f"{clip}_{frame_set}")
     if out.exists():
         shutil.rmtree(out)
     (out / "sparse").mkdir(parents=True)
@@ -60,7 +62,7 @@ def run(clip: str, max_size: int, overlap: int, threads: int = 6) -> dict:
                        "params": [round(float(x), 5) for x in cam.params]},
             "images": sorted(img.name for img in rec.images.values()),
         })
-    summary = {"clip": clip, "frames": n_images, "max_image_size": max_size,
+    summary = {"clip": clip, "frame_set": frame_set, "frames": n_images, "max_image_size": max_size,
                "overlap": overlap, "models": models}
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
     return summary
@@ -72,8 +74,9 @@ if __name__ == "__main__":
     ap.add_argument("--max-size", type=int, default=2000)
     ap.add_argument("--overlap", type=int, default=15)
     ap.add_argument("--threads", type=int, default=6)
+    ap.add_argument("--set", default="sfm", help="frame sub-folder (default sfm)")
     a = ap.parse_args()
-    s = run(a.clip, a.max_size, a.overlap, a.threads)
+    s = run(a.clip, a.max_size, a.overlap, a.threads, a.set)
     print(f"{s['clip']}: {s['frames']} frames, {len(s['models'])} model(s)")
     for m in s["models"]:
         print(f"  model {m['model']}: {m['registered']} registered, {m['points3D']} pts, "

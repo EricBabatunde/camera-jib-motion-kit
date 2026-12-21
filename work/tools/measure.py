@@ -24,8 +24,11 @@ SCRATCH = Path("/tmp/claude-1000/s/545964254303/scratchpad")
 
 
 def frame_path(clip: str, frame: str) -> Path:
-    name = frame if frame.endswith(".jpg") else f"{clip}_f{int(frame):05d}.jpg"
-    return ROOT / "work" / "frames" / clip / "sfm" / name
+    """clip may name a frame set, e.g. IMG_4258_bridge -> work/frames/IMG_4258/bridge/."""
+    base, _, fset = clip.partition("_bridge")
+    folder = "bridge" if _ else "sfm"
+    name = frame if frame.endswith(".jpg") else f"{base}_f{int(frame):05d}.jpg"
+    return ROOT / "work" / "frames" / base / folder / name
 
 
 def load_rec(clip: str, model: int) -> pycolmap.Reconstruction:

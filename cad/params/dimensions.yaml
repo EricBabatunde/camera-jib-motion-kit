@@ -2,24 +2,28 @@ _meta:
   description: "Single source of jib dimensions (BLUEPRINT.md \xA73.7). Fill only through Phase 2 or approved diffs."
   frames: "W: Z up, X toward camera at pan 0, origin on floor under pan axis (\xA73.2)"
   grades: "A \xB12%, B \xB15%, C \xB110%, D \xB120% (\xA73.4)"
-  revision: 1
+  revision: 2
 skeleton:
   F_height:
     desc: Floor to fulcrum point F (tilt axis on pan axis)
-    value: 1840
+    value: 1920
     unit: mm
     grade: C
     target_grade: B
-    method: "Blue-box front-face lower corner, 26-view triangulation in IMG_4255 m0 (1.5 px), x scale 0.180 m/u (\xB14.4 %).\
-      \ Proxy for F: pivot offset from box still to measure"
+    method: 'Yoke cheek top bolt (probable tilt axle end), 2 manual + 12 tracked views, 3.2 px mean, height above the transferred
+      floor plane. IMG_4258 bridge model (106 frames f706-f1313 joining m0 and m1); floor plane and scale transferred from
+      IMG_4258 m0 by a similarity on 20 shared camera centres (residual <0.02 u). Joint scale (rev 2): IMG_4255 0.1813 m/u
+      (+-3.7 %, phone in 4255 and 4258 + woman) and IMG_4258 0.3724 m/u (+-4.2 %) tied by the dolly corner studs (work/tools/fuse_link.py);
+      bridge model 0.2909 m/u.'
     frames:
-    - IMG_4255_f00448 + 25 tracked
-    uncertainty: "\xB1120 mm"
+    - IMG_4258_f01092
+    - IMG_4258_f01139
+    - + 12 tracked (bridge model)
+    uncertainty: +-85 mm (scale 4.2 %; pick <2 mm) + identification risk
     clips:
     - IMG_4258
-    - IMG_4255
-    notes: Blue box sits on the boom top at the fulcrum; the true tilt axis is lower by the boom half-height + yoke offset
-      (to measure in 4258 m1)
+    notes: 'Supersedes 1840 mm (rev 1: blue-box lower corner in IMG_4255, a proxy; 1855 mm at the joint scale). Bolt centred
+      on the cheek face ~20 mm below its top; taken as the tilt axle. Confirm at CP1 (far cheek not seen).'
   L_f:
     desc: F to remote-head mounting axis (front arm)
     value: 9720
@@ -35,14 +39,17 @@ skeleton:
     - IMG_4257
     - IMG_4254
     notes: "Measured from the blue box (fulcrum proxy) to the truss nose tip, not to the head axis. Boom at 32.5\xB0 nose-up\
-      \ when filmed; horizontal 8.2 m, nose 7.2 m above the floor"
+      \ when filmed; horizontal 8.2 m, nose 7.2 m above the floor. Rev 2: the 4255 scale moved +0.8 % (joint scale); the 4257\
+      \ blue-box chain moves <0.5 %, value kept."
   L_r:
     desc: F to counterweight bar axis (rear arm)
-    value: 2320
+    value: 2340
     unit: mm
     grade: D
     target_grade: B
-    method: "Upper counterweight bar centre \u2192 blue box in IMG_4255 m0, x 0.180 m/u"
+    method: 'Upper counterweight bar centre -> blue box in IMG_4255 m0. Joint scale (rev 2): IMG_4255 0.1813 m/u (+-3.7 %,
+      phone in 4255 and 4258 + woman) and IMG_4258 0.3724 m/u (+-4.2 %) tied by the dolly corner studs (work/tools/fuse_link.py);
+      bridge model 0.2909 m/u.'
     frames:
     - IMG_4255_f00060
     - IMG_4255_f00152
@@ -148,34 +155,42 @@ skeleton:
 sa1_dolly:
   frame_length:
     desc: Dolly frame outer length
-    value: 1060
+    value: 992
     unit: mm
     grade: C
     target_grade: A
-    method: Caster footprint centre spacing on the floor orthomosaic (2.6 u) and king-bolt A-B triangulation (2.51 u), IMG_4258
-      m0, x 0.409 m/u
+    method: 'Corner-stud (king-bolt) top spacing, long side: single-view ray to the stud-top plane (h 0.42 m) in IMG_4258
+      f00001 (all four studs) and IMG_4255 f00531 (three studs, 93.8 deg corner); the two clips agree within 2 mm after the
+      joint scale. Joint scale (rev 2): IMG_4255 0.1813 m/u (+-3.7 %, phone in 4255 and 4258 + woman) and IMG_4258 0.3724
+      m/u (+-4.2 %) tied by the dolly corner studs (work/tools/fuse_link.py); bridge model 0.2909 m/u.'
     frames:
-    - IMG_4258 m0 mosaic
     - IMG_4258_f00001
-    - IMG_4258_f00131
-    uncertainty: "\xB180 mm"
+    - IMG_4255_f00531
+    uncertainty: +-45 mm (scale 4.2 %)
     clips:
     - IMG_4258
-    - IMG_4253
-    notes: "Caster centre-to-centre, not the frame outer size. Square dolly (2.6 \xD7 2.6 to 2.8 u)"
+    - IMG_4255
+    notes: Stud centre-to-centre, not the frame outer size. Rev 1 had 1060 (caster spacing at the old 4258 scale = 965 at
+      the joint scale). Triangulating the studs in 4255 failed (0.8-2.3 deg ray angles).
   frame_width:
     desc: Dolly frame outer width
-    value: 1060
+    value: 944
     unit: mm
     grade: C
     target_grade: A
-    method: As frame_length (square)
+    method: 'Corner-stud (king-bolt) top spacing, short side: single-view ray to the stud-top plane (h 0.42 m) in IMG_4258
+      f00001 (all four studs) and IMG_4255 f00531 (three studs, 93.8 deg corner); the two clips agree within 2 mm after the
+      joint scale. Joint scale (rev 2): IMG_4255 0.1813 m/u (+-3.7 %, phone in 4255 and 4258 + woman) and IMG_4258 0.3724
+      m/u (+-4.2 %) tied by the dolly corner studs (work/tools/fuse_link.py); bridge model 0.2909 m/u.'
     frames:
-    - IMG_4258 m0 mosaic
-    uncertainty: "\xB1100 mm"
+    - IMG_4258_f00001
+    - IMG_4255_f00531
+    uncertainty: +-45 mm (scale 4.2 %)
     clips:
     - IMG_4258
-    notes: Caster centre-to-centre
+    - IMG_4255
+    notes: Stud centre-to-centre, not the frame outer size. Rev 1 had 1060 (caster spacing at the old 4258 scale = 965 at
+      the joint scale). Triangulating the studs in 4255 failed (0.8-2.3 deg ray angles).
   frame_tube_w:
     desc: Frame tube section width
     value: null
@@ -292,16 +307,22 @@ sa1_tripod:
     notes: null
   crown_height:
     desc: Floor to tripod crown top
-    value: null
+    value: 1586
     unit: mm
-    grade: null
+    grade: D
     target_grade: A
-    method: null
-    frames: []
-    uncertainty: null
+    method: 'Brass leg-hinge bolt on the crown, 2 manual + 1 tracked view (f00960, f00984), 4.2 px. IMG_4258 bridge model
+      (106 frames f706-f1313 joining m0 and m1); floor plane and scale transferred from IMG_4258 m0 by a similarity on 20
+      shared camera centres (residual <0.02 u). Joint scale (rev 2): IMG_4255 0.1813 m/u (+-3.7 %, phone in 4255 and 4258
+      + woman) and IMG_4258 0.3724 m/u (+-4.2 %) tied by the dolly corner studs (work/tools/fuse_link.py); bridge model 0.2909
+      m/u.'
+    frames:
+    - IMG_4258_f00960
+    - IMG_4258_f00984
+    uncertainty: +-70 mm
     clips:
     - IMG_4258
-    notes: null
+    notes: Value is the hinge-bolt centre; crown top is slightly higher.
   foot_radius:
     desc: Foot pivot radius from tripod axis
     value: null
@@ -353,16 +374,23 @@ sa2_fulcrum:
     notes: null
   pan_rot_band_height:
     desc: 'IF-05: clampable band height and position'
-    value: null
+    value: 1670
     unit: mm
-    grade: null
+    grade: D
     target_grade: B
-    method: null
-    frames: []
-    uncertainty: null
+    method: 'Pan-head top plate front-right corner, 2 manual + 1 tracked view (f00960, f00984), 3.7 px. IMG_4258 bridge model
+      (106 frames f706-f1313 joining m0 and m1); floor plane and scale transferred from IMG_4258 m0 by a similarity on 20
+      shared camera centres (residual <0.02 u). Joint scale (rev 2): IMG_4255 0.1813 m/u (+-3.7 %, phone in 4255 and 4258
+      + woman) and IMG_4258 0.3724 m/u (+-4.2 %) tied by the dolly corner studs (work/tools/fuse_link.py); bridge model 0.2909
+      m/u.'
+    frames:
+    - IMG_4258_f00960
+    - IMG_4258_f00984
+    uncertainty: +-70 mm
     clips:
     - IMG_4258
-    notes: null
+    notes: Pan body (candidate IF-05 band) spans roughly 1.60-1.67 m between the tripod crown and the top plate. Diameter
+      not yet measured; underside views are too dark for corners.
   yoke_plate_t:
     desc: Yoke side plate thickness
     value: null
@@ -377,17 +405,24 @@ sa2_fulcrum:
     notes: null
   yoke_plate_w:
     desc: Yoke side plate width
-    value: null
+    value: 80
     unit: mm
-    grade: null
+    grade: C
     target_grade: B
-    method: null
-    frames: []
-    uncertainty: null
+    method: 'Front face of the yoke upright: left and right edges fitted as image lines (row gradients) in f01092 and f01139,
+      back-projected planes intersected to 3D lines; separation at hole h2. IMG_4258 bridge model (106 frames f706-f1313 joining
+      m0 and m1); floor plane and scale transferred from IMG_4258 m0 by a similarity on 20 shared camera centres (residual
+      <0.02 u). Joint scale (rev 2): IMG_4255 0.1813 m/u (+-3.7 %, phone in 4255 and 4258 + woman) and IMG_4258 0.3724 m/u
+      (+-4.2 %) tied by the dolly corner studs (work/tools/fuse_link.py); bridge model 0.2909 m/u.'
+    frames:
+    - IMG_4258_f01092
+    - IMG_4258_f01139
+    uncertainty: +-8 mm
     clips:
     - IMG_4258
-    - IMG_4255
-    notes: null
+    notes: 'Edges vertical within 1.7 and 4.3 deg. The upright is a box/channel: a second face carrying a label sits 70-145
+      mm deeper, so section depth >= ~140 mm [measured: video, grade D]. Not rounded (80 mm is a common box size - logged,
+      not adopted).'
   yoke_plate_h:
     desc: Yoke side plate height
     value: null
@@ -400,7 +435,8 @@ sa2_fulcrum:
     clips:
     - IMG_4258
     - IMG_4255
-    notes: null
+    notes: 'Cheek top ~20 mm above the top bolt (1920 mm); foot on the pan top plate (~1670 mm): visible height ~0.27 m [measured:
+      video, grade D].'
   yoke_gap:
     desc: Yoke inner gap (= boom width at fulcrum + clearance)
     value: null
@@ -424,7 +460,8 @@ sa2_fulcrum:
     uncertainty: null
     clips:
     - IMG_4258
-    notes: null
+    notes: 'Not seen. Top bolt head ~19 mm across (from 59 px at 1.05 m and 56 px at 0.98 m, f=3069 px): M12 class [measured:
+      video, grade D]. Shaft/boss diameter unknown.'
   kingpost_od:
     desc: Kingpost tube OD
     value: null
@@ -451,6 +488,31 @@ sa2_fulcrum:
     - IMG_4258
     - IMG_4259
     notes: null
+  yoke_hole_pattern:
+    desc: Existing hole column on the yoke upright front face (candidate kit mounting, IF-06)
+    value:
+      n_holes: 3
+      pitch: 52.3
+      top_bolt_to_first: 65.5
+      on_centreline: true
+      hole_dia_approx: 6.5
+    unit: mm
+    grade: C
+    target_grade: B
+    method: '3 holes + top bolt triangulated (2 manual + 3-20 tracked views, 1.4-2.0 px mean). Pitches 52.8 / 51.9; offsets
+      from face edges 39/41 mm. IMG_4258 bridge model (106 frames f706-f1313 joining m0 and m1); floor plane and scale transferred
+      from IMG_4258 m0 by a similarity on 20 shared camera centres (residual <0.02 u). Joint scale (rev 2): IMG_4255 0.1813
+      m/u (+-3.7 %, phone in 4255 and 4258 + woman) and IMG_4258 0.3724 m/u (+-4.2 %) tied by the dolly corner studs (work/tools/fuse_link.py);
+      bridge model 0.2909 m/u.'
+    frames:
+    - IMG_4258_f01092
+    - IMG_4258_f01139
+    - + tracked (bridge model)
+    uncertainty: pitch +-3 mm; hole dia +-3 mm (grade D)
+    clips:
+    - IMG_4258
+    notes: Holes at 1854, 1801, 1749 mm above floor. Pitch close to 2 in (50.8) - logged, not adopted. Hole dia from ~17 px
+      at 1.04 m depth.
 sa3_boom:
   box_w_at_F:
     desc: Box section width at fulcrum
@@ -637,11 +699,13 @@ sa4_counterweight:
     notes: null
   bar_length:
     desc: Weight bar length each side
-    value: 790
+    value: 796
     unit: mm
     grade: D
     target_grade: B
-    method: Upper bar end-to-end, IMG_4255 m0, x 0.180 m/u
+    method: 'Upper bar end-to-end, IMG_4255 m0. Joint scale (rev 2): IMG_4255 0.1813 m/u (+-3.7 %, phone in 4255 and 4258
+      + woman) and IMG_4258 0.3724 m/u (+-4.2 %) tied by the dolly corner studs (work/tools/fuse_link.py); bridge model 0.2909
+      m/u.'
     frames:
     - IMG_4255_f00060
     - IMG_4255_f00152
