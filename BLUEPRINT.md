@@ -1043,7 +1043,7 @@ Ordering logic:
 | O5 | Counterweight mass and position | 50 kg at 1.5 m `[assumed]` | 2 | | Open |
 | O6 | Pan and tilt ranges and speeds used | ±170°, θ from −30° to +45° `[assumed]` | 2, 3 | | Open |
 | O7 | SolidWorks licence includes Motion and FeatureWorks | Assume yes | 0 (F-02) | User confirmed both available (B-P0-02) | Closed (Phase 0) |
-| O8 | `gh` not installed; the GitHub remote needs install and auth or the web UI | Install `gh` with user approval | 0 | `gh` 2.108.0 installed to `~/.local/bin` (checksum verified); waiting for the user's `gh auth login` | Open |
+| O8 | `gh` not installed; the GitHub remote needs install and auth or the web UI | Install `gh` with user approval | 0 | `gh` 2.108.0 installed to `~/.local/bin` (checksum verified); authenticated; public remote created and pushed | Closed (Phase 0) |
 | O9 | **Safety-critical**: manual override versus holding and stopping. Backdrive torque, stop category, and behaviour when power fails mid-move | D-12 + D-14 defaults; backdrive ≤ 30 N·m `[assumed]` | 3 (design), 8 (prove) | | Open |
 | O10 | **Safety-critical**: operating policy with people under the boom. Who may arm; hold-to-run for playback; no-go zones; speed caps in services | Operator always present; hold-to-run; no-go zones over aisles; service speed cap at 50 % of $v_{max}$ `[assumed]` | 3 (policy), 11 (prove), 12 (procedure) | | Open |
 | O11 | **Safety-critical**: mains wiring of the PSU/enclosure by a qualified person, earthing, RCD | A certified enclosed PSU; a qualified electrician wires and checks it | 8 | | Open |
@@ -1079,6 +1079,7 @@ Ordering logic:
 | Gate or stage | Date | Result | Evidence | Deviations |
 |---|---|---|---|---|
 | P0-1 | 2026-12-21 | Passed | Commit c220b7c; `git check-ignore` confirms the videos are ignored | None |
+| P0-2 | 2026-12-21 | Passed | Public remote https://github.com/EricBabatunde/camera-jib-motion-kit, `main` tracking `origin/main` | Commits keep the user's normal email (user choice) |
 
 ### L7. Change-impact matrix
 
