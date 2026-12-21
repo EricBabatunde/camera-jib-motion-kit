@@ -150,9 +150,9 @@ The agent adds rows as the phase uncovers conflicts.
 
 | Check | Result |
 |---|---|
-| C1 ranges and speeds | |
-| C2 tilt-axis disc / lock | |
-| C3 head and camera mass | |
+| C1 ranges and speeds | User (2026-12-21): tilt θ −30° to +45° and pan ±170°, nose speed ≤ 1 m/s; the defaults confirmed by the operator `[assumed: operator account]` |
+| C2 tilt-axis disc / lock | Pending: the user asked to see the part (IMG_4258 f00764 crop shown) |
+| C3 head and camera mass | User (2026-12-21): unknown; size for 10 kg with a 6 to 15 kg sensitivity band `[assumed]` |
 | C4 budget | |
 | 1 Skeleton traceable | |
 | 2 Sizing report | |
