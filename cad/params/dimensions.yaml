@@ -631,7 +631,7 @@ sa1_tripod:
       m long below the collar is far from buckling under that load.
   crown_height:
     desc: Floor to tripod crown top
-    value: 1586
+    value: 1701
     unit: mm
     grade: D
     target_grade: A
@@ -639,17 +639,19 @@ sa1_tripod:
       (106 frames f706-f1313 joining m0 and m1); floor plane and scale transferred from IMG_4258 m0 by a similarity on 20
       shared camera centres (residual <0.02 u). Joint scale (rev 2): IMG_4255 0.1813 m/u (+-3.7 %, phone in 4255 and 4258
       + woman) and IMG_4258 0.3724 m/u (+-4.2 %) tied by the dolly corner studs (work/tools/fuse_link.py); bridge model 0.2909
-      m/u.'
+      m/u. Heights are above the bridge model''s OWN floor (planes.json IMG_4258_bridge_m0_local), not the transferred one
+      (rev 3 re-level, P2 report Update 7).'
     frames:
     - IMG_4258_f00960
     - IMG_4258_f00984
-    uncertainty: +-70 mm
+    uncertainty: +-100 mm (scale 4.2 % plus unverifiable drift in the bent part of IMG_4258 m0)
     clips:
     - IMG_4258
     notes: 'Value is the hinge-bolt centre; crown top is slightly higher. Rev 3 RE-LEVEL (Update 7): IMG_4258 m0 bends round
       its orbit (local floor tilts 0.3 deg at f0-300 to 6.7 deg at f706-931), so the floor transferred to the bridge model
       is ~5 deg off near the jib. Against the bridge model''s own floor (planes.json IMG_4258_bridge_m0_local) heights near
-      F rise ~+110 mm. Candidate under the local floor: crown bolt 1585->1701 mm. Not changed pending CP1.'
+      F rise ~+110 mm. Candidate under the local floor: crown bolt 1585->1701 mm. USER DECISION after CP1 (2026-12-21): 1701
+      adopted; logged values 1586 (transferred floor) and 1701 (local floor).'
   foot_radius:
     desc: Foot pivot radius from tripod axis
     value: 505
@@ -762,7 +764,7 @@ sa2_fulcrum:
       CP2.'
   pan_rot_band_height:
     desc: 'IF-05: clampable band height and position'
-    value: 1670
+    value: 1779
     unit: mm
     grade: D
     target_grade: B
@@ -770,18 +772,21 @@ sa2_fulcrum:
       (106 frames f706-f1313 joining m0 and m1); floor plane and scale transferred from IMG_4258 m0 by a similarity on 20
       shared camera centres (residual <0.02 u). Joint scale (rev 2): IMG_4255 0.1813 m/u (+-3.7 %, phone in 4255 and 4258
       + woman) and IMG_4258 0.3724 m/u (+-4.2 %) tied by the dolly corner studs (work/tools/fuse_link.py); bridge model 0.2909
-      m/u.'
+      m/u. Heights are above the bridge model''s OWN floor (planes.json IMG_4258_bridge_m0_local), not the transferred one
+      (rev 3 re-level, P2 report Update 7).'
     frames:
     - IMG_4258_f00960
     - IMG_4258_f00984
-    uncertainty: +-70 mm
+    uncertainty: +-100 mm (scale 4.2 % plus unverifiable drift in the bent part of IMG_4258 m0)
     clips:
     - IMG_4258
     notes: 'Rev 2b: lower flange (dia 174) at ~1620-1640 mm, upper disc (dia 163) at ~1645-1680 mm, top plate corner 1670
       mm. Pan body is therefore ~1.62-1.68 m. Rev 3 RE-LEVEL (Update 7): IMG_4258 m0 bends round its orbit (local floor tilts
       0.3 deg at f0-300 to 6.7 deg at f706-931), so the floor transferred to the bridge model is ~5 deg off near the jib.
       Against the bridge model''s own floor (planes.json IMG_4258_bridge_m0_local) heights near F rise ~+110 mm. Candidate
-      under the local floor: crown bolt 1670->~1780 mm. Not changed pending CP1.'
+      under the local floor: pan-plate corner 1670->1779 mm. USER DECISION after CP1 (2026-12-21): 1779 adopted; logged values
+      1670 and 1779. The flange (dia 174) and disc (dia 163) bands move by the same ~+110 mm to ~1730-1750 and ~1755-1790
+      mm (not re-fitted).'
   yoke_plate_t:
     desc: Yoke side plate thickness
     value: 13.0

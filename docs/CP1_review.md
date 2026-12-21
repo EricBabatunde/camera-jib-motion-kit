@@ -137,3 +137,4 @@ The user signed off CP1 on register rev 3 and made these decisions:
 Both diffs are applied in blueprint revision 1.4, together with B-P2-15, which records the gate. O17 is closed: the jib has a two-sided yoke.
 
 Still open: crown_height and pan_rot_band_height also rise by about 110 mm under the local floor (candidates 1701 and ~1780 mm). They are left unchanged until the user decides.
+- Follow-up decision (user, 2026-12-21): crown_height is now 1701 mm and pan_rot_band_height is now 1779 mm, both against the local floor and both ±100 mm. The old values, 1586 and 1670 mm, are logged in the register.
