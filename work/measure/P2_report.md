@@ -208,3 +208,51 @@ Consequences:
 - Counterweight plates and balance check (P2-6).
 - Redo L_r with good correspondences.
 - Cross-link the phone-only clips.
+
+## Update 5: pan head, counterweight, rear arm, rear boom
+
+### Pan head (IF-05): silhouette-tangent cylinder fit
+I wrote a new tool for this, `work/tools/silhouette_cyl.py`. In each of the 106 bridge views, it finds the right-hand silhouette edge of the head on the image row of a chosen band height. Each edge defines a vertical tangent plane, and a circle is fitted to all the tangent lines. The camera azimuth covers about 200° (f706 to f1313). Left edges were rejected because they run into dark legs and the boom. I checked the overlays visually: every edge lands on the flange rim.
+
+| Band height | Diameter | rms | Reading |
+|---|---|---|---|
+| 1610 mm | (107, rms 13.6) | n/a | Three-lobed crown with leg-hinge lugs: not a cylinder |
+| **1635 mm** | **174 mm ±8** | 3.8 mm | Round flange just above the crown |
+| **1655 to 1675 mm** | **163 mm ±10** | 5.1 to 5.3 mm | Upper disc, separated from the flange by a groove (read as the pan bearing split) |
+| 1700 mm | 49 mm | n/a | Small boss under the yoke |
+
+- **The pan axis and the tilt axis effectively intersect.** The tilt axis (through the cheek bolt, normal to the cheek face) passes **23 ± 20 mm** from the fitted pan axis.
+- **The near cheek's outer face is 84 to 89 mm from the pan axis** along the tilt axis. That is about the flange radius. With a cheek at least 140 mm deep, this looks more like **a single upright with the boom pivoting beside it** than a two-cheek yoke. The far side is never seen. **Flag for CP1.**
+
+### Counterweight (IMG_4255 static frames)
+- **Bar diameter: 24.5 mm**, consistent with a standard 25 mm bar `[assumed standard]`. This comes from a triangulated bar end with a 19.5° ray angle (0.52 mm/px). It is also an independent check on the 4255 scale.
+- **Plate count:**
+  - upper bar: 4 (one black-faced plate of about 310 mm diameter, plus large, medium and small chrome plates);
+  - lower bar: about 8 to 9 (padlocked);
+  - total: about 12 to 13.
+- **Mass: 60 to 120 kg**, `[assumed]` from plate size classes. Verify against a plate datasheet. The CP1 inertia figure used 90 kg.
+
+### The boom moved during IMG_4255
+Points on the rear boom triangulate with 10 to 12 px residuals in 4255, even though the picks are good to about 2 px. Near the pivot (the blue box) the residual is 1.5 px. So the boom swung slightly while that clip was filmed. **4255 is not used for rear-end geometry.** That explains the earlier bar-end disagreement of 7 to 20 px.
+
+### Rear arm and rear boom, from IMG_4257 (one model with L_f)
+Early frames f9 to f65 look down on the counterweight. Pairs with a 0.25 m baseline give 2 to 3 px triangulations.
+- **L_r = 2335 mm.** This is blue box → upper bar left tip (2.368 m), minus the half bar length. It agrees with 4255 (2340 mm), which used an independent scale. **L_f/L_r = 4.17.**
+- The blue box is 1.96 m above the floor in 4257, close to the 1.92 m axle.
+- The upper and lower bar tips are 293 mm apart.
+- The rear arm line runs 40° down, against 32.5° up for the front arm: the bars sit below the boom axis on the end plate.
+- **Rear top-face holes:** a triangle with sides 51.6, 53.8 and 80.5 mm, measured at 1.9 to 2.4 px. It is not a regular row.
+- **Rear top-face width:** 123 mm (flat face), or 153 mm including the chamfer facets. Grade D, single view on the plane through the holes.
+
+### Tried and not usable
+- **Boom tilt in IMG_4258 from single-view silhouettes:** two views gave 19.6° and 3.6°. Seen from below, the camera looks nearly along the boom, so the silhouette plane is almost parallel to the boom plane and the intersection is unstable.
+- **Boom section at F:** same problem from below. It needs a side view. IMG_4256 (rear boom from the side) and IMG_4260 (underside) are the candidates, but they only have the phone-height scale.
+
+### Remaining Phase 2 items
+| Item | Status | Effect on the kit |
+|---|---|---|
+| Boom section at F (IF-06 sector clamp) | Open. Candidates: 4256 or 4260, after linking their scale | The sector clamp is designed with a wide adjustment range anyway |
+| Kingpost height, stays, spreader | Open. Candidates: 4261, 4254 | Modelling only |
+| Head envelope and mass | Open. Grade D from 4262 at best | Inertia: keep `[assumed]` 10 kg with a margin |
+| Linking the phone-only clips (4253, 4254, 4256, 4260, 4261) | Open | Needed before using them |
+| Balance check (P2-6) | Bounded only: the front masses are unknown | Shows that measured CW 60 to 120 kg × 2.33 m is plausible against a ~10 kg head at 9.7 m plus the truss |

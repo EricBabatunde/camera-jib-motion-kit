@@ -571,17 +571,21 @@ sa3_boom:
     notes: null
   box_h_at_rear:
     desc: Box section height at rear end
-    value: null
+    value:
+      top_face_flat: 123
+      top_face_incl_facets: 153
     unit: mm
-    grade: null
+    grade: D
     target_grade: B
-    method: null
-    frames: []
-    uncertainty: null
+    method: 'IMG_4257 m1 f00009: rays at the face edges on row 1193 intersected with the plane through the three triangulated
+      top-face holes; width measured perpendicular to the right edge.'
+    frames:
+    - IMG_4257_f00009
+    uncertainty: +-20 mm
     clips:
-    - IMG_4255
-    - IMG_4260
-    notes: null
+    - IMG_4257
+    notes: 'Near the rear end (counterweight), top face. The boom tapers; section at F not yet measured (underside views from
+      4258 are ill-conditioned). Key renamed in meaning: this is the rear top-face WIDTH - confirm key at CP1.'
   hole_dia:
     desc: Bolt-hole diameter in box sides
     value: null
@@ -597,17 +601,25 @@ sa3_boom:
     notes: null
   hole_pitch:
     desc: Bolt-hole pitch along boom
-    value: null
+    value:
+      rear_top_triangle:
+      - 51.6
+      - 53.8
+      - 80.5
     unit: mm
-    grade: null
+    grade: C
     target_grade: B
-    method: null
-    frames: []
-    uncertainty: null
+    method: Three top-face holes near the rear end, 2 manual + 2 tracked views each, 1.9-2.4 px, IMG_4257 m1 (1.215 m/u +-5.1
+      %).
+    frames:
+    - IMG_4257_f00009
+    - IMG_4257_f00059
+    uncertainty: +-4 mm
     clips:
-    - IMG_4259
-    - IMG_4260
-    notes: null
+    - IMG_4257
+    notes: 'A small triangular group (a-b 52, a-c 54, b-c 81 mm), offset from the face centre (hole b 26 mm from the left
+      flat edge, c 18 mm from the right). Not a regular row. 52 mm matches the yoke hole pitch (52.3) - possibly a common
+      pitch; logged only. IMG_4255 gave 116/82/99 mm for the same holes: rejected, the boom moved during 4255.'
   IF06_holes_at_F:
     desc: 'IF-06: hole pattern near fulcrum usable for sector'
     value: null
